@@ -1,0 +1,11 @@
+{
+  "name": "vet-market",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Veterinary clinic B2B supply and e-commerce platform",
+  "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'"
+  }
+}
