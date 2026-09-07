@@ -118,6 +118,128 @@ const INITIAL_TENANTS: ClinicTenant[] = [
         date: '1 hafta önce'
       }
     ],
+    stats: {
+      satisfiedPatients: '8,400+',
+      surgeryCount: '1,850+',
+      experienceYears: '12 Yıl',
+      emergencyResponseMinutes: '4 Dk'
+    },
+    facilities: [
+      {
+        id: 'fac-1',
+        title: 'Kedi Dostu Ayrı Muayene & Bekleme Odası',
+        description: 'Köpek kokusu ve havlamalarından tamamen yalıtılmış, Feliway feromon difüzörlü stressiz ortam.',
+        badge: 'Fear-Free Certified',
+        imageUrl: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=600'
+      },
+      {
+        id: 'fac-2',
+        title: 'İzofluran Gaz Anestezi & Steril Cerrahi',
+        description: 'Hayati fonksiyonları anlık takip eden hasta monitörü ve laminar hava akımlı ameliyathane.',
+        badge: 'ISO-Class 7',
+        imageUrl: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=600'
+      },
+      {
+        id: 'fac-3',
+        title: 'Renkli Doppler Ultrason & Dijital CR',
+        description: 'Dakikalar içinde yüksek çözünürlüklü görüntüleme ve uzman hekim değerlendirmesi.',
+        badge: 'Anında Kesin Tanı',
+        imageUrl: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600'
+      }
+    ],
+    healthPackages: [
+      {
+        id: 'pkg-1',
+        name: 'Yavru İlk Yıl Aşı & Gelişim Paketi',
+        targetAudience: '0-12 Aylık Kedi ve Köpekler',
+        badge: 'En Çok Tercih Edilen',
+        isPopular: true,
+        features: [
+          'Tüm Karma, Kuduz ve Lösemi Aşıları',
+          'Mikroçip Uygulaması ve Bakanlık Kaydı',
+          '3 Ayda Bir İç-Dış Parazit Koruması',
+          'Aylık Ücretsiz Gelişim & Beslenme Danışmanlığı',
+          'İlk Aşı Karnesi & Dijital Takip'
+        ]
+      },
+      {
+        id: 'pkg-2',
+        name: 'Yetişkin Kapsamlı Yıllık Check-Up',
+        targetAudience: '1-7 Yaş Arası Can Dostlarımız',
+        badge: 'Koruyucu Hekimlik',
+        isPopular: false,
+        features: [
+          '18 Parametre Tam Kan Sayımı (Hemogram)',
+          'Karaciğer ve Böbrek Biyokimya Profili',
+          'Tüm Batın Ultrason Taraması',
+          'Detaylı Ağız ve Diş Sağlığı Kontrolü',
+          'Kardiyolojik Dinleme ve Tansiyon'
+        ]
+      },
+      {
+        id: 'pkg-3',
+        name: 'Kıdemli (Senior) Konfor Bakım Paketi',
+        targetAudience: '7 Yaş ve Üzeri Dostlarımız',
+        badge: 'Yaşlılık Dönemi',
+        isPopular: false,
+        features: [
+          'Eklem ve Omurga Radyolojik Kontrolü',
+          'Tansiyon ve Kardiyak EKG Değerlendirmesi',
+          'Tiroid & Hormon Profili',
+          'Kişiselleştirilmiş İlaç ve Takviye Planı',
+          'Özel Diyet ve Egzersiz Protokolü'
+        ]
+      }
+    ],
+    triageSymptoms: [
+      {
+        id: 'tri-1',
+        title: 'Sürekli Kusma veya Şişkin Karın',
+        severity: 'critical',
+        guidance: 'Özellikle büyük ırk köpeklerde mide dönmesi (GDV) veya zehirlenme şüphesi olabilir.',
+        immediateAction: 'Su ve mama vermeyi durdurun, kliniğe gelirken bizi yolda hemen arayın.'
+      },
+      {
+        id: 'tri-2',
+        title: 'Yüksekten Düşme veya Trafik Travması',
+        severity: 'critical',
+        guidance: 'Kedilerde iç kanama veya diyafram yırtılması dışarıdan hemen anlaşılmayabilir.',
+        immediateAction: 'Dostumuzu sert ve düz bir zeminde, omurgayı bükmeden acil servisimize getirin.'
+      },
+      {
+        id: 'tri-3',
+        title: 'Hızlı & Hırıltılı Solunum / Dilde Morarma',
+        severity: 'high',
+        guidance: 'Solunum güçlüğü veya dilde siyanoz oksijen yetersizliği alarmıdır.',
+        immediateAction: 'Stres yaratmadan kliniğimizin oksijen kabini için derhal yola çıkın.'
+      }
+    ],
+    faqs: [
+      {
+        id: 'faq-1',
+        question: 'Randevusuz acil hasta kabul ediyor musunuz?',
+        answer: 'Evet. 7/24 nöbetçi veteriner hekim kadromuz acil vakaları bekleme olmaksızın triaj odamıza alarak anında müdahale etmektedir.',
+        category: 'emergency'
+      },
+      {
+        id: 'faq-2',
+        question: 'Kısırlaştırma veya cerrahi operasyon öncesi ne yapmalıyım?',
+        answer: 'Operasyondan en az 8-12 saat önce mama/katı gıda, 3 saat önce ise su alımı kesilmelidir. Rutin operasyonlar öncesi kan tahlili yapılır.',
+        category: 'surgery'
+      },
+      {
+        id: 'faq-3',
+        question: 'Aşı randevusu için ne kadar süre önceden yazmalıyım?',
+        answer: 'Online randevu sistemimizden aynı gün veya dilediğiniz bir tarihe anında rezervasyon oluşturabilirsiniz. WhatsApp onayınız 5 dakika içinde iletilir.',
+        category: 'appointment'
+      },
+      {
+        id: 'faq-4',
+        question: 'Kedim kliniğe gelince çok stres oluyor, ne yapabiliriz?',
+        answer: 'Kliniğimiz Kedi Dostu (Fear-Free) standarttadır. Kedi hastalarımız köpeklerden ayrı, feromon kokulu özel odalarda sakinleştirilerek muayene edilir.',
+        category: 'routine'
+      }
+    ],
     socialLinks: {
       instagram: 'https://instagram.com/patihayatvet',
       googleMaps: 'https://maps.google.com'

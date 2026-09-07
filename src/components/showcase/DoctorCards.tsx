@@ -9,7 +9,7 @@
 
 import React from 'react';
 import { ClinicTenant, StaffDoctor } from '@/lib/types';
-import { Award, GraduationCap, CheckCircle } from 'lucide-react';
+import { Award, GraduationCap, CheckCircle, Calendar, Heart } from 'lucide-react';
 
 interface DoctorCardsProps {
   clinic: ClinicTenant;
@@ -18,20 +18,20 @@ interface DoctorCardsProps {
 
 export const DoctorCards: React.FC<DoctorCardsProps> = ({ clinic, onSelectDoctor }) => {
   return (
-    <section id="doctors" className="py-16 sm:py-24 bg-slate-50">
+    <section id="doctors" className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-white border border-slate-200">
-            <Award className="w-3.5 h-3.5 text-amber-500" />
-            <span>Uzman Kadromuz</span>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-white border border-slate-200 shadow-sm">
+            <Award className="w-4 h-4 text-amber-500" />
+            <span>Uzman Hekim Kadromuz</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Deneyimli & Sevgi Dolu Hekimlerimiz
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Deneyimli & Şefkat Dolu Hekimlerimiz
           </h2>
           <p className="text-base text-slate-600">
-            Bilimsel yaklaşımlar, modern tıp teknolojileri ve sonsuz hayvan sevgisiyle çalışan hekim ekibimizle tanışın.
+            Bilimsel güncel tıp protokolleri, sürekli eğitim ve koşulsuz sevgiyle çalışan hekim kadromuzla tanışın.
           </p>
         </div>
 
@@ -40,56 +40,58 @@ export const DoctorCards: React.FC<DoctorCardsProps> = ({ clinic, onSelectDoctor
           {clinic.doctors.map((doctor) => (
             <div
               key={doctor.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
+              className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Doctor Photo */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
-                <img
-                  src={doctor.photoUrl}
-                  alt={doctor.name}
-                  className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-xs font-bold text-slate-700 flex items-center gap-1 shadow-sm">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>{doctor.diplomaNo}</span>
+              <div>
+                {/* Doctor Photo */}
+                <div className="relative h-72 w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={doctor.photoUrl}
+                    alt={doctor.name}
+                    className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-black text-slate-700 flex items-center gap-1.5 shadow-sm">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Ruhsat: {doctor.diplomaNo}</span>
+                  </div>
+                  <div className="absolute bottom-4 left-4">
+                    <span 
+                      className="px-3 py-1 rounded-full text-xs font-extrabold text-white shadow-md"
+                      style={{ backgroundColor: clinic.theme.primaryColor }}
+                    >
+                      {doctor.specialty}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Bio & Details */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <span 
-                    className="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2"
-                    style={{ backgroundColor: `${clinic.theme.primaryColor}15`, color: clinic.theme.primaryColor }}
-                  >
-                    {doctor.specialty}
-                  </span>
-                  
-                  <h3 className="text-xl font-bold text-slate-900">
+                {/* Bio & Details */}
+                <div className="p-6 sm:p-7 space-y-3">
+                  <h3 className="text-xl font-black text-slate-900">
                     {doctor.name}
                   </h3>
 
-                  <p className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-1.5">
-                    <GraduationCap className="w-4 h-4" />
+                  <p className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
+                    <GraduationCap className="w-4 h-4 text-slate-400" />
                     <span>{doctor.title}</span>
                   </p>
 
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed pt-1">
                     {doctor.bio}
                   </p>
                 </div>
-
-                {onSelectDoctor && (
-                  <div className="pt-4 border-t border-slate-100">
-                    <button
-                      onClick={() => onSelectDoctor(doctor)}
-                      className="w-full py-2.5 rounded-lg text-xs font-bold border border-slate-200 hover:bg-slate-50 transition text-slate-700"
-                    >
-                      Bu Hekimden Randevu İste
-                    </button>
-                  </div>
-                )}
               </div>
+
+              {onSelectDoctor && (
+                <div className="p-6 pt-0">
+                  <button
+                    onClick={() => onSelectDoctor(doctor)}
+                    className="w-full py-3 px-4 rounded-xl text-xs font-black border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition text-slate-800 flex items-center justify-center gap-2"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>{doctor.name.split(' ')[0]} Hoca’dan Randevu Al</span>
+                  </button>
+                </div>
+              )}
             </div>
           ))}
         </div>
