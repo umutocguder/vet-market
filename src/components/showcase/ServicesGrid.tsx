@@ -7,16 +7,32 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import { ClinicTenant, ClinicService } from '@/lib/types';
-import { Syringe, Stethoscope, Scissors, Heart, Microscope, Activity, Sparkles, Clock, ArrowRight } from 'lucide-react';
+import { Syringe, Stethoscope, Scissors, Heart, Microscope, Activity, Sparkles, Clock, ArrowRight, Check } from 'lucide-react';
 
 interface ServicesGridProps {
   clinic: ClinicTenant;
   onSelectService: (service: ClinicService) => void;
 }
 
+const CATEGORIES = [
+  { key: 'all', label: 'Tüm Hizmetler' },
+  { key: 'routine', label: 'Aşı & Koruyucu' },
+  { key: 'surgery', label: 'Cerrahi Operasyonlar' },
+  { key: 'laboratory', label: 'Röntgen & Laboratuvar' },
+  { key: 'dental', label: 'Ağız & Diş' },
+];
+
 export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectService }) => {
+  const [activeTab, setActiveTab] = useState('all');
+
+  const filteredServices = activeTab === 'all'
+    ? clinic.services
+    : clinic.services.filter(s => s.category === activeTab);
+
   const getIcon = (name: ClinicService['iconName']) => {
     switch (name) {
       case 'vaccine':
@@ -37,33 +53,56 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
   };
 
   return (
-    <section id="services" className="py-16 sm:py-24 bg-white border-y border-slate-200">
+    <section id="services" className="py-16 sm:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Klinik Hizmetlerimiz</span>
+            <span>Medikal Departmanlarımız</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Can Dostlarımız İçin Kapsamlı Sağlık Çözümleri
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Can Dostlarımız İçin Kapsamlı Sağlık Hizmetleri
           </h2>
           <p className="text-base text-slate-600">
-            Koruyucu hekimlikten gelişmiş cerrahiye, tüm teşhis ve tedavileri yüksek teknoloji ve sevgiyle gerçekleştiriyoruz.
+            Rutin aşılamadan karmaşık cerrahi operasyonlara ve acil yoğun bakıma kadar tüm süreçleri modern tıp standartlarında yürütüyoruz.
           </p>
+        </div>
+
+        {/* Category Filters */}
+        <div className="flex items-center justify-center flex-wrap gap-2 mb-12">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeTab === cat.key;
+            return (
+              <button
+                key={cat.key}
+                onClick={() => setActiveTab(cat.key)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  isActive
+                    ? 'text-white shadow-md'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+                }`}
+                style={{
+                  backgroundColor: isActive ? clinic.theme.primaryColor : undefined
+                }}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {clinic.services.map((service) => (
+          {filteredServices.map((service) => (
             <div
               key={service.id}
-              className="group relative rounded-2xl p-6 sm:p-8 bg-slate-50 border border-slate-200 hover:border-slate-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+              className="group relative rounded-3xl p-7 sm:p-8 bg-slate-50/70 border border-slate-200/90 hover:border-slate-300 hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div 
-                  className="w-14 h-14 rounded-xl flex items-center justify-center text-white mb-6 shadow-sm transition-transform duration-300 group-hover:scale-110"
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-6 shadow-md transition-transform duration-300 group-hover:scale-110"
                   style={{ backgroundColor: clinic.theme.primaryColor }}
                 >
                   {getIcon(service.iconName)}
@@ -71,7 +110,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
 
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-2">
                   <Clock className="w-3.5 h-3.5" />
-                  <span>Ortalama Süre: ~{service.durationMinutes} dk</span>
+                  <span>Süre: ~{service.durationMinutes} dakika</span>
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-slate-800">
@@ -89,7 +128,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
                   className="w-full inline-flex items-center justify-between font-bold text-sm transition group/btn"
                   style={{ color: clinic.theme.primaryColor }}
                 >
-                  <span>Randevu Talep Et</span>
+                  <span>Online Randevu Al</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                 </button>
               </div>

@@ -9,7 +9,8 @@
 
 import React from 'react';
 import { ClinicTenant } from '@/lib/types';
-import { Star, ShieldCheck, HeartPulse, Clock, Sparkles, PhoneCall, Calendar } from 'lucide-react';
+import { Star, ShieldCheck, HeartPulse, Clock, Sparkles, PhoneCall, Calendar, Activity, CheckCircle2 } from 'lucide-react';
+import { LiveStatusWidget } from './LiveStatusWidget';
 
 interface HeroSectionProps {
   clinic: ClinicTenant;
@@ -18,19 +19,30 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking }) => {
   return (
-    <section className="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/50 to-slate-100/40">
+    <section className="relative overflow-hidden pt-8 pb-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/60 to-slate-100/50">
+      
+      {/* Background glow circle */}
+      <div 
+        className="absolute top-1/4 -right-20 w-96 h-96 rounded-full opacity-10 blur-3xl pointer-events-none"
+        style={{ backgroundColor: clinic.theme.primaryColor }}
+      />
+      <div 
+        className="absolute bottom-10 -left-20 w-80 h-80 rounded-full opacity-10 blur-3xl pointer-events-none"
+        style={{ backgroundColor: clinic.theme.secondaryColor }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Text Content */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border shadow-sm bg-white"
-                 style={{ borderColor: `${clinic.theme.primaryColor}30`, color: clinic.theme.primaryColor }}>
-              <Sparkles className="w-4 h-4" />
-              <span>{clinic.district} Bölgesinin Güvenilir Sağlık Merkezi</span>
+            
+            {/* Live Status & Region Badge */}
+            <div className="space-y-3">
+              <LiveStatusWidget clinic={clinic} />
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
               {clinic.tagline}
             </h1>
 
@@ -38,27 +50,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
               {clinic.description}
             </p>
 
-            {/* Quick badges */}
-            <div className="flex flex-wrap gap-4 pt-2">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+            {/* Quick feature tags */}
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Ruhsatlı & Steril Ameliyathane</span>
+                <span>Ruhsatlı Steril Ameliyathane</span>
               </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
                 <HeartPulse className="w-4 h-4 text-rose-500" />
                 <span>Dijital Röntgen & Doppler USG</span>
               </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
-                <Clock className="w-4 h-4 text-sky-600" />
-                <span>{clinic.workingHoursWeekdays}</span>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
+                <Activity className="w-4 h-4 text-sky-600" />
+                <span>Kedi Dostu Fear-Free Alan</span>
               </div>
             </div>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
               <button
                 onClick={onOpenBooking}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-bold text-white shadow-lg transition hover:shadow-xl hover:opacity-95 active:scale-95"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-black text-white shadow-xl hover:shadow-2xl transition hover:opacity-95 active:scale-95"
                 style={{ backgroundColor: clinic.theme.primaryColor }}
               >
                 <Calendar className="w-5 h-5" />
@@ -66,58 +78,94 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
               </button>
 
               <a
-                href={`tel:${clinic.phone}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-bold text-slate-800 bg-white border border-slate-200 shadow-sm hover:bg-slate-50 transition"
+                href={`tel:${clinic.emergencyAvailable247 ? clinic.emergencyPhone : clinic.phone}`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-base font-bold text-slate-800 bg-white border border-slate-200/90 shadow-sm hover:bg-slate-50 transition"
               >
-                <PhoneCall className="w-5 h-5 text-slate-500" />
-                <span>Kliniği Ara: {clinic.phone}</span>
+                <PhoneCall className="w-5 h-5 text-rose-600" />
+                <span>Acil Ara: {clinic.emergencyPhone}</span>
               </a>
             </div>
 
-            {/* Social Proof */}
-            <div className="flex items-center gap-4 pt-6 border-t border-slate-200/80">
+            {/* Quick symptom pills */}
+            <div className="pt-2 flex items-center gap-2 flex-wrap text-xs text-slate-500">
+              <span className="font-bold text-slate-700">Hızlı İşlemler:</span>
+              <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
+                Aşı Randevusu
+              </button>
+              <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
+                Kısırlaştırma
+              </button>
+              <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
+                Diş Taşı Temizliği
+              </button>
+              <a href="#packages" className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition">
+                Sağlık Paketleri &rarr;
+              </a>
+            </div>
+
+            {/* Trust Proof */}
+            <div className="flex items-center gap-4 pt-4 border-t border-slate-200/80">
               <div className="flex items-center gap-1 text-amber-500">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-current" />
+                  <Star key={i} className="w-4 h-4 fill-current" />
                 ))}
               </div>
               <div className="text-xs sm:text-sm text-slate-600 font-medium">
-                <strong className="text-slate-900 font-bold">{clinic.ratingAverage} / 5.0</strong> — {clinic.reviewsCount} Google doğrulanmış hasta yorumu
+                <strong className="text-slate-900 font-bold">{clinic.ratingAverage} / 5.0</strong> — {clinic.reviewsCount} Google onaylı hasta yorumu
               </div>
             </div>
+
           </div>
 
           {/* Hero Visual Showcase */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
+              
+              {/* Soft Ambient Card Glow */}
               <div 
-                className="absolute -inset-2 rounded-3xl opacity-20 blur-xl"
+                className="absolute -inset-2 rounded-3xl opacity-25 blur-2xl"
                 style={{ backgroundColor: clinic.theme.primaryColor }}
               />
               
-              <div className="relative rounded-3xl overflow-hidden border border-white/60 bg-white shadow-2xl">
-                <img
-                  src={clinic.heroImageUrl || "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800"}
-                  alt={clinic.name}
-                  className="w-full h-80 sm:h-96 object-cover"
-                />
+              <div className="relative rounded-3xl overflow-hidden border border-white/80 bg-white shadow-2xl">
+                <div className="relative h-80 sm:h-96 w-full">
+                  <img
+                    src={clinic.heroImageUrl || "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800"}
+                    alt={clinic.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  
+                  {/* Floating badge inside image */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider bg-emerald-500 text-white px-2.5 py-0.5 rounded-full shadow-md">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{clinic.stats?.satisfiedPatients || '8,000+'} Mutlu Hasta</span>
+                    </span>
+                    <p className="text-base font-bold text-white leading-tight">
+                      Sevgi, Şefkat ve Yüksek Tıbbi Teknoloji
+                    </p>
+                  </div>
+                </div>
 
-                {/* Floating highlight badge */}
-                <div className="p-6 bg-white space-y-3">
+                {/* Floating highlight details */}
+                <div className="p-5 bg-white space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Hekim Kadrosu</p>
-                      <p className="text-base font-bold text-slate-900">{clinic.doctors.length} Uzman Veteriner Hekim</p>
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hekim Kadrosu</p>
+                      <p className="text-sm font-bold text-slate-900">{clinic.doctors.length} Uzman Veteriner Hekim</p>
                     </div>
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                      Aktif Nöbet
-                    </span>
+                    <div className="text-right">
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Müdahale Süresi</p>
+                      <p className="text-sm font-bold text-emerald-700">{clinic.stats?.emergencyResponseMinutes || '4 Dk'}</p>
+                    </div>
                   </div>
-                  <div className="text-xs text-slate-500 border-t border-slate-100 pt-3 flex items-center justify-between">
-                    <span>📍 {clinic.address}</span>
+                  <div className="text-xs text-slate-500 border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                    <span className="truncate max-w-[280px]">📍 {clinic.address}</span>
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
 

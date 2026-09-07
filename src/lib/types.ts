@@ -46,6 +46,38 @@ export interface ClinicReview {
   date: string;
 }
 
+export interface ClinicFacility {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  badge: string;
+}
+
+export interface HealthPackage {
+  id: string;
+  name: string;
+  targetAudience: string;
+  badge?: string;
+  isPopular?: boolean;
+  features: string[];
+}
+
+export interface ClinicFaq {
+  id: string;
+  question: string;
+  answer: string;
+  category: 'appointment' | 'surgery' | 'emergency' | 'vaccine' | 'routine';
+}
+
+export interface TriageSymptom {
+  id: string;
+  title: string;
+  severity: 'high' | 'critical' | 'moderate';
+  guidance: string;
+  immediateAction: string;
+}
+
 export interface ClinicTenant {
   id: string;
   slug: string;
@@ -68,6 +100,16 @@ export interface ClinicTenant {
   services: ClinicService[];
   doctors: StaffDoctor[];
   reviews: ClinicReview[];
+  facilities?: ClinicFacility[];
+  healthPackages?: HealthPackage[];
+  faqs?: ClinicFaq[];
+  triageSymptoms?: TriageSymptom[];
+  stats?: {
+    satisfiedPatients?: string;
+    surgeryCount?: string;
+    experienceYears?: string;
+    emergencyResponseMinutes?: string;
+  };
   ratingAverage: number;
   reviewsCount: number;
   socialLinks: {
@@ -97,3 +139,4 @@ export interface AppointmentRequest {
   status: 'pending' | 'confirmed' | 'cancelled';
   createdAt: string;
 }
+
