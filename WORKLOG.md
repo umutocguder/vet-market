@@ -88,3 +88,34 @@
   - `WORKLOG.md`
 - **Current Status**: Dev server live on `http://localhost:3005`, all 12 automated tests passing (`npm test`), production build 100% verified (`npm run build`). Ready for client pitch.
 - **Next Steps**: Await user demonstration feedback.
+
+### [2026-09-21 15:35] Enterprise Expansion: WSAVA BCS & Calorie Calculator, Lab Results Portal, Lost Pet SOS, Prescription Refills & Sales Rep iPad Deck
+- **Task & Goal**: Add 7 high-impact clinical and commercial features designed to establish VetClinic Studio as an indispensable animal hospital operating system and give the sales rep an irresistible pitch.
+- **Decisions**:
+  - Implemented **WSAVA 9-Point Body Condition Score (BCS) & Daily Calorie Calculator** (`PetBcsCalculator.tsx`): Scientific resting and maintenance metabolic formulas (\(RER = 70 \times (weight)^{0.75}\)), target ideal weight estimation, and direct prescription diet matching with 1-click WhatsApp order.
+  - Implemented **Digital Veterinary Diagnostic & Lab Results Portal** (`LabResultView.tsx`, `/[slug]/lab/[id]`, `/api/lab-results`): Complete blood count (CBC/Hemogram) & biochemistry panel (ALT, BUN, CREA, GLU) with visual color-coded range gauges (Normal/Amber/Red), attending veterinarian interpretations, and printable PDF export.
+  - Implemented **Lost Pet SOS & Collar QR Finder System ("Pati İmdat")** (`PetPassportView.tsx`, `/api/lost-pet`): Finder can scan collar tag QR code, 1-tap capture GPS coordinates or street address, and immediately alert pet owner and clinic emergency desk via WhatsApp & SMS.
+  - Implemented **Prescription Chronic Medication & Parasite Refill Request System** (`PrescriptionRefillModal.tsx`, `/api/refills`): Pet parents order recurring meds (NexGard, Bravecto, Apoquel, urinary diets) without examination waiting, choosing clinic pickup or home courier delivery.
+  - Implemented **Field Sales Representative iPad Pitch Deck & Interactive Clinic ROI Suite** (`SalesPitchDeck.tsx`, `/admin`): Dynamic sliders for daily patients, missed call rate (20%), and average ticket size calculating monthly recaptured revenue (+₺48,000 to +₺120,000/mo) and staff hours saved, plus 1-click live demo staging for 4 clinic archetypes.
+  - Implemented **Multi-Language (TR / EN) Support Switcher** (`i18n.ts` & `ClinicHeader.tsx`): Instant bilingual localization toggle for expat and tourist area practices.
+  - Implemented **Surgical & Anesthesia Pre-Op Digital Guide & Consent Checklist** (`SurgeryPreOpGuide.tsx`): Pre-op fasting rules (12h food, 4h water), pre-anesthetic screening rationale, and interactive confirmation checklist.
+  - Expanded automated test suite in `tests/tenant_engine.test.js` to 16/16 passing tests with zero failures.
+- **Affected Files**:
+  - `src/lib/types.ts`, `src/lib/tenant-store.ts`, `src/lib/i18n.ts` (NEW)
+  - `src/components/showcase/PetBcsCalculator.tsx` (NEW)
+  - `src/components/showcase/SurgeryPreOpGuide.tsx` (NEW)
+  - `src/components/showcase/PrescriptionRefillModal.tsx` (NEW)
+  - `src/components/showcase/LabResultView.tsx` (NEW)
+  - `src/app/[slug]/lab/[id]/page.tsx` (NEW)
+  - `src/components/admin/SalesPitchDeck.tsx` (NEW)
+  - `src/app/api/lab-results/route.ts` (NEW)
+  - `src/app/api/refills/route.ts` (NEW)
+  - `src/app/api/lost-pet/route.ts` (NEW)
+  - `src/components/layout/ClinicHeader.tsx`
+  - `src/components/showcase/ClinicShowcase.tsx`
+  - `src/components/showcase/PetPassportView.tsx`
+  - `src/app/admin/page.tsx`
+  - `tests/tenant_engine.test.js`
+  - `WORKLOG.md`
+- **Current Status**: Production build clean (`npm run build` 12/12 pages), automated tests passing 100% (`npm test` 16/16), dev server live and running on `http://localhost:3005`.
+

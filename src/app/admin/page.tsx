@@ -11,13 +11,24 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ClinicTenant, AppointmentRequest, PetPassport, ClinicProduct, PetType } from '@/lib/types';
+import { 
+  ClinicTenant, 
+  AppointmentRequest, 
+  PetPassport, 
+  ClinicProduct, 
+  PetType,
+  LabTestResult,
+  PrescriptionRefillRequest,
+  LostPetAlert
+} from '@/lib/types';
 import { 
   Building2, PlusCircle, ExternalLink, Sparkles, Phone, 
   MapPin, CheckCircle2, ShieldAlert, Palette, Calendar, 
   RefreshCw, ArrowRight, UserPlus, Stethoscope, QrCode, 
-  ShoppingBag, Check, X, Clock, MessageCircle, AlertCircle 
+  ShoppingBag, Check, X, Clock, MessageCircle, AlertCircle,
+  TrendingUp, Activity, Pill, AlertTriangle, FileText
 } from 'lucide-react';
+import { SalesPitchDeck } from '@/components/admin/SalesPitchDeck';
 
 const PRESET_THEMES = [
   { name: 'Zümrüt Yeşili (Sağlık & Doğa)', primary: '#059669', hover: '#047857', secondary: '#0284c7', accent: '#f59e0b' },
@@ -28,11 +39,14 @@ const PRESET_THEMES = [
 ];
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState<'clinics' | 'crm' | 'passports' | 'products'>('clinics');
+  const [activeTab, setActiveTab] = useState<'pitch' | 'clinics' | 'crm' | 'passports' | 'labs' | 'refills' | 'products'>('pitch');
   const [tenants, setTenants] = useState<ClinicTenant[]>([]);
   const [appointments, setAppointments] = useState<AppointmentRequest[]>([]);
   const [passports, setPassports] = useState<PetPassport[]>([]);
   const [products, setProducts] = useState<ClinicProduct[]>([]);
+  const [labs, setLabs] = useState<LabTestResult[]>([]);
+  const [refills, setRefills] = useState<PrescriptionRefillRequest[]>([]);
+  const [lostAlerts, setLostAlerts] = useState<LostPetAlert[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -73,22 +87,31 @@ export default function AdminDashboard() {
   const fetchDashboardData = async () => {
     try {
       setIsLoading(true);
-      const [tenantsRes, aptsRes, passRes, prodRes] = await Promise.all([
+      const [tenantsRes, aptsRes, passRes, prodRes, labsRes, refillsRes, lostRes] = await Promise.all([
         fetch('/api/tenants'),
         fetch('/api/appointments'),
         fetch('/api/passports?tenantSlug=pati-hayat'),
-        fetch('/api/products?tenantSlug=pati-hayat')
+        fetch('/api/products?tenantSlug=pati-hayat'),
+        fetch('/api/lab-results?tenantSlug=pati-hayat'),
+        fetch('/api/refills?tenantSlug=pati-hayat'),
+        fetch('/api/lost-pet?tenantSlug=pati-hayat')
       ]);
 
       const tenantsData = await tenantsRes.json();
       const aptsData = await aptsRes.json();
       const passData = await passRes.json();
       const prodData = await prodRes.json();
+      const labsData = await labsRes.json();
+      const refillsData = await refillsRes.json();
+      const lostData = await lostRes.json();
 
       if (tenantsData.tenants) setTenants(tenantsData.tenants);
       if (aptsData.appointments) setAppointments(aptsData.appointments);
       if (passData.passports) setPassports(passData.passports);
       if (prodData.products) setProducts(prodData.products);
+      if (labsData.results) setLabs(labsData.results);
+      if (refillsData.refills) setRefills(refillsData.refills);
+      if (lostData.alerts) setLostAlerts(lostData.alerts);
     } catch (err) {
       console.error('Error fetching admin data:', err);
     } finally {
@@ -314,10 +337,13 @@ export default function AdminDashboard() {
         {/* Tab Navigation Bar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-slate-800 py-2">
           {[
+            { key: 'pitch', label: '🚀 Saha Satış iPad Modu & ROI', icon: TrendingUp },
             { key: 'clinics', label: '1. Klinik Oluşturucu', icon: Building2 },
-            { key: 'crm', label: `2. Randevu & Hasta CRM (${appointments.length})`, icon: Calendar },
+            { key: 'crm', label: `2. Randevu CRM (${appointments.length})`, icon: Calendar },
             { key: 'passports', label: `3. Dijital Pasaportlar (${passports.length})`, icon: QrCode },
-            { key: 'products', label: `4. Reçeteli Eczane & Mama (${products.length})`, icon: ShoppingBag },
+            { key: 'labs', label: `4. Tahlil & Laboratuvar (${labs.length})`, icon: Activity },
+            { key: 'refills', label: `5. Reçete & Kayıp Takibi (${refills.length + lostAlerts.length})`, icon: Pill },
+            { key: 'products', label: `6. Reçeteli Eczane (${products.length})`, icon: ShoppingBag },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.key;
@@ -356,6 +382,14 @@ export default function AdminDashboard() {
               Kapat
             </button>
           </div>
+        )}
+
+        {/* TAB 0: SALES PITCH DECK & ROI */}
+        {activeTab === 'pitch' && (
+          <SalesPitchDeck
+            tenants={tenants}
+            onSelectTenantDemo={(slug) => window.open(`/${slug}`, '_blank')}
+          />
         )}
 
         {/* TAB 1: CLINICS GENERATOR */}
@@ -817,6 +851,200 @@ export default function AdminDashboard() {
                     <p className="text-slate-500">🎯 {pr.targetCondition} &bull; {pr.packageSize}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: LAB RESULTS */}
+        {activeTab === 'labs' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-xl font-black text-slate-900 flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-sky-600" />
+                  <span>Dijital Laboratuvar & Tahlil Sonuçları ({labs.length})</span>
+                </h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Tam kan sayımı (Hemogram) ve biyokimya panelleri. Hasta sahipleri QR veya SMS bağlantısıyla anında inceler.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                      <th className="py-3 px-4">Rapor No</th>
+                      <th className="py-3 px-4">Hasta & Tür</th>
+                      <th className="py-3 px-4">Hasta Yakını</th>
+                      <th className="py-3 px-4">Tetkik Tipi</th>
+                      <th className="py-3 px-4">Tarih</th>
+                      <th className="py-3 px-4">Sorumlu Hekim</th>
+                      <th className="py-3 px-4 text-right">Rapor & İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {labs.map((lab) => (
+                      <tr key={lab.id} className="hover:bg-slate-50/70 transition">
+                        <td className="py-4 px-4 font-mono font-bold text-slate-900">{lab.id}</td>
+                        <td className="py-4 px-4">
+                          <span className="font-bold text-slate-900 block">{lab.petName}</span>
+                          <span className="text-[11px] text-slate-500">{lab.petType === 'cat' ? '🐈 Kedi' : '🐕 Köpek'}</span>
+                        </td>
+                        <td className="py-4 px-4 font-medium text-slate-700">{lab.ownerName}</td>
+                        <td className="py-4 px-4 font-medium text-slate-800">{lab.testType}</td>
+                        <td className="py-4 px-4 text-slate-500">{lab.testDate}</td>
+                        <td className="py-4 px-4 text-slate-700">{lab.veterinarianName}</td>
+                        <td className="py-4 px-4 text-right">
+                          <Link
+                            href={`/${lab.tenantSlug}/lab/${lab.id}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs border border-sky-200 transition"
+                          >
+                            <span>Raporu Aç</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: REFILLS & LOST PET ALERTS */}
+        {activeTab === 'refills' && (
+          <div className="space-y-8">
+            {/* Lost Pet SOS Alerts */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-xl font-black text-rose-950 flex items-center gap-2">
+                    <AlertTriangle className="w-5 h-5 text-rose-600" />
+                    <span>🚨 Pati İmdat & Kayıp Hayvan Bildirimleri ({lostAlerts.length})</span>
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Tasmadaki QR kodu taratan vatandaşların GPS konumu ve acil iletişim bilgileri.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {lostAlerts.map((alert) => (
+                  <div key={alert.id} className="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
+                        {alert.status === 'reunited' ? '✓ Bulundu & Kavuştu' : 'Acil Aktif Bildirim'}
+                      </span>
+                      <span className="text-xs text-slate-400">{alert.reportedAt.split('T')[0]}</span>
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-black text-slate-900">
+                        Hasta: {alert.petName} (Pasaport: {alert.passportId})
+                      </h4>
+                      <p className="text-xs text-slate-600 mt-1">
+                        <strong>Bulan Kişi:</strong> {alert.finderName} ({alert.finderPhone})
+                      </p>
+                      <p className="text-xs text-slate-600 mt-0.5">
+                        <strong>Konum:</strong> {alert.locationAddress || 'GPS Paylaşıldı'}
+                      </p>
+                      {alert.message && (
+                        <p className="text-xs italic text-slate-500 mt-1">&ldquo;{alert.message}&rdquo;</p>
+                      )}
+                    </div>
+                    <div className="pt-2 flex items-center gap-2 border-t border-slate-100">
+                      <a
+                        href={`tel:${alert.finderPhone}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Bulanı Ara</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${alert.finderPhone.replace(/[^0-9]/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs hover:bg-emerald-100 transition"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Chronic Medication Refills */}
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-xl font-black text-slate-900 flex items-center gap-2">
+                  <Pill className="w-5 h-5 text-emerald-600" />
+                  <span>Reçeteli İlaç & Sürekli Mama Talepleri ({refills.length})</span>
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Hasta sahiplerinin klinik eczanesinden teslim almak veya adrese kurye ile istemek için açtığı talepler.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                      <th className="py-3 px-4">Talep No</th>
+                      <th className="py-3 px-4">Hasta</th>
+                      <th className="py-3 px-4">Hasta Yakını</th>
+                      <th className="py-3 px-4">Talep Edilen İlaç / Mama</th>
+                      <th className="py-3 px-4">Miktar</th>
+                      <th className="py-3 px-4">Teslimat Tercihi</th>
+                      <th className="py-3 px-4">Durum</th>
+                      <th className="py-3 px-4 text-right">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {refills.map((ref) => (
+                      <tr key={ref.id} className="hover:bg-slate-50/70 transition">
+                        <td className="py-4 px-4 font-mono font-bold text-slate-900">{ref.id}</td>
+                        <td className="py-4 px-4 font-bold text-slate-900">{ref.petName}</td>
+                        <td className="py-4 px-4 text-slate-700">
+                          {ref.ownerName}
+                          <span className="block text-[11px] text-slate-400">{ref.ownerPhone}</span>
+                        </td>
+                        <td className="py-4 px-4 font-medium text-slate-900">{ref.medicationName}</td>
+                        <td className="py-4 px-4 text-slate-600">{ref.quantity}</td>
+                        <td className="py-4 px-4">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800">
+                            {ref.deliveryOption === 'clinic_pickup' ? '🏥 Klinik Teslim' : '🚚 Adrese Kurye'}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4">
+                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                            ref.status === 'ready' 
+                              ? 'bg-emerald-100 text-emerald-800' 
+                              : 'bg-amber-100 text-amber-800'
+                          }`}>
+                            {ref.status === 'ready' ? 'Hazırlandı' : 'Beklemede'}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4 text-right">
+                          <a
+                            href={`https://wa.me/${ref.ownerPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Merhaba ${ref.ownerName}, ${ref.petName} için ${ref.medicationName} talebiniz hazırlanmıştır.`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-sm"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            <span>Bilgilendir</span>
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

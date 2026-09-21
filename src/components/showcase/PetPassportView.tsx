@@ -9,11 +9,12 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { PetPassport, ClinicTenant } from '@/lib/types';
 import { 
   ShieldCheck, Award, QrCode, Printer, CheckCircle2, 
-  Calendar, AlertCircle, Sparkles, Heart, Activity, User, Phone, MapPin 
+  Calendar, AlertCircle, Sparkles, Heart, Activity, User, Phone, MapPin,
+  AlertTriangle, Navigation, MessageCircle, X
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -23,9 +24,80 @@ interface PetPassportViewProps {
 }
 
 export const PetPassportView: React.FC<PetPassportViewProps> = ({ passport, clinic }) => {
+  const [isSosOpen, setIsSosOpen] = useState(false);
+  const [finderName, setFinderName] = useState('');
+  const [finderPhone, setFinderPhone] = useState('');
+  const [finderLocation, setFinderLocation] = useState('');
+  const [isLocating, setIsLocating] = useState(false);
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [sosSent, setSosSent] = useState(false);
+
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
       window.print();
+    }
+  };
+
+  const handleGetLocation = () => {
+    if (!navigator.geolocation) {
+      alert('Tarayıcınız konum servisini desteklemiyor.');
+      return;
+    }
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setFinderLocation(`GPS: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`);
+        setIsLocating(false);
+      },
+      (err) => {
+        console.warn('Geolocation failed:', err);
+        setIsLocating(false);
+        alert('Konum alınamadı, lütfen bulunduğunuz adresi elle yazınız.');
+      }
+    );
+  };
+
+  const handleSendSos = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!finderName || !finderPhone) {
+      alert('Lütfen adınızı ve telefon numaranızı giriniz.');
+      return;
+    }
+
+    try {
+      await fetch('/api/lost-pet', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          passportId: passport.id,
+          tenantSlug: clinic.slug,
+          petName: passport.petName,
+          finderName,
+          finderPhone,
+          latitude: coords?.lat,
+          longitude: coords?.lng,
+          locationAddress: finderLocation,
+          message: 'Tasmadaki QR kod tarandı, dostunuz bulundu.',
+        })
+      });
+      setSosSent(true);
+
+      const mapLink = coords 
+        ? `https://maps.google.com/?q=${coords.lat},${coords.lng}`
+        : (finderLocation || 'Konum belirtilmedi');
+
+      const ownerWaMsg = `🚨 ACİL KAYIP HAYVAN BİLDİRİMİ!\n` +
+        `Merhaba ${passport.ownerName}, ${passport.petName} isimli dostunuzu buldum!\n` +
+        `👤 Bulan Kişi: ${finderName}\n` +
+        `📞 İletişim Telefonum: ${finderPhone}\n` +
+        `📍 Bulunduğumuz Konum: ${mapLink}\n` +
+        `Lütfen en kısa sürede bana ulaşın.`;
+
+      const waUrl = `https://wa.me/${passport.ownerPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(ownerWaMsg)}`;
+      window.open(waUrl, '_blank');
+    } catch (err) {
+      console.error('Failed to report found pet:', err);
     }
   };
 
@@ -33,7 +105,7 @@ export const PetPassportView: React.FC<PetPassportViewProps> = ({ passport, clin
     <div className="min-h-screen bg-slate-900 py-10 px-4 sm:px-6 lg:px-8 text-slate-100 flex flex-col items-center">
       
       {/* Top action buttons */}
-      <div className="w-full max-w-4xl flex items-center justify-between mb-8 print:hidden">
+      <div className="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-8 print:hidden">
         <Link
           href={`/${clinic.slug}`}
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-300 hover:text-white px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 transition"
@@ -42,15 +114,151 @@ export const PetPassportView: React.FC<PetPassportViewProps> = ({ passport, clin
         </Link>
 
         <div className="flex items-center gap-3">
+          {/* Lost Pet SOS Trigger */}
+          <button
+            onClick={() => setIsSosOpen(true)}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-white bg-rose-600 hover:bg-rose-500 px-4 py-2.5 rounded-xl shadow-lg transition animate-pulse"
+          >
+            <AlertTriangle className="w-4 h-4" />
+            <span>🚨 Bu Dostumuzu Buldum (Kayıp SOS)</span>
+          </button>
+
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 bg-emerald-400 hover:bg-emerald-300 px-5 py-2.5 rounded-xl shadow-lg transition"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 bg-emerald-400 hover:bg-emerald-300 px-4 py-2.5 rounded-xl shadow-lg transition"
           >
             <Printer className="w-4 h-4" />
-            <span>Yazdır / PDF Olarak Kaydet</span>
+            <span>Yazdır / PDF İndir</span>
           </button>
         </div>
       </div>
+
+      {/* Lost Pet SOS Modal */}
+      {isSosOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="relative bg-slate-900 border-2 border-rose-500/80 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-white">
+            <button
+              onClick={() => setIsSosOpen(false)}
+              className="absolute right-4 top-4 p-2 text-slate-400 hover:text-white rounded-full hover:bg-slate-800"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {sosSent ? (
+              <div className="text-center py-6">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="w-10 h-10" />
+                </div>
+                <h3 className="text-2xl font-black text-white">Bildirim İletildi!</h3>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  {passport.ownerName} ({passport.petName} sahibine) konumunuz ve iletişim numaranız WhatsApp üzerinden iletildi.
+                </p>
+                <div className="mt-6 space-y-3">
+                  <a
+                    href={`tel:${clinic.emergencyPhone}`}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Kliniği Acil Hattan Ara ({clinic.emergencyPhone})</span>
+                  </a>
+                  <button
+                    onClick={() => setIsSosOpen(false)}
+                    className="w-full py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700"
+                  >
+                    Kapat
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-black text-white">
+                      {passport.petName} Dostumuzu Buldunuz Mu?
+                    </h3>
+                    <p className="text-xs text-rose-300 font-semibold">
+                      Çip No: {passport.chipNumber}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-xs text-slate-300 mb-5 leading-relaxed">
+                  Lütfen bilgilerinizi giriniz. Tek dokunuşla hayvan sahibine WhatsApp ve SMS ile kesin GPS konumunuz iletilecektir.
+                </p>
+
+                <form onSubmit={handleSendSos} className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-300 mb-1">Adınız Soyadınız *</label>
+                    <input
+                      type="text"
+                      required
+                      value={finderName}
+                      onChange={(e) => setFinderName(e.target.value)}
+                      placeholder="Ad Soyad"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-300 mb-1">Telefon Numaranız *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={finderPhone}
+                      onChange={(e) => setFinderPhone(e.target.value)}
+                      placeholder="0532..."
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between items-center mb-1">
+                      <label className="text-xs font-bold text-slate-300">Bulunduğunuz Konum</label>
+                      <button
+                        type="button"
+                        onClick={handleGetLocation}
+                        disabled={isLocating}
+                        className="text-[11px] font-bold text-rose-400 hover:text-rose-300 inline-flex items-center gap-1"
+                      >
+                        <Navigation className="w-3 h-3" />
+                        <span>{isLocating ? 'Alınıyor...' : 'GPS Konumu Al'}</span>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={finderLocation}
+                      onChange={(e) => setFinderLocation(e.target.value)}
+                      placeholder="Örn: Moda Parkı Girişi, Kadıköy"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg transition-all active:scale-95"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Sahibe Konumumu & Acil Bildirimi Gönder</span>
+                  </button>
+
+                  <div className="pt-2 text-center">
+                    <a
+                      href={`tel:${clinic.emergencyPhone}`}
+                      className="text-xs font-semibold text-slate-400 hover:text-slate-200 underline"
+                    >
+                      Veya Kliniği 7/24 Acil Numaradan Arayın: {clinic.emergencyPhone}
+                    </a>
+                  </div>
+                </form>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
 
       {/* Main Passport Document Card */}
       <div className="w-full max-w-4xl bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 rounded-3xl border-2 border-amber-500/40 shadow-2xl p-6 sm:p-10 relative overflow-hidden print:border-slate-800 print:text-black print:bg-white">

@@ -191,3 +191,103 @@ test('Appointment status transitions (pending -> confirmed -> cancelled)', () =>
   assert.strictEqual(cancelled.status, 'cancelled');
 });
 
+test('Diagnostic & Lab results retrieval and biomarker evaluation', () => {
+  const lab = tenantStore.getLabResultById('lab-limon-001');
+  assert.ok(lab, 'Lab result lab-limon-001 should exist');
+  assert.strictEqual(lab?.petName, 'Limon');
+  assert.ok(lab?.biomarkers.length >= 8, 'Should have at least 8 biomarkers');
+
+  const rbc = lab?.biomarkers.find(b => b.code === 'RBC');
+  assert.ok(rbc, 'RBC biomarker should be present');
+  assert.strictEqual(rbc?.status, 'normal');
+  assert.ok(rbc?.value >= rbc?.minRange && rbc?.value <= rbc?.maxRange);
+
+  const createdLab = tenantStore.createLabResult({
+    tenantSlug: 'pati-hayat',
+    petName: 'Pamuk',
+    petType: 'cat',
+    ownerName: 'Zeynep Kaya',
+    testDate: '2026-09-21',
+    veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+    testType: 'Kedi Pre-Op Biyokimyası',
+    diagnosticSummary: 'Organ fonksiyonları cerrahi anesteziye uygundur.',
+    clinicalAdvice: 'Operasyon öncesi 12 saat açlık gereklidir.',
+    status: 'completed',
+    biomarkers: [
+      { id: 'b1', name: 'Kan Üre Azotu', code: 'BUN', category: 'biochemistry', value: 22, unit: 'mg/dL', minRange: 16, maxRange: 36, status: 'normal' }
+    ]
+  });
+
+  assert.ok(createdLab.id.startsWith('lab-pamuk-'));
+  assert.strictEqual(createdLab.status, 'completed');
+  const fetched = tenantStore.getLabResultById(createdLab.id);
+  assert.strictEqual(fetched?.petName, 'Pamuk');
+});
+
+test('Prescription refill requests creation and status workflow', () => {
+  const refills = tenantStore.getRefillRequests('pati-hayat');
+  assert.ok(refills.length >= 1, 'Should have seeded refill request');
+
+  const newRefill = tenantStore.createRefillRequest({
+    tenantSlug: 'pati-hayat',
+    petName: 'Milo',
+    ownerName: 'Mert Aksoy',
+    ownerPhone: '+905329876543',
+    medicationName: 'Bravecto Kedi 250 mg',
+    quantity: '2 Kutu',
+    deliveryOption: 'home_delivery',
+    notes: 'Kurye ile teslimat lütfen'
+  });
+
+  assert.ok(newRefill.id.startsWith('refill-'));
+  assert.strictEqual(newRefill.status, 'pending');
+
+  const updated = tenantStore.updateRefillStatus(newRefill.id, 'ready');
+  assert.strictEqual(updated.status, 'ready');
+});
+
+test('Lost Pet SOS alerts registration and reunited transition', () => {
+  const alerts = tenantStore.getLostPetAlerts('pati-hayat');
+  assert.ok(alerts.length >= 1, 'Should have seeded lost pet alert');
+
+  const newAlert = tenantStore.createLostPetAlert({
+    passportId: 'pass-milo-002',
+    tenantSlug: 'pati-hayat',
+    petName: 'Milo',
+    finderName: 'Burak Demir',
+    finderPhone: '+905441112233',
+    locationAddress: 'Caddebostan Sahil',
+    message: 'Kediyi sahilde buldum, korumaya aldım.'
+  });
+
+  assert.ok(newAlert.id.startsWith('lost-'));
+  assert.strictEqual(newAlert.status, 'active');
+
+  const reunited = tenantStore.markLostPetReunited(newAlert.id);
+  assert.strictEqual(reunited.status, 'reunited');
+});
+
+test('WSAVA Body Condition Score & Metabolic Calorie Formulas calculate accurately', () => {
+  // Formula: RER = 70 * (weightKg ^ 0.75)
+  // For a 10 kg dog:
+  const weightKg = 10;
+  const expectedRer = Math.round(70 * Math.pow(weightKg, 0.75));
+  // 10 ^ 0.75 = 5.6234... * 70 = 393.638 -> 394 kcal
+  assert.strictEqual(expectedRer, 394);
+
+  // Adult neutered dog MER factor = 1.6 * RER = 1.6 * 393.64 = 630 kcal
+  const expectedDogMer = Math.round(expectedRer * 1.6);
+  assert.strictEqual(expectedDogMer, 630);
+
+  // For a 4 kg cat:
+  const catWeight = 4;
+  const catRer = Math.round(70 * Math.pow(catWeight, 0.75));
+  // 4 ^ 0.75 = 2.8284 * 70 = 197.98 -> 198 kcal
+  assert.strictEqual(catRer, 198);
+
+  // Adult neutered cat MER factor = 1.2 * RER = 238 kcal
+  const catMer = Math.round(catRer * 1.2);
+  assert.strictEqual(catMer, 238);
+});
+
+

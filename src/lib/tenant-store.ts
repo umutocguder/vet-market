@@ -7,7 +7,15 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
-import type { ClinicTenant, AppointmentRequest, PetPassport, ClinicProduct } from './types.ts';
+import type { 
+  ClinicTenant, 
+  AppointmentRequest, 
+  PetPassport, 
+  ClinicProduct,
+  LabTestResult,
+  PrescriptionRefillRequest,
+  LostPetAlert
+} from './types.ts';
 
 const INITIAL_TENANTS: ClinicTenant[] = [
   {
@@ -494,11 +502,97 @@ const INITIAL_PRODUCTS: ClinicProduct[] = [
   }
 ];
 
+const INITIAL_LAB_RESULTS: LabTestResult[] = [
+  {
+    id: 'lab-limon-001',
+    tenantSlug: 'pati-hayat',
+    passportId: 'pass-limon-001',
+    petName: 'Limon',
+    petType: 'dog',
+    ownerName: 'Deniz Kaya',
+    ownerPhone: '+90 (533) 123 45 67',
+    testDate: '2026-08-15',
+    veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+    testType: 'Tam Kan Sayımı (Hemogram) & Karaciğer-Böbrek Biyokimyası',
+    diagnosticSummary: 'Tüm hematolojik ve biyokimyasal parametreler normal fizyolojik sınırlardadır. Karaciğer enzim değerleri ve böbrek filtrasyonu mükemmel durumda.',
+    clinicalAdvice: 'Yıllık koruyucu geriatri öncesi rutin kontrol başarıyla tamamlandı. Rutin kardiyo ve paraziter koruma takvimine devam edilmesi tavsiye edilir.',
+    status: 'completed',
+    createdAt: '2026-08-15T11:30:00Z',
+    biomarkers: [
+      { id: 'bm-1', name: 'Alyuvar (Eritrosit / RBC)', code: 'RBC', category: 'hemogram', value: 7.2, unit: 'M/µL', minRange: 5.5, maxRange: 8.5, status: 'normal', interpretation: 'Fizyolojik aralıkta, oksijen taşıma kapasitesi sağlıklı.' },
+      { id: 'bm-2', name: 'Akyuvar (Lökosit / WBC)', code: 'WBC', category: 'hemogram', value: 9.4, unit: 'K/µL', minRange: 6.0, maxRange: 17.0, status: 'normal', interpretation: 'Enfeksiyon veya inflamasyon bulgusu yok.' },
+      { id: 'bm-3', name: 'Hemoglobin (HGB)', code: 'HGB', category: 'hemogram', value: 16.1, unit: 'g/dL', minRange: 12.0, maxRange: 18.0, status: 'normal', interpretation: 'Normal.' },
+      { id: 'bm-4', name: 'Trombosit (Platelet / PLT)', code: 'PLT', category: 'hemogram', value: 320, unit: 'K/µL', minRange: 175, maxRange: 500, status: 'normal', interpretation: 'Pıhtılaşma hücre sayısı dengeli.' },
+      { id: 'bm-5', name: 'Alanin Aminotransferaz (ALT)', code: 'ALT', category: 'biochemistry', value: 42, unit: 'U/L', minRange: 10, maxRange: 100, status: 'normal', interpretation: 'Karaciğer parankim hasarı yok.' },
+      { id: 'bm-6', name: 'Kan Üre Azotu (BUN)', code: 'BUN', category: 'biochemistry', value: 18, unit: 'mg/dL', minRange: 7, maxRange: 27, status: 'normal', interpretation: 'Böbrek süzme fonksiyonu optimum.' },
+      { id: 'bm-7', name: 'Kreatinin (CREA)', code: 'CREA', category: 'biochemistry', value: 1.1, unit: 'mg/dL', minRange: 0.5, maxRange: 1.5, status: 'normal', interpretation: 'Böbrek glomerüler filtrasyon normal.' },
+      { id: 'bm-8', name: 'Açlık Kan Şekeri (GLU)', code: 'GLU', category: 'biochemistry', value: 94, unit: 'mg/dL', minRange: 74, maxRange: 143, status: 'normal', interpretation: 'Glikoz metabolizması dengeli.' }
+    ]
+  },
+  {
+    id: 'lab-milo-002',
+    tenantSlug: 'pati-hayat',
+    passportId: 'pass-milo-002',
+    petName: 'Milo',
+    petType: 'cat',
+    ownerName: 'Mert Aksoy',
+    ownerPhone: '+90 (532) 987 65 43',
+    testDate: '2026-09-02',
+    veterinarianName: 'Vet. Hek. Caner Demir',
+    testType: 'Kedi Renal & Üriner Takip Biyokimyası',
+    diagnosticSummary: 'Böbrek ve elektrolit parametreleri genç kedi profiline uygun ve stabildir.',
+    clinicalAdvice: 'Kısırlaştırılmış erkek kedilerde idrar yolu sağlığı için yaş mama tüketimi ve filtrelenmiş su pınarı kullanımı teşvik edilmelidir.',
+    status: 'completed',
+    createdAt: '2026-09-02T15:00:00Z',
+    biomarkers: [
+      { id: 'bm-9', name: 'Kan Üre Azotu (BUN)', code: 'BUN', category: 'biochemistry', value: 26, unit: 'mg/dL', minRange: 16, maxRange: 36, status: 'normal', interpretation: 'Normal.' },
+      { id: 'bm-10', name: 'Kreatinin (CREA)', code: 'CREA', category: 'biochemistry', value: 1.5, unit: 'mg/dL', minRange: 0.8, maxRange: 2.4, status: 'normal', interpretation: 'Stabil.' },
+      { id: 'bm-11', name: 'İnorganik Fosfor (PHOS)', code: 'PHOS', category: 'biochemistry', value: 4.5, unit: 'mg/dL', minRange: 3.1, maxRange: 7.5, status: 'normal', interpretation: 'Normal.' },
+      { id: 'bm-12', name: 'Alanin Aminotransferaz (ALT)', code: 'ALT', category: 'biochemistry', value: 58, unit: 'U/L', minRange: 12, maxRange: 130, status: 'normal', interpretation: 'Karaciğer sağlıklı.' }
+    ]
+  }
+];
+
+const INITIAL_REFILLS: PrescriptionRefillRequest[] = [
+  {
+    id: 'refill-101',
+    tenantSlug: 'pati-hayat',
+    petName: 'Limon',
+    ownerName: 'Deniz Kaya',
+    ownerPhone: '+90 (533) 123 45 67',
+    passportId: 'pass-limon-001',
+    medicationName: 'NexGard Spectra Çiğneme Tableti (15-30 kg)',
+    quantity: '1 Kutu (3 Tablet)',
+    deliveryOption: 'clinic_pickup',
+    notes: 'Aylık rutin iç-dış parazit dozu için reçete yenilemesi',
+    status: 'ready',
+    createdAt: '2026-09-20T10:15:00Z'
+  }
+];
+
+const INITIAL_LOST_PET_ALERTS: LostPetAlert[] = [
+  {
+    id: 'lost-101',
+    passportId: 'pass-limon-001',
+    tenantSlug: 'pati-hayat',
+    petName: 'Limon',
+    finderName: 'Ahmet Yılmaz',
+    finderPhone: '+90 (542) 987 65 43',
+    locationAddress: 'Moda Parkı Girişi, Kadıköy / İstanbul',
+    message: 'Tasmadaki QR kodu tarattım, dostunuz burada güvende.',
+    reportedAt: '2026-09-18T16:40:00Z',
+    status: 'reunited'
+  }
+];
+
 class TenantStore {
   private tenants: Map<string, ClinicTenant> = new Map();
   private appointments: AppointmentRequest[] = [];
   private passports: Map<string, PetPassport> = new Map();
   private products: Map<string, ClinicProduct[]> = new Map();
+  private labResults: Map<string, LabTestResult> = new Map();
+  private refillRequests: PrescriptionRefillRequest[] = [];
+  private lostPetAlerts: LostPetAlert[] = [];
 
   constructor() {
     INITIAL_TENANTS.forEach(tenant => {
@@ -514,6 +608,13 @@ class TenantStore {
       list.push(product);
       this.products.set(product.tenantSlug, list);
     });
+
+    INITIAL_LAB_RESULTS.forEach(lab => {
+      this.labResults.set(lab.id, lab);
+    });
+
+    this.refillRequests = [...INITIAL_REFILLS];
+    this.lostPetAlerts = [...INITIAL_LOST_PET_ALERTS];
   }
 
   public getAllTenants(): ClinicTenant[] {
@@ -702,6 +803,79 @@ class TenantStore {
     list.push(product);
     this.products.set(data.tenantSlug, list);
     return product;
+  }
+
+  public getLabResultById(id: string): LabTestResult | undefined {
+    return this.labResults.get(id);
+  }
+
+  public getLabResultsByTenant(slug: string): LabTestResult[] {
+    return Array.from(this.labResults.values()).filter(l => l.tenantSlug === slug);
+  }
+
+  public createLabResult(data: Omit<LabTestResult, 'id' | 'createdAt'>): LabTestResult {
+    const id = `lab-${data.petName.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now().toString().slice(-4)}`;
+    const labResult: LabTestResult = {
+      ...data,
+      id,
+      createdAt: new Date().toISOString(),
+    };
+    this.labResults.set(id, labResult);
+    return labResult;
+  }
+
+  public getRefillRequests(tenantSlug?: string): PrescriptionRefillRequest[] {
+    if (tenantSlug) {
+      return this.refillRequests.filter(r => r.tenantSlug === tenantSlug);
+    }
+    return this.refillRequests;
+  }
+
+  public createRefillRequest(data: Omit<PrescriptionRefillRequest, 'id' | 'createdAt' | 'status'>): PrescriptionRefillRequest {
+    const refill: PrescriptionRefillRequest = {
+      ...data,
+      id: `refill-${Date.now().toString().slice(-6)}`,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+    this.refillRequests.unshift(refill);
+    return refill;
+  }
+
+  public updateRefillStatus(id: string, status: PrescriptionRefillRequest['status']): PrescriptionRefillRequest {
+    const item = this.refillRequests.find(r => r.id === id);
+    if (!item) {
+      throw new Error(`Refill request "${id}" not found.`);
+    }
+    item.status = status;
+    return item;
+  }
+
+  public getLostPetAlerts(tenantSlug?: string): LostPetAlert[] {
+    if (tenantSlug) {
+      return this.lostPetAlerts.filter(a => a.tenantSlug === tenantSlug);
+    }
+    return this.lostPetAlerts;
+  }
+
+  public createLostPetAlert(data: Omit<LostPetAlert, 'id' | 'reportedAt' | 'status'>): LostPetAlert {
+    const alert: LostPetAlert = {
+      ...data,
+      id: `lost-${Date.now().toString().slice(-6)}`,
+      status: 'active',
+      reportedAt: new Date().toISOString(),
+    };
+    this.lostPetAlerts.unshift(alert);
+    return alert;
+  }
+
+  public markLostPetReunited(id: string): LostPetAlert {
+    const alert = this.lostPetAlerts.find(a => a.id === id);
+    if (!alert) {
+      throw new Error(`Lost pet alert "${id}" not found.`);
+    }
+    alert.status = 'reunited';
+    return alert;
   }
 }
 

@@ -26,6 +26,9 @@ import { VetAiAssistant } from '@/components/showcase/VetAiAssistant';
 import { ClinicFooter } from '@/components/showcase/ClinicFooter';
 import { BookingModal } from '@/components/showcase/BookingModal';
 import { FloatingMobileBar } from '@/components/showcase/FloatingMobileBar';
+import { PetBcsCalculator } from '@/components/showcase/PetBcsCalculator';
+import { SurgeryPreOpGuide } from '@/components/showcase/SurgeryPreOpGuide';
+import { PrescriptionRefillModal } from '@/components/showcase/PrescriptionRefillModal';
 import { Star, MessageSquareQuote, Heart, Calendar } from 'lucide-react';
 
 interface ClinicShowcaseProps {
@@ -34,6 +37,8 @@ interface ClinicShowcaseProps {
 
 export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isRefillOpen, setIsRefillOpen] = useState(false);
+  const [lang, setLang] = useState<'tr' | 'en'>('tr');
   const [selectedService, setSelectedService] = useState<ClinicService | null>(null);
   const [selectedDoctor, setSelectedDoctor] = useState<StaffDoctor | null>(null);
   const [selectedPackageName, setSelectedPackageName] = useState<string | null>(null);
@@ -71,7 +76,13 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
   return (
     <div style={themeStyles} className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900 pb-16 sm:pb-0">
       {/* Header */}
-      <ClinicHeader clinic={clinic} onOpenBooking={handleOpenBooking} />
+      <ClinicHeader 
+        clinic={clinic} 
+        onOpenBooking={handleOpenBooking} 
+        onOpenRefill={() => setIsRefillOpen(true)}
+        lang={lang}
+        onToggleLang={() => setLang(lang === 'tr' ? 'en' : 'tr')}
+      />
 
       {/* Main Content */}
       <main className="flex-1">
@@ -83,6 +94,12 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
 
         {/* Pet Age & Vaccine Schedule Calculator */}
         <VaccineCalculator clinic={clinic} onOpenBooking={handleOpenBooking} />
+
+        {/* Body Condition Score (BCS) & Daily Calorie Calculator */}
+        <PetBcsCalculator tenant={clinic} lang={lang} />
+
+        {/* Surgical Pre-Op & Anesthesia Guide */}
+        <SurgeryPreOpGuide tenant={clinic} lang={lang} />
 
         {/* Services Grid with Category Filter */}
         <ServicesGrid clinic={clinic} onSelectService={handleSelectService} />
@@ -206,6 +223,14 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
         preselectedService={selectedService}
         preselectedDoctor={selectedDoctor}
         preselectedPackageName={selectedPackageName}
+      />
+
+      {/* Prescription Refill Modal */}
+      <PrescriptionRefillModal
+        tenant={clinic}
+        isOpen={isRefillOpen}
+        onClose={() => setIsRefillOpen(false)}
+        lang={lang}
       />
     </div>
   );
