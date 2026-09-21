@@ -188,4 +188,71 @@ export interface ClinicProduct {
   inStock: boolean;
 }
 
+export type LabBiomarkerCategory = 'hemogram' | 'biochemistry' | 'urinalysis' | 'electrolytes';
+export type LabBiomarkerStatus = 'normal' | 'low' | 'high' | 'critical';
+
+export interface LabBiomarker {
+  id: string;
+  name: string;
+  code: string;
+  category: LabBiomarkerCategory;
+  value: number;
+  unit: string;
+  minRange: number;
+  maxRange: number;
+  status: LabBiomarkerStatus;
+  interpretation?: string;
+}
+
+export interface LabTestResult {
+  id: string;
+  tenantSlug: string;
+  passportId?: string;
+  petName: string;
+  petType: PetType;
+  ownerName: string;
+  ownerPhone?: string;
+  testDate: string;
+  veterinarianName: string;
+  testType: string;
+  biomarkers: LabBiomarker[];
+  diagnosticSummary: string;
+  clinicalAdvice: string;
+  status: 'completed' | 'processing' | 'reviewed';
+  createdAt: string;
+}
+
+export interface PrescriptionRefillRequest {
+  id: string;
+  tenantSlug: string;
+  petName: string;
+  ownerName: string;
+  ownerPhone: string;
+  passportId?: string;
+  medicationName: string;
+  quantity: string;
+  deliveryOption: 'clinic_pickup' | 'home_delivery';
+  notes?: string;
+  status: 'pending' | 'approved' | 'ready' | 'completed';
+  createdAt: string;
+}
+
+export interface LostPetAlert {
+  id: string;
+  passportId: string;
+  tenantSlug: string;
+  petName: string;
+  finderName: string;
+  finderPhone: string;
+  latitude?: number;
+  longitude?: number;
+  locationAddress?: string;
+  message?: string;
+  reportedAt: string;
+  status: 'active' | 'reunited';
+}
+
+export type SupportedLocale = 'tr' | 'en';
+
+
 

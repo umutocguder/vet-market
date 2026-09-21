@@ -16,24 +16,47 @@ import { Phone, ShieldAlert, Calendar, MessageCircle, Menu, X, Clock } from 'luc
 interface ClinicHeaderProps {
   clinic: ClinicTenant;
   onOpenBooking: () => void;
+  onOpenRefill?: () => void;
+  lang?: 'tr' | 'en';
+  onToggleLang?: () => void;
 }
 
-export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ clinic, onOpenBooking }) => {
+export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ 
+  clinic, 
+  onOpenBooking, 
+  onOpenRefill,
+  lang = 'tr',
+  onToggleLang
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all">
       {/* Top emergency announcement bar */}
       {clinic.emergencyAvailable247 && (
-        <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-rose-600 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex items-center justify-center gap-2 shadow-inner">
-          <ShieldAlert className="w-4 h-4 animate-pulse text-white shrink-0" />
-          <span>7/24 Acil & Nöbetçi Veteriner Hattı:</span>
-          <a
-            href={`tel:${clinic.emergencyPhone}`}
-            className="underline font-black tracking-wide hover:text-rose-100 transition"
-          >
-            {clinic.emergencyPhone}
-          </a>
+        <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-rose-600 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex items-center justify-between shadow-inner max-w-7xl mx-auto">
+          <div className="flex items-center gap-2 mx-auto">
+            <ShieldAlert className="w-4 h-4 animate-pulse text-white shrink-0" />
+            <span>{lang === 'tr' ? '7/24 Acil & Nöbetçi Veteriner Hattı:' : '24/7 Emergency Hospital Line:'}</span>
+            <a
+              href={`tel:${clinic.emergencyPhone}`}
+              className="underline font-black tracking-wide hover:text-rose-100 transition"
+            >
+              {clinic.emergencyPhone}
+            </a>
+          </div>
+
+          {/* Quick Lang Switcher in Top Bar */}
+          {onToggleLang && (
+            <button
+              onClick={onToggleLang}
+              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition border border-white/30 shrink-0"
+              title="Dili Değiştir / Switch Language"
+            >
+              <span>🌐</span>
+              <span>{lang === 'tr' ? 'EN' : 'TR'}</span>
+            </button>
+          )}
         </div>
       )}
 
@@ -53,7 +76,7 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ clinic, onOpenBookin
               </h1>
               <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span>Açık</span>
+                <span>{lang === 'tr' ? 'Açık' : 'Open'}</span>
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium">
@@ -63,25 +86,41 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ clinic, onOpenBookin
         </div>
 
         {/* Navigation items (desktop) */}
-        <nav className="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-bold text-slate-600">
-          <a href="#services" className="hover:text-slate-900 transition">Hizmetler</a>
-          <a href="#pharmacy" className="hover:text-slate-900 transition">Klinik Eczane</a>
-          <a href="#calculator" className="hover:text-slate-900 transition">Aşı Hesaplayıcı</a>
-          <a href="#packages" className="hover:text-slate-900 transition">Paketler</a>
-          <a href="#doctors" className="hover:text-slate-900 transition">Hekimler</a>
+        <nav className="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-600">
+          <a href="#services" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Hizmetler' : 'Services'}</a>
+          <a href="#bcs-calculator" className="hover:text-emerald-700 text-emerald-700 flex items-center gap-1 transition">
+            <span>{lang === 'tr' ? 'Kondisyon & Kalori' : 'BCS & Diet'}</span>
+            <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded font-black">YENİ</span>
+          </a>
+          <a href="#surgery-guide" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Cerrahi Rehberi' : 'Pre-Op Guide'}</a>
+          <a href="#pharmacy" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Klinik Eczane' : 'Pharmacy'}</a>
+          <a href={`/${clinic.slug}/lab/lab-limon-001`} target="_blank" className="text-sky-600 hover:text-sky-700 flex items-center gap-1 font-bold transition">
+            <span>{lang === 'tr' ? 'Tahlil Sonuçları' : 'Lab Results'}</span>
+            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-mono">LAB</span>
+          </a>
           <a href={`/${clinic.slug}/passport/pass-limon-001`} target="_blank" className="text-amber-600 hover:text-amber-700 flex items-center gap-1 font-extrabold transition">
-            <span>Örnek Aşı Karnesi</span>
+            <span>{lang === 'tr' ? 'Aşı Karnesi' : 'Passport'}</span>
             <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">QR</span>
           </a>
         </nav>
 
         {/* Quick Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {onOpenRefill && (
+            <button
+              onClick={onOpenRefill}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition border border-slate-200"
+            >
+              <span>💊</span>
+              <span>{lang === 'tr' ? 'Reçete Yenile' : 'Refill'}</span>
+            </button>
+          )}
+
           <a
             href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(`Merhaba ${clinic.name}, danışmak ve randevu almak istiyorum.`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition border border-emerald-200 shadow-sm"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition border border-emerald-200 shadow-sm"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" />
             <span>WhatsApp</span>
@@ -89,17 +128,17 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ clinic, onOpenBookin
 
           <button
             onClick={onOpenBooking}
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg transition hover:opacity-95 active:scale-95"
+            className="inline-flex items-center gap-2 px-4 sm:px-4.5 py-2.5 rounded-xl text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg transition hover:opacity-95 active:scale-95"
             style={{ backgroundColor: clinic.theme.primaryColor }}
           >
             <Calendar className="w-4 h-4" />
-            <span>Randevu Al</span>
+            <span>{lang === 'tr' ? 'Randevu Al' : 'Book'}</span>
           </button>
 
           {/* Mobile hamburger button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition"
+            className="xl:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition"
             aria-label="Menüyü Aç"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
