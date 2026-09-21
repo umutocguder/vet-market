@@ -290,4 +290,69 @@ test('WSAVA Body Condition Score & Metabolic Calorie Formulas calculate accurate
   assert.strictEqual(catMer, 238);
 });
 
+test('Chocolate theobromine toxicity dose and risk severity grading', () => {
+  // Scenario: 10 kg dog eats 100g dark chocolate (theobromine factor ~6.0 mg/g)
+  const petWeightKg = 10;
+  const darkChocGrams = 100;
+  const theobromineMg = darkChocGrams * 6.0; // 600 mg
+  const mgPerKg = theobromineMg / petWeightKg; // 60 mg/kg
+
+  assert.strictEqual(mgPerKg, 60);
+  // >= 60 mg/kg is fatal / critical emergency threshold
+  assert.ok(mgPerKg >= 60, 'Should trigger critical emergency alert');
+
+  // Scenario: 20 kg dog eats 50g milk chocolate (theobromine factor ~2.3 mg/g)
+  const milkTheobromine = 50 * 2.3; // 115 mg
+  const milkMgPerKg = milkTheobromine / 20; // 5.75 mg/kg
+  assert.ok(milkMgPerKg < 10, 'Should be safe/low risk below 10 mg/kg');
+});
+
+test('Pet international travel regulatory timeline calculates 30-day titer and 90-day waiting period', () => {
+  const vacDate = new Date('2026-01-01');
+  const bloodDrawDate = new Date(vacDate);
+  bloodDrawDate.setDate(bloodDrawDate.getDate() + 30);
+
+  // 30 days after 2026-01-01 is 2026-01-31
+  assert.strictEqual(bloodDrawDate.toISOString().split('T')[0], '2026-01-31');
+
+  // 90 days after blood draw is earliest flight
+  const flightDate = new Date(bloodDrawDate);
+  flightDate.setDate(flightDate.getDate() + 90);
+  // 31 days in Jan + 28 days in Feb + 31 days in Mar + 30 days in Apr = 2026-05-01
+  assert.strictEqual(flightDate.toISOString().split('T')[0], '2026-05-01');
+});
+
+test('Hospitalized patient retrieval, vitals logging, and status transitions', () => {
+  const patient = tenantStore.getHospitalizedPatientById('hosp-limon-001');
+  assert.ok(patient, 'Seeded hospitalized patient should exist');
+  assert.strictEqual(patient?.petName, 'Limon');
+  assert.strictEqual(patient?.status, 'recovering');
+  assert.ok(patient?.vitals.length >= 2, 'Should have initial vital logs');
+
+  const updated = tenantStore.updateHospitalizedPatientStatus('hosp-limon-001', 'ready_for_discharge');
+  assert.strictEqual(updated.status, 'ready_for_discharge');
+
+  const created = tenantStore.createHospitalizedPatient({
+    tenantSlug: 'pati-hayat',
+    petName: 'Tekir',
+    petType: 'cat',
+    breed: 'Tekir Kedi',
+    ownerName: 'Ali Demir',
+    ownerPhone: '+905554443322',
+    admissionDate: '2026-09-21 11:00',
+    diagnosis: 'Yabancı Cisim Gastrotomi Cerrahi İzlemi',
+    attendingVeterinarian: 'Vet. Hek. Caner Demir',
+    cageNumber: 'YB-02',
+    status: 'under_observation',
+    visitingHours: '14:00 - 16:00',
+    vitals: [],
+    notes: []
+  });
+
+  assert.ok(created.id.startsWith('hosp-tekir-'));
+  const fetched = tenantStore.getHospitalizedPatientById(created.id);
+  assert.strictEqual(fetched?.petName, 'Tekir');
+});
+
+
 

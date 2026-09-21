@@ -29,6 +29,10 @@ import { FloatingMobileBar } from '@/components/showcase/FloatingMobileBar';
 import { PetBcsCalculator } from '@/components/showcase/PetBcsCalculator';
 import { SurgeryPreOpGuide } from '@/components/showcase/SurgeryPreOpGuide';
 import { PrescriptionRefillModal } from '@/components/showcase/PrescriptionRefillModal';
+import { PetToxicityCalculator } from '@/components/showcase/PetToxicityCalculator';
+import { PetTravelRabiesGuide } from '@/components/showcase/PetTravelRabiesGuide';
+import { DentalHealthAssessment } from '@/components/showcase/DentalHealthAssessment';
+import { SeniorPetQualityOfLife } from '@/components/showcase/SeniorPetQualityOfLife';
 import { Star, MessageSquareQuote, Heart, Calendar } from 'lucide-react';
 
 interface ClinicShowcaseProps {
@@ -92,11 +96,20 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
         {/* Emergency Triage & Symptom Checker */}
         <EmergencyTriage clinic={clinic} />
 
+        {/* Emergency Chocolate & Household Toxicity Calculator */}
+        <PetToxicityCalculator tenant={clinic} lang={lang} />
+
         {/* Pet Age & Vaccine Schedule Calculator */}
         <VaccineCalculator clinic={clinic} onOpenBooking={handleOpenBooking} />
 
+        {/* International Travel & Rabies Titer (FAVN) Protocol */}
+        <PetTravelRabiesGuide tenant={clinic} lang={lang} />
+
         {/* Body Condition Score (BCS) & Daily Calorie Calculator */}
         <PetBcsCalculator tenant={clinic} lang={lang} />
+
+        {/* Oral & Periodontal Disease Assessment */}
+        <DentalHealthAssessment tenant={clinic} onOpenBooking={handleOpenBooking} lang={lang} />
 
         {/* Surgical Pre-Op & Anesthesia Guide */}
         <SurgeryPreOpGuide tenant={clinic} lang={lang} />
@@ -109,6 +122,9 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
 
         {/* Health Care Packages */}
         <HealthPackages clinic={clinic} onSelectPackage={handleSelectPackage} />
+
+        {/* Senior Pet Quality of Life (HHHHHMM Palliative Scale) */}
+        <SeniorPetQualityOfLife tenant={clinic} lang={lang} />
 
         {/* Clinic Facilities & Equipment Tour */}
         <FacilitiesSection clinic={clinic} />
