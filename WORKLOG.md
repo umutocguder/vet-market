@@ -59,4 +59,32 @@
   - `src/components/showcase/ClinicShowcase.tsx`
   - `WORKLOG.md`
 - **Current Status**: Dev server running on `http://localhost:3005`, all 7 tests passing (`npm test`), production build clean (`npm run build`).
-- **Next Steps**: Await user feedback on the new aesthetic.
+- **Next Steps**: Features expansion.
+
+### [2026-09-21 14:38] Major Feature Expansion: Digital Passports, AI Triage, Prescription Showcase, Vaccine Calculator & Admin CRM
+- **Task & Goal**: Expand platform with 5 major features providing maximum clinical and commercial value to veterinary clinics and enabling the sales rep to pitch a complete ecosystem.
+- **Decisions**:
+  - Implemented **Digital QR Pet Health & Vaccine Passport** (`PetPassportView`, `/[slug]/passport/[id]`) with microchip barcodes, verified vaccination status, and printable PDF export.
+  - Implemented **Clinic Prescription Diets & Pharmacy Showcase** (`ProductShowcase`, `/api/products`) with 1-click WhatsApp order integration.
+  - Implemented **Interactive 24/7 Veterinary AI Triage Assistant** (`VetAiAssistant`) with symptom knowledge base, emergency severity tags, and instant hospital dispatch.
+  - Implemented **Smart Pet Vaccination & Human Age Calculator** (`VaccineCalculator`) computing biological age and generating custom 12-month preventative schedules.
+  - Upgraded **Admin & CRM Suite** (`/admin`) with multi-tab dashboard: Clinics Generator, Appointment CRM with status management and WhatsApp confirmation, Digital Passport creator, and Product Catalog manager.
+  - Added REST APIs: `/api/passports`, `/api/products`, and enhanced `/api/appointments` with PATCH handler.
+  - Expanded unit/integration test suite in `tests/tenant_engine.test.js` to 12 passing tests.
+- **Affected Files**:
+  - `src/lib/types.ts`, `src/lib/tenant-store.ts`
+  - `src/app/api/passports/route.ts` (NEW)
+  - `src/app/api/products/route.ts` (NEW)
+  - `src/app/api/appointments/route.ts`
+  - `src/components/showcase/PetPassportView.tsx` (NEW)
+  - `src/components/showcase/ProductShowcase.tsx` (NEW)
+  - `src/components/showcase/VetAiAssistant.tsx` (NEW)
+  - `src/components/showcase/VaccineCalculator.tsx` (NEW)
+  - `src/app/[slug]/passport/[id]/page.tsx` (NEW)
+  - `src/components/layout/ClinicHeader.tsx`
+  - `src/components/showcase/ClinicShowcase.tsx`
+  - `src/app/admin/page.tsx`
+  - `tests/tenant_engine.test.js`
+  - `WORKLOG.md`
+- **Current Status**: Dev server live on `http://localhost:3005`, all 12 automated tests passing (`npm test`), production build 100% verified (`npm run build`). Ready for client pitch.
+- **Next Steps**: Await user demonstration feedback.

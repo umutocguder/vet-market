@@ -112,6 +112,7 @@ export interface ClinicTenant {
   };
   ratingAverage: number;
   reviewsCount: number;
+  products?: ClinicProduct[];
   socialLinks: {
     instagram?: string;
     facebook?: string;
@@ -139,4 +140,52 @@ export interface AppointmentRequest {
   status: 'pending' | 'confirmed' | 'cancelled';
   createdAt: string;
 }
+
+export interface VaccineRecord {
+  id: string;
+  name: string;
+  administeredDate: string;
+  nextDueDate: string;
+  batchNumber: string;
+  veterinarianName: string;
+  status: 'completed' | 'due_soon' | 'overdue';
+}
+
+export interface PetPassport {
+  id: string;
+  tenantSlug: string;
+  petName: string;
+  petType: PetType;
+  breed: string;
+  chipNumber: string;
+  birthDate: string;
+  gender: 'male' | 'female';
+  isNeutered: boolean;
+  photoUrl: string;
+  bloodType?: string;
+  weightKg: number;
+  ownerName: string;
+  ownerPhone: string;
+  ownerAddress: string;
+  vaccinations: VaccineRecord[];
+  medicalAlerts: string[];
+  issuedAt: string;
+}
+
+export type ProductCategory = 'prescription_diet' | 'supplement' | 'parasite_care' | 'hygiene';
+
+export interface ClinicProduct {
+  id: string;
+  tenantSlug: string;
+  name: string;
+  brand: string;
+  category: ProductCategory;
+  description: string;
+  targetCondition: string;
+  imageUrl: string;
+  isPrescriptionOnly: boolean;
+  packageSize: string;
+  inStock: boolean;
+}
+
 

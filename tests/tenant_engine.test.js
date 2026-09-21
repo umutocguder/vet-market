@@ -110,3 +110,84 @@ test('Appointment booking creation and tenant filtering', () => {
   const otherBookings = tenantStore.getAppointments('non-existent-clinic');
   assert.strictEqual(otherBookings.length, 0);
 });
+
+test('Digital Pet Passport retrieval and issuance', () => {
+  const limonPassport = tenantStore.getPassportById('pass-limon-001');
+  assert.ok(limonPassport, 'Passport for Limon should exist');
+  assert.strictEqual(limonPassport?.petName, 'Limon');
+  assert.strictEqual(limonPassport?.chipNumber, 'TR-990-00012345678');
+  assert.ok(limonPassport?.vaccinations.length > 0, 'Should have vaccination records');
+
+  const newPassport = tenantStore.createPassport({
+    tenantSlug: 'pati-hayat',
+    petName: 'Duman',
+    petType: 'cat',
+    breed: 'Van Kedisi',
+    chipNumber: 'TR-990-88776655443',
+    birthDate: '2024-02-01',
+    gender: 'male',
+    isNeutered: false,
+    photoUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba',
+    weightKg: 3.8,
+    ownerName: 'Ayşe Demir',
+    ownerPhone: '+90 (555) 999 88 77',
+    ownerAddress: 'Kadıköy',
+    medicalAlerts: ['Alerjik reaksiyon yok'],
+    vaccinations: []
+  });
+
+  assert.ok(newPassport.id.startsWith('pass-duman-'));
+  assert.strictEqual(newPassport.petName, 'Duman');
+
+  const retrieved = tenantStore.getPassportById(newPassport.id);
+  assert.strictEqual(retrieved?.chipNumber, 'TR-990-88776655443');
+});
+
+test('Clinic prescription diets and pharmacy catalog', () => {
+  const products = tenantStore.getProductsByTenant('pati-hayat');
+  assert.ok(products.length >= 2, 'Should have at least 2 seeded products');
+
+  const gastroDiet = products.find(p => p.category === 'prescription_diet');
+  assert.ok(gastroDiet, 'Should have a prescription diet');
+  assert.strictEqual(gastroDiet?.isPrescriptionOnly, true);
+
+  const newProduct = tenantStore.createProduct({
+    tenantSlug: 'pati-hayat',
+    name: 'Renal Destek Yaş Mama',
+    brand: 'Hill\'s',
+    category: 'prescription_diet',
+    description: 'Böbrek fonksiyonlarını destekleyici klinik diyet.',
+    targetCondition: 'Böbrek Yetmezliği',
+    imageUrl: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119',
+    isPrescriptionOnly: true,
+    packageSize: '12 x 85g Konserve',
+    inStock: true
+  });
+
+  assert.ok(newProduct.id.startsWith('prod-'));
+  const updatedProducts = tenantStore.getProductsByTenant('pati-hayat');
+  assert.ok(updatedProducts.some(p => p.id === newProduct.id));
+});
+
+test('Appointment status transitions (pending -> confirmed -> cancelled)', () => {
+  const booking = tenantStore.createAppointment({
+    tenantSlug: 'pati-hayat',
+    tenantId: 'tenant-pati-hayat',
+    petName: 'Karabaş',
+    petType: 'dog',
+    ownerName: 'Cem Kaya',
+    ownerPhone: '05321112233',
+    serviceId: 'srv-2',
+    preferredDate: '2026-09-25',
+    preferredTimeSlot: '14:00 - 15:00',
+  });
+
+  assert.strictEqual(booking.status, 'pending');
+
+  const confirmed = tenantStore.updateAppointmentStatus(booking.id, 'confirmed');
+  assert.strictEqual(confirmed.status, 'confirmed');
+
+  const cancelled = tenantStore.updateAppointmentStatus(booking.id, 'cancelled');
+  assert.strictEqual(cancelled.status, 'cancelled');
+});
+

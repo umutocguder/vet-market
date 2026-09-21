@@ -47,3 +47,17 @@ export async function GET(req: NextRequest) {
   const appointments = tenantStore.getAppointments(tenantSlug);
   return NextResponse.json({ appointments });
 }
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const body = await req.json();
+    if (!body.id || !body.status) {
+      return NextResponse.json({ error: 'Missing appointment id or status.' }, { status: 400 });
+    }
+
+    const updated = tenantStore.updateAppointmentStatus(body.id, body.status);
+    return NextResponse.json({ success: true, appointment: updated });
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message || 'Internal error' }, { status: 500 });
+  }
+}

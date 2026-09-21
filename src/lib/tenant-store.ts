@@ -7,7 +7,7 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
-import type { ClinicTenant, AppointmentRequest } from './types.ts';
+import type { ClinicTenant, AppointmentRequest, PetPassport, ClinicProduct } from './types.ts';
 
 const INITIAL_TENANTS: ClinicTenant[] = [
   {
@@ -331,13 +331,188 @@ const INITIAL_TENANTS: ClinicTenant[] = [
   }
 ];
 
+const INITIAL_PASSPORTS: PetPassport[] = [
+  {
+    id: 'pass-limon-001',
+    tenantSlug: 'pati-hayat',
+    petName: 'Limon',
+    petType: 'cat',
+    breed: 'Tekir / British Mix',
+    chipNumber: 'TR-990-00012345678',
+    birthDate: '2023-04-15',
+    gender: 'female',
+    isNeutered: true,
+    photoUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=400',
+    bloodType: 'A Rh+',
+    weightKg: 4.3,
+    ownerName: 'Merve Kaya',
+    ownerPhone: '+90 (532) 111 22 33',
+    ownerAddress: 'Kadıköy, Moda Cad. No: 12 İstanbul',
+    medicalAlerts: ['Tavuk proteini alerjisi (Gastrointestinal diyet)', 'Mikroçip sol skapulada kayıtlı'],
+    issuedAt: '2023-06-10T10:00:00.000Z',
+    vaccinations: [
+      {
+        id: 'vac-1',
+        name: 'Karma Aşı (FVRCP) Rapel',
+        administeredDate: '2026-04-10',
+        nextDueDate: '2027-04-10',
+        batchNumber: 'NOBIVAC-B8491',
+        veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+        status: 'completed',
+      },
+      {
+        id: 'vac-2',
+        name: 'Kuduz Aşısı (Rabies)',
+        administeredDate: '2026-05-15',
+        nextDueDate: '2027-05-15',
+        batchNumber: 'RABISIN-K7712',
+        veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+        status: 'completed',
+      },
+      {
+        id: 'vac-3',
+        name: 'İç & Dış Parazit Koruması',
+        administeredDate: '2026-08-01',
+        nextDueDate: '2026-11-01',
+        batchNumber: 'BROADLINE-M091',
+        veterinarianName: 'Vet. Hek. Caner Demir',
+        status: 'completed',
+      },
+      {
+        id: 'vac-4',
+        name: 'Feline Lösemi (FeLV)',
+        administeredDate: '2025-10-12',
+        nextDueDate: '2026-10-12',
+        batchNumber: 'PUREVAX-L9901',
+        veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+        status: 'due_soon',
+      }
+    ]
+  },
+  {
+    id: 'pass-milo-002',
+    tenantSlug: 'pati-hayat',
+    petName: 'Milo',
+    petType: 'dog',
+    breed: 'Golden Retriever',
+    chipNumber: 'TR-990-00098765432',
+    birthDate: '2022-01-20',
+    gender: 'male',
+    isNeutered: true,
+    photoUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400',
+    bloodType: 'DEA 1.1 Pozitif',
+    weightKg: 29.4,
+    ownerName: 'Barış Yılmaz',
+    ownerPhone: '+90 (533) 444 55 66',
+    ownerAddress: 'Kadıköy, Bağdat Cad. No: 88 İstanbul',
+    medicalAlerts: ['Hafif kalça displazisi takip ediliyor (Glukozamin takviyesi)'],
+    issuedAt: '2022-03-15T09:30:00.000Z',
+    vaccinations: [
+      {
+        id: 'vac-10',
+        name: 'Karma Aşı (DHPPi-L)',
+        administeredDate: '2026-02-14',
+        nextDueDate: '2027-02-14',
+        batchNumber: 'VANGUARD-V5541',
+        veterinarianName: 'Vet. Hek. Caner Demir',
+        status: 'completed',
+      },
+      {
+        id: 'vac-11',
+        name: 'Bronchine (Kennel Cough)',
+        administeredDate: '2026-03-20',
+        nextDueDate: '2027-03-20',
+        batchNumber: 'BRONCH-C1092',
+        veterinarianName: 'Vet. Hek. Caner Demir',
+        status: 'completed',
+      },
+      {
+        id: 'vac-12',
+        name: 'Kuduz Aşısı (Rabies)',
+        administeredDate: '2026-04-05',
+        nextDueDate: '2027-04-05',
+        batchNumber: 'RABISIN-K8810',
+        veterinarianName: 'Uzm. Vet. Hek. Selin Öztürk',
+        status: 'completed',
+      }
+    ]
+  }
+];
+
+const INITIAL_PRODUCTS: ClinicProduct[] = [
+  {
+    id: 'prod-1',
+    tenantSlug: 'pati-hayat',
+    name: 'Gastrointestinal Veteriner Diyet Kedi Maması',
+    brand: 'Royal Canin Veterinary Diet',
+    category: 'prescription_diet',
+    description: 'Akut ve kronik sindirim hassasiyeti, ishal ve gastrit durumlarında klinik gözetiminde kullanılan yüksek sindirilebilir formül.',
+    targetCondition: 'Mide-Bağırsak Hassasiyeti & İyileşme',
+    imageUrl: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&q=80&w=400',
+    isPrescriptionOnly: true,
+    packageSize: '2 Kg Kuru Mama',
+    inStock: true,
+  },
+  {
+    id: 'prod-2',
+    tenantSlug: 'pati-hayat',
+    name: 'Prescription Diet c/d Multicare Feline',
+    brand: "Hill's Pet Nutrition",
+    category: 'prescription_diet',
+    description: 'Kedilerde struvit taşlarının erimesi ve idrar yolu sağlığının korunması için özel klinik formül.',
+    targetCondition: 'İdrar Yolu (FLUTD) & Taş Önleme',
+    imageUrl: 'https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&q=80&w=400',
+    isPrescriptionOnly: true,
+    packageSize: '1.5 Kg Kuru Mama',
+    inStock: true,
+  },
+  {
+    id: 'prod-3',
+    tenantSlug: 'pati-hayat',
+    name: 'FortiFlora Probiyotik Takviyesi (30 Saşe)',
+    brand: 'Purina Pro Plan Veterinary Supplements',
+    category: 'supplement',
+    description: 'Antibiyotik tedavisi veya stres sonrası bağırsak mikroflorasını hızla onaran canlı probiyotik takviyesi.',
+    targetCondition: 'Bağırsak Florası & İmmün Destek',
+    imageUrl: 'https://images.unsplash.com/photo-1608248597359-21b93f114c62?auto=format&fit=crop&q=80&w=400',
+    isPrescriptionOnly: false,
+    packageSize: '30 x 1g Saşe',
+    inStock: true,
+  },
+  {
+    id: 'prod-4',
+    tenantSlug: 'pati-hayat',
+    name: 'Mobil & Fit Eklem Koruyucu Glukozamin Tablet',
+    brand: "Dr. Clauder's",
+    category: 'supplement',
+    description: 'Glukozamin, kondroitin ve yeşil dudaklı midye özüyle yaşlı veya büyük ırk köpeklerde eklem kıkırdak yapısını destekler.',
+    targetCondition: 'Kalça Çıkığı & Eklem Sağlığı',
+    imageUrl: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=400',
+    isPrescriptionOnly: false,
+    packageSize: '60 Çiğneme Tableti',
+    inStock: true,
+  }
+];
+
 class TenantStore {
   private tenants: Map<string, ClinicTenant> = new Map();
   private appointments: AppointmentRequest[] = [];
+  private passports: Map<string, PetPassport> = new Map();
+  private products: Map<string, ClinicProduct[]> = new Map();
 
   constructor() {
     INITIAL_TENANTS.forEach(tenant => {
       this.tenants.set(tenant.slug, tenant);
+    });
+
+    INITIAL_PASSPORTS.forEach(passport => {
+      this.passports.set(passport.id, passport);
+    });
+
+    INITIAL_PRODUCTS.forEach(product => {
+      const list = this.products.get(product.tenantSlug) || [];
+      list.push(product);
+      this.products.set(product.tenantSlug, list);
     });
   }
 
@@ -483,6 +658,50 @@ class TenantStore {
       return this.appointments.filter(a => a.tenantSlug === tenantSlug);
     }
     return this.appointments;
+  }
+
+  public updateAppointmentStatus(id: string, status: 'pending' | 'confirmed' | 'cancelled'): AppointmentRequest {
+    const apt = this.appointments.find(a => a.id === id);
+    if (!apt) {
+      throw new Error(`Appointment "${id}" not found.`);
+    }
+    apt.status = status;
+    return apt;
+  }
+
+  public getPassportById(id: string): PetPassport | undefined {
+    return this.passports.get(id);
+  }
+
+  public getPassportsByTenant(slug: string): PetPassport[] {
+    return Array.from(this.passports.values()).filter(p => p.tenantSlug === slug);
+  }
+
+  public createPassport(data: Omit<PetPassport, 'id' | 'issuedAt'>): PetPassport {
+    const id = `pass-${data.petName.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now().toString().slice(-4)}`;
+    const passport: PetPassport = {
+      ...data,
+      id,
+      issuedAt: new Date().toISOString(),
+    };
+    this.passports.set(id, passport);
+    return passport;
+  }
+
+  public getProductsByTenant(slug: string): ClinicProduct[] {
+    return this.products.get(slug) || [];
+  }
+
+  public createProduct(data: Omit<ClinicProduct, 'id'>): ClinicProduct {
+    const id = `prod-${Date.now().toString().slice(-6)}`;
+    const product: ClinicProduct = {
+      ...data,
+      id,
+    };
+    const list = this.products.get(data.tenantSlug) || [];
+    list.push(product);
+    this.products.set(data.tenantSlug, list);
+    return product;
   }
 }
 
