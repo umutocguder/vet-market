@@ -119,3 +119,27 @@
   - `WORKLOG.md`
 - **Current Status**: Production build clean (`npm run build` 12/12 pages), automated tests passing 100% (`npm test` 16/16), dev server live and running on `http://localhost:3005`.
 
+### [2026-09-21 15:52] Vercel Production Deployment & Advanced Clinical Modules (Toxicity, Travel Titer, Dental, ICU, QoL)
+- **Task & Goal**: Deploy VetClinic Studio to Vercel production on a clean domain and integrate 5 of the most advanced veterinary medicine features from global benchmarks.
+- **Decisions**:
+  - Successfully linked project and deployed live to **Vercel Production** at `https://vet-market.vercel.app`.
+  - Implemented **Emergency Poison & Chocolate Toxicity Calculator** (`PetToxicityCalculator.tsx`): Theobromine mg/kg dose calculator with lethal/neurotoxic/cardiotoxic risk thresholds and household toxin database (Lilies, Paracetamol, Xylitol, Grapes).
+  - Implemented **International Pet Travel & Rabies Titer (FAVN) Protocol** (`PetTravelRabiesGuide.tsx`): Automated date calculator for EU/UK/US compliance: 30 days blood draw wait, accredited reference laboratory certification, and mandatory 90-day pre-flight wait period.
+  - Implemented **Dental Health & 4-Stage Periodontal Disease Assessment** (`DentalHealthAssessment.tsx`): Interactive Grade 1-4 periodontal staging, clinical signs, and systemic organ disease risk.
+  - Implemented **In-Hospital Patient & ICU Live Status Portal** (`HospitalizedPatientView.tsx`, `/[slug]/hospitalized/[id]`): Live post-op recovery timeline, real-time vital signs (temperature, heart rate, respiration, SpO2), and ICU nurse log.
+  - Implemented **Senior Pet Quality of Life Assessment** (`SeniorPetQualityOfLife.tsx`): International veterinary palliative HHHHHMM scale (Hurt, Hunger, Hydration, Hygiene, Happiness, Mobility, More Good Days) with 0-70 scoring.
+  - Expanded automated test suite in `tests/tenant_engine.test.js` to **19 passing tests (100% pass, 0 failures)**.
+- **Affected Files**:
+  - `src/lib/types.ts`, `src/lib/tenant-store.ts`
+  - `src/components/showcase/PetToxicityCalculator.tsx` (NEW)
+  - `src/components/showcase/PetTravelRabiesGuide.tsx` (NEW)
+  - `src/components/showcase/DentalHealthAssessment.tsx` (NEW)
+  - `src/components/showcase/SeniorPetQualityOfLife.tsx` (NEW)
+  - `src/components/showcase/HospitalizedPatientView.tsx` (NEW)
+  - `src/app/[slug]/hospitalized/[id]/page.tsx` (NEW)
+  - `src/components/layout/ClinicHeader.tsx`
+  - `src/components/showcase/ClinicShowcase.tsx`
+  - `tests/tenant_engine.test.js`
+  - `.gitignore`, `WORKLOG.md`
+- **Current Status**: Live in production at `https://vet-market.vercel.app`. All 19 tests passing (`npm test`), 12/12 routes compiled in Next.js build.
+

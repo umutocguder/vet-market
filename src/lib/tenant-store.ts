@@ -14,7 +14,10 @@ import type {
   ClinicProduct,
   LabTestResult,
   PrescriptionRefillRequest,
-  LostPetAlert
+  LostPetAlert,
+  HospitalizedPatient,
+  HospitalizedVitalLog,
+  HospitalizedPatientStatus
 } from './types.ts';
 
 const INITIAL_TENANTS: ClinicTenant[] = [
@@ -585,6 +588,64 @@ const INITIAL_LOST_PET_ALERTS: LostPetAlert[] = [
   }
 ];
 
+const INITIAL_HOSPITALIZED_PATIENTS: HospitalizedPatient[] = [
+  {
+    id: 'hosp-limon-001',
+    tenantSlug: 'pati-hayat',
+    passportId: 'pass-limon-001',
+    petName: 'Limon',
+    petType: 'dog',
+    breed: 'Golden Retriever',
+    ownerName: 'Deniz Kaya',
+    ownerPhone: '+90 (533) 123 45 67',
+    admissionDate: '2026-09-20 09:30',
+    estimatedDischargeDate: '2026-09-22 17:00',
+    diagnosis: 'Yumuşak Doku Cerrahi Operasyonu (Lipom Rezeksiyonu) & Post-Op İzlem',
+    attendingVeterinarian: 'Uzm. Vet. Hek. Selin Öztürk',
+    cageNumber: 'YB-04 (Yoğun Bakım Ünitesi)',
+    status: 'recovering',
+    visitingHours: '14:00 - 16:00 & 19:00 - 20:30',
+    vitals: [
+      {
+        id: 'vit-1',
+        recordedAt: '14:00',
+        temperatureC: 38.4,
+        heartRateBpm: 110,
+        respirationRate: 24,
+        spo2Percent: 98,
+        bloodPressure: '120/80 mmHg',
+        nurseName: 'Hem. Elif Yılmaz'
+      },
+      {
+        id: 'vit-2',
+        recordedAt: '10:30',
+        temperatureC: 38.2,
+        heartRateBpm: 118,
+        respirationRate: 26,
+        spo2Percent: 97,
+        bloodPressure: '125/82 mmHg',
+        nurseName: 'Hem. Elif Yılmaz'
+      }
+    ],
+    notes: [
+      {
+        id: 'note-1',
+        recordedAt: '14:15',
+        note: 'Hastamız anestezi etkisini tamamen atlattı. Duruşu stabil, az miktarda su içti. Serum infüzyonu devam ediyor.',
+        author: 'Hem. Elif Yılmaz',
+        category: 'vitals'
+      },
+      {
+        id: 'note-2',
+        recordedAt: '11:00',
+        note: 'Cerrahi dikiş hattı kuru ve temiz. Ağrı kesici analjezik dozu uygulandı, istirahat ediyor.',
+        author: 'Uzm. Vet. Hek. Selin Öztürk',
+        category: 'medication'
+      }
+    ]
+  }
+];
+
 class TenantStore {
   private tenants: Map<string, ClinicTenant> = new Map();
   private appointments: AppointmentRequest[] = [];
@@ -593,6 +654,7 @@ class TenantStore {
   private labResults: Map<string, LabTestResult> = new Map();
   private refillRequests: PrescriptionRefillRequest[] = [];
   private lostPetAlerts: LostPetAlert[] = [];
+  private hospitalizedPatients: Map<string, HospitalizedPatient> = new Map();
 
   constructor() {
     INITIAL_TENANTS.forEach(tenant => {
@@ -611,6 +673,10 @@ class TenantStore {
 
     INITIAL_LAB_RESULTS.forEach(lab => {
       this.labResults.set(lab.id, lab);
+    });
+
+    INITIAL_HOSPITALIZED_PATIENTS.forEach(hosp => {
+      this.hospitalizedPatients.set(hosp.id, hosp);
     });
 
     this.refillRequests = [...INITIAL_REFILLS];
@@ -876,6 +942,33 @@ class TenantStore {
     }
     alert.status = 'reunited';
     return alert;
+  }
+
+  public getHospitalizedPatientById(id: string): HospitalizedPatient | undefined {
+    return this.hospitalizedPatients.get(id);
+  }
+
+  public getHospitalizedPatientsByTenant(slug: string): HospitalizedPatient[] {
+    return Array.from(this.hospitalizedPatients.values()).filter(p => p.tenantSlug === slug);
+  }
+
+  public createHospitalizedPatient(data: Omit<HospitalizedPatient, 'id'>): HospitalizedPatient {
+    const id = `hosp-${data.petName.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now().toString().slice(-4)}`;
+    const patient: HospitalizedPatient = {
+      ...data,
+      id,
+    };
+    this.hospitalizedPatients.set(id, patient);
+    return patient;
+  }
+
+  public updateHospitalizedPatientStatus(id: string, status: HospitalizedPatientStatus): HospitalizedPatient {
+    const patient = this.hospitalizedPatients.get(id);
+    if (!patient) {
+      throw new Error(`Hospitalized patient "${id}" not found.`);
+    }
+    patient.status = status;
+    return patient;
   }
 }
 

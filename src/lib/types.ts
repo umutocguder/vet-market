@@ -254,5 +254,56 @@ export interface LostPetAlert {
 
 export type SupportedLocale = 'tr' | 'en';
 
+export type HospitalizedPatientStatus = 'recovering' | 'stable' | 'under_observation' | 'ready_for_discharge';
+
+export interface HospitalizedVitalLog {
+  id: string;
+  recordedAt: string;
+  temperatureC: number;
+  heartRateBpm: number;
+  respirationRate: number;
+  spo2Percent: number;
+  bloodPressure?: string;
+  nurseName: string;
+}
+
+export interface HospitalizedNurseNote {
+  id: string;
+  recordedAt: string;
+  note: string;
+  author: string;
+  category: 'vitals' | 'nutrition' | 'medication' | 'general';
+}
+
+export interface HospitalizedPatient {
+  id: string;
+  tenantSlug: string;
+  passportId?: string;
+  petName: string;
+  petType: PetType;
+  breed: string;
+  ownerName: string;
+  ownerPhone: string;
+  admissionDate: string;
+  estimatedDischargeDate?: string;
+  diagnosis: string;
+  attendingVeterinarian: string;
+  cageNumber: string;
+  status: HospitalizedPatientStatus;
+  vitals: HospitalizedVitalLog[];
+  notes: HospitalizedNurseNote[];
+  visitingHours: string;
+}
+
+export type ChocolateType = 'white' | 'milk' | 'dark' | 'cocoa_powder';
+export type ToxicityRiskLevel = 'safe' | 'mild' | 'moderate' | 'severe' | 'fatal';
+
+export interface ChocolateToxicityResult {
+  theobromineMgPerKg: number;
+  riskLevel: ToxicityRiskLevel;
+  message: string;
+  immediateAction: string;
+}
+
 
 

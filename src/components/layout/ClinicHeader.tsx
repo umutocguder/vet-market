@@ -86,16 +86,25 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
         </div>
 
         {/* Navigation items (desktop) */}
-        <nav className="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-600">
+        <nav className="hidden xl:flex items-center gap-3 text-xs font-bold text-slate-600">
           <a href="#services" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Hizmetler' : 'Services'}</a>
+          <a href="#toxicity-checker" className="text-rose-600 hover:text-rose-700 flex items-center gap-1 transition">
+            <span>{lang === 'tr' ? 'Toksisite & Zehir' : 'Poison Calc'}</span>
+            <span className="text-[9px] bg-rose-100 text-rose-800 px-1 py-0.5 rounded font-black">ACİL</span>
+          </a>
+          <a href="#travel-guide" className="hover:text-sky-700 text-sky-700 flex items-center gap-1 transition">
+            <span>{lang === 'tr' ? 'Yurt Dışı & Titre' : 'Pet Travel'}</span>
+            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-black">AB</span>
+          </a>
           <a href="#bcs-calculator" className="hover:text-emerald-700 text-emerald-700 flex items-center gap-1 transition">
             <span>{lang === 'tr' ? 'Kondisyon & Kalori' : 'BCS & Diet'}</span>
-            <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded font-black">YENİ</span>
           </a>
-          <a href="#surgery-guide" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Cerrahi Rehberi' : 'Pre-Op Guide'}</a>
-          <a href="#pharmacy" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Klinik Eczane' : 'Pharmacy'}</a>
+          <a href={`/${clinic.slug}/hospitalized/hosp-limon-001`} target="_blank" className="text-indigo-600 hover:text-indigo-700 flex items-center gap-1 font-bold transition">
+            <span>{lang === 'tr' ? 'Yatan Hasta' : 'ICU Vitals'}</span>
+            <span className="text-[9px] bg-indigo-100 text-indigo-800 px-1 py-0.5 rounded font-mono">YBÜ</span>
+          </a>
           <a href={`/${clinic.slug}/lab/lab-limon-001`} target="_blank" className="text-sky-600 hover:text-sky-700 flex items-center gap-1 font-bold transition">
-            <span>{lang === 'tr' ? 'Tahlil Sonuçları' : 'Lab Results'}</span>
+            <span>{lang === 'tr' ? 'Tahliller' : 'Lab'}</span>
             <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-mono">LAB</span>
           </a>
           <a href={`/${clinic.slug}/passport/pass-limon-001`} target="_blank" className="text-amber-600 hover:text-amber-700 flex items-center gap-1 font-extrabold transition">
