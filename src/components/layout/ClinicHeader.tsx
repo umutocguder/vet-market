@@ -63,12 +63,16 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ clinic, onOpenBookin
         </div>
 
         {/* Navigation items (desktop) */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <nav className="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-bold text-slate-600">
           <a href="#services" className="hover:text-slate-900 transition">Hizmetler</a>
-          <a href="#packages" className="hover:text-slate-900 transition">Sağlık Paketleri</a>
-          <a href="#doctors" className="hover:text-slate-900 transition">Hekimlerimiz</a>
-          <a href="#reviews" className="hover:text-slate-900 transition">Yorumlar</a>
-          <a href="#contact" className="hover:text-slate-900 transition">İletişim</a>
+          <a href="#pharmacy" className="hover:text-slate-900 transition">Klinik Eczane</a>
+          <a href="#calculator" className="hover:text-slate-900 transition">Aşı Hesaplayıcı</a>
+          <a href="#packages" className="hover:text-slate-900 transition">Paketler</a>
+          <a href="#doctors" className="hover:text-slate-900 transition">Hekimler</a>
+          <a href={`/${clinic.slug}/passport/pass-limon-001`} target="_blank" className="text-amber-600 hover:text-amber-700 flex items-center gap-1 font-extrabold transition">
+            <span>Örnek Aşı Karnesi</span>
+            <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">QR</span>
+          </a>
         </nav>
 
         {/* Quick Actions */}

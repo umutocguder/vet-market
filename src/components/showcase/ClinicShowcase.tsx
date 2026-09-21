@@ -20,6 +20,9 @@ import { HealthPackages } from '@/components/showcase/HealthPackages';
 import { FacilitiesSection } from '@/components/showcase/FacilitiesSection';
 import { DoctorCards } from '@/components/showcase/DoctorCards';
 import { FaqSection } from '@/components/showcase/FaqSection';
+import { ProductShowcase } from '@/components/showcase/ProductShowcase';
+import { VaccineCalculator } from '@/components/showcase/VaccineCalculator';
+import { VetAiAssistant } from '@/components/showcase/VetAiAssistant';
 import { ClinicFooter } from '@/components/showcase/ClinicFooter';
 import { BookingModal } from '@/components/showcase/BookingModal';
 import { FloatingMobileBar } from '@/components/showcase/FloatingMobileBar';
@@ -78,8 +81,14 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
         {/* Emergency Triage & Symptom Checker */}
         <EmergencyTriage clinic={clinic} />
 
+        {/* Pet Age & Vaccine Schedule Calculator */}
+        <VaccineCalculator clinic={clinic} onOpenBooking={handleOpenBooking} />
+
         {/* Services Grid with Category Filter */}
         <ServicesGrid clinic={clinic} onSelectService={handleSelectService} />
+
+        {/* Clinic Prescription Diets & Pharmacy Showcase */}
+        <ProductShowcase clinic={clinic} />
 
         {/* Health Care Packages */}
         <HealthPackages clinic={clinic} onSelectPackage={handleSelectPackage} />
@@ -185,6 +194,9 @@ export const ClinicShowcase: React.FC<ClinicShowcaseProps> = ({ clinic }) => {
 
       {/* Sticky Mobile Bar for Conversion */}
       <FloatingMobileBar clinic={clinic} onOpenBooking={handleOpenBooking} />
+
+      {/* 24/7 AI Triage Assistant Widget */}
+      <VetAiAssistant clinic={clinic} />
 
       {/* Booking Modal */}
       <BookingModal
