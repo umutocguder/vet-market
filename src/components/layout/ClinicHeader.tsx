@@ -10,15 +10,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ClinicTenant } from '@/lib/types';
-import { Phone, ShieldAlert, Calendar, MessageCircle, Menu, X, Clock } from 'lucide-react';
+import { ClinicTenant, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { Phone, ShieldAlert, Calendar, MessageCircle, Menu, X, Globe } from 'lucide-react';
 
 interface ClinicHeaderProps {
   clinic: ClinicTenant;
   onOpenBooking: () => void;
   onOpenRefill?: () => void;
-  lang?: 'tr' | 'en';
+  lang?: SupportedLocale;
   onToggleLang?: () => void;
+  locationNotice?: string;
 }
 
 export const ClinicHeader: React.FC<ClinicHeaderProps> = ({ 
@@ -26,18 +28,21 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
   onOpenBooking, 
   onOpenRefill,
   lang = 'tr',
-  onToggleLang
+  onToggleLang,
+  locationNotice
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const t = getTranslation(lang);
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all">
-      {/* Top emergency announcement bar */}
-      {clinic.emergencyAvailable247 && (
-        <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-rose-600 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex items-center justify-between shadow-inner max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 mx-auto">
+      {/* Top emergency & language announcement bar */}
+      <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-rose-600 text-white text-xs sm:text-sm font-semibold py-1.5 px-4 text-center shadow-inner">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-2 mx-auto sm:mx-0">
             <ShieldAlert className="w-4 h-4 animate-pulse text-white shrink-0" />
-            <span>{lang === 'tr' ? '7/24 Acil & Nöbetçi Veteriner Hattı:' : '24/7 Emergency Hospital Line:'}</span>
+            <span className="hidden sm:inline">{t.nav.emergency}</span>
+            <span className="sm:hidden">{t.nav.emergencyShort}:</span>
             <a
               href={`tel:${clinic.emergencyPhone}`}
               className="underline font-black tracking-wide hover:text-rose-100 transition"
@@ -46,19 +51,27 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
             </a>
           </div>
 
-          {/* Quick Lang Switcher in Top Bar */}
-          {onToggleLang && (
-            <button
-              onClick={onToggleLang}
-              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition border border-white/30 shrink-0"
-              title="Dili Değiştir / Switch Language"
-            >
-              <span>🌐</span>
-              <span>{lang === 'tr' ? 'EN' : 'TR'}</span>
-            </button>
-          )}
+          <div className="flex items-center gap-3">
+            {locationNotice && (
+              <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-rose-100/90 font-medium">
+                <span>📍</span>
+                <span>{locationNotice}</span>
+              </span>
+            )}
+
+            {/* Quick Lang Switcher in Top Bar */}
+            {onToggleLang && (
+              <button
+                onClick={onToggleLang}
+                className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white transition border border-white/40 shrink-0 active:scale-95 shadow-sm"
+                title={lang === 'tr' ? 'Switch to English' : 'Türkçe Dilini Seç'}
+              >
+                <span>{lang === 'tr' ? '🇬🇧 EN' : '🇹🇷 TR'}</span>
+              </button>
+            )}
+          </div>
         </div>
-      )}
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand */}
@@ -76,7 +89,7 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
               </h1>
               <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span>{lang === 'tr' ? 'Açık' : 'Open'}</span>
+                <span>{t.nav.open}</span>
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium">
@@ -87,46 +100,62 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
 
         {/* Navigation items (desktop) */}
         <nav className="hidden xl:flex items-center gap-3 text-xs font-bold text-slate-600">
-          <a href="#services" className="hover:text-slate-900 transition">{lang === 'tr' ? 'Hizmetler' : 'Services'}</a>
+          <a href="#services" className="hover:text-slate-900 transition">{t.nav.services}</a>
           <a href="#toxicity-checker" className="text-rose-600 hover:text-rose-700 flex items-center gap-1 transition">
-            <span>{lang === 'tr' ? 'Toksisite & Zehir' : 'Poison Calc'}</span>
-            <span className="text-[9px] bg-rose-100 text-rose-800 px-1 py-0.5 rounded font-black">ACİL</span>
+            <span>{t.nav.toxicity}</span>
+            <span className="text-[9px] bg-rose-100 text-rose-800 px-1 py-0.5 rounded font-black">{t.nav.emergencyPill}</span>
           </a>
           <a href="#travel-guide" className="hover:text-sky-700 text-sky-700 flex items-center gap-1 transition">
-            <span>{lang === 'tr' ? 'Yurt Dışı & Titre' : 'Pet Travel'}</span>
-            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-black">AB</span>
+            <span>{t.nav.travel}</span>
+            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-black">{t.nav.abPill}</span>
           </a>
           <a href="#bcs-calculator" className="hover:text-emerald-700 text-emerald-700 flex items-center gap-1 transition">
-            <span>{lang === 'tr' ? 'Kondisyon & Kalori' : 'BCS & Diet'}</span>
+            <span>{t.nav.bcs}</span>
           </a>
           <a href={`/${clinic.slug}/hospitalized/hosp-limon-001`} target="_blank" className="text-indigo-600 hover:text-indigo-700 flex items-center gap-1 font-bold transition">
-            <span>{lang === 'tr' ? 'Yatan Hasta' : 'ICU Vitals'}</span>
-            <span className="text-[9px] bg-indigo-100 text-indigo-800 px-1 py-0.5 rounded font-mono">YBÜ</span>
+            <span>{t.nav.hospitalized}</span>
+            <span className="text-[9px] bg-indigo-100 text-indigo-800 px-1 py-0.5 rounded font-mono">{t.nav.icuPill}</span>
           </a>
           <a href={`/${clinic.slug}/lab/lab-limon-001`} target="_blank" className="text-sky-600 hover:text-sky-700 flex items-center gap-1 font-bold transition">
-            <span>{lang === 'tr' ? 'Tahliller' : 'Lab'}</span>
-            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-mono">LAB</span>
+            <span>{t.nav.lab}</span>
+            <span className="text-[9px] bg-sky-100 text-sky-800 px-1 py-0.5 rounded font-mono">{t.nav.labPill}</span>
           </a>
           <a href={`/${clinic.slug}/passport/pass-limon-001`} target="_blank" className="text-amber-600 hover:text-amber-700 flex items-center gap-1 font-extrabold transition">
-            <span>{lang === 'tr' ? 'Aşı Karnesi' : 'Passport'}</span>
-            <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">QR</span>
+            <span>{t.nav.passport}</span>
+            <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">{t.nav.qrPill}</span>
           </a>
         </nav>
 
         {/* Quick Actions */}
         <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Prominent Language Switcher Pill in main bar */}
+          {onToggleLang && (
+            <button
+              onClick={onToggleLang}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-black text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition border border-slate-300 active:scale-95 shadow-sm"
+              title={lang === 'tr' ? 'Switch language to English' : 'Türkçe diline geç'}
+            >
+              <Globe className="w-3.5 h-3.5 text-indigo-600" />
+              <span>{lang === 'tr' ? '🇹🇷 TR' : '🇬🇧 EN'}</span>
+            </button>
+          )}
+
           {onOpenRefill && (
             <button
               onClick={onOpenRefill}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition border border-slate-200"
             >
               <span>💊</span>
-              <span>{lang === 'tr' ? 'Reçete Yenile' : 'Refill'}</span>
+              <span>{t.nav.refill}</span>
             </button>
           )}
 
           <a
-            href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(`Merhaba ${clinic.name}, danışmak ve randevu almak istiyorum.`)}`}
+            href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(
+              lang === 'tr' 
+                ? `Merhaba ${clinic.name}, danışmak ve randevu almak istiyorum.`
+                : `Hello ${clinic.name}, I would like to consult and book a veterinary appointment.`
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition border border-emerald-200 shadow-sm"
@@ -141,7 +170,7 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
             style={{ backgroundColor: clinic.theme.primaryColor }}
           >
             <Calendar className="w-4 h-4" />
-            <span>{lang === 'tr' ? 'Randevu Al' : 'Book'}</span>
+            <span>{t.nav.bookAppointment}</span>
           </button>
 
           {/* Mobile hamburger button */}
@@ -157,22 +186,38 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4 animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4 animate-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-3 font-bold text-sm text-slate-700">
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">Hizmetlerimiz</a>
-            <a href="#packages" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">Koruyucu Sağlık Paketleri</a>
-            <a href="#doctors" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">Uzman Hekim Kadromuz</a>
-            <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">Hasta & Aile Yorumları</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">İletişim & Konum</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.services}</a>
+            <a href="#toxicity-checker" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-rose-600">{t.nav.toxicity}</a>
+            <a href="#travel-guide" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-sky-600">{t.nav.travel}</a>
+            <a href="#bcs-calculator" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.bcs}</a>
+            <a href="#packages" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.packages}</a>
+            <a href="#doctors" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.doctors}</a>
+            <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.reviews}</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-emerald-600">{t.nav.contact}</a>
           </nav>
-          
+
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+            {onToggleLang && (
+              <button
+                onClick={() => {
+                  onToggleLang();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+              >
+                <Globe className="w-4 h-4 text-indigo-600" />
+                <span>{lang === 'tr' ? 'Language: English (Switch to 🇬🇧 EN)' : 'Dil: Türkçe (🇹🇷 TR\'ye geç)'}</span>
+              </button>
+            )}
+
             <a
               href={`tel:${clinic.emergencyPhone}`}
               className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl font-black text-white bg-rose-600 text-xs shadow-md"
             >
               <Phone className="w-4 h-4" />
-              <span>7/24 Acil Hattı: {clinic.emergencyPhone}</span>
+              <span>{t.nav.emergency} {clinic.emergencyPhone}</span>
             </a>
           </div>
         </div>

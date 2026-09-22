@@ -9,7 +9,9 @@
 
 import React from 'react';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import { tenantStore } from '@/lib/tenant-store';
+import { detectLocaleFromHeaders } from '@/lib/locale-detector';
 import { HospitalizedPatientView } from '@/components/showcase/HospitalizedPatientView';
 
 interface HospitalizedPatientPageProps {
@@ -32,5 +34,8 @@ export default async function HospitalizedPatientPage({ params }: HospitalizedPa
     notFound();
   }
 
-  return <HospitalizedPatientView patient={patient} tenant={tenant} />;
+  const reqHeaders = await headers();
+  const initialLocale = detectLocaleFromHeaders(reqHeaders);
+
+  return <HospitalizedPatientView patient={patient} tenant={tenant} lang={initialLocale} />;
 }

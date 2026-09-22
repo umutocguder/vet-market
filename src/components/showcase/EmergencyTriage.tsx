@@ -10,50 +10,29 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ClinicTenant, TriageSymptom } from '@/lib/types';
-import { ShieldAlert, PhoneCall, AlertTriangle, CheckCircle2, ArrowRight, Activity } from 'lucide-react';
+import { ClinicTenant, TriageSymptom, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { ShieldAlert, PhoneCall, AlertTriangle, ArrowRight, Activity } from 'lucide-react';
 
 interface EmergencyTriageProps {
   clinic: ClinicTenant;
+  lang?: SupportedLocale;
 }
 
-const DEFAULT_TRIAGE: TriageSymptom[] = [
-  {
-    id: 'tri-1',
-    title: 'Sürekli Kusma veya Karın Şişliği',
+export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic, lang = 'tr' }) => {
+  const t = getTranslation(lang);
+  const symptoms: TriageSymptom[] = t.emergency.symptoms.map(s => ({
+    id: s.id,
+    title: s.title,
     severity: 'critical',
-    guidance: 'Özellikle köpeklerde mide torsiyonu (GDV) veya yabancı cisim tıkanıklığı dakikalar içinde ölümcül olabilir.',
-    immediateAction: 'Su ve mama vermeyin. Kliniğe hareket ederken bizi yoldan arayarak haber verin.'
-  },
-  {
-    id: 'tri-2',
-    title: 'Yüksekten Düşme veya Trafik Kazası',
-    severity: 'critical',
-    guidance: 'Kedilerde yüksekten düşmelerde diyafram fıtığı ve iç kanama dışarıdan hiçbir yara olmadan gelişebilir.',
-    immediateAction: 'Dostumuzu düz ve sert bir zemine yatırarak, boyun ve omurgasını bükmeden acile getirin.'
-  },
-  {
-    id: 'tri-3',
-    title: 'Hızlı & Kesik Nefes / Dilde Morarma',
-    severity: 'critical',
-    guidance: 'Dilde morarma (siyanoz) veya hırıltılı nefes, akciğer ödemi veya kalp yetmezliği acilidir.',
-    immediateAction: 'Stres yaratmadan doğrudan kliniğimizin oksijen kabinine getirilmesi gerekmektedir.'
-  },
-  {
-    id: 'tri-4',
-    title: 'Toksik Madde veya Zehir Yutma',
-    severity: 'high',
-    guidance: 'Çikolata, zambak, parasetamol, antifriz veya böcek ilacı teması organ yetmezliği yapabilir.',
-    immediateAction: 'Kusturmaya çalışmayın. Yuttuğu maddenin ambalajını veya fotoğrafını yanınıza alıp hemen gelin.'
-  }
-];
-
-export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
-  const symptoms = clinic.triageSymptoms && clinic.triageSymptoms.length > 0
-    ? clinic.triageSymptoms
-    : DEFAULT_TRIAGE;
+    guidance: s.guidance,
+    immediateAction: s.immediateAction,
+  }));
 
   const [selectedSymptom, setSelectedSymptom] = useState<TriageSymptom>(symptoms[0]);
+
+  // Keep selected symptom index in sync when language changes
+  const activeSymptom = symptoms.find(s => s.id === selectedSymptom.id) || symptoms[0];
 
   return (
     <section className="py-16 sm:py-24 bg-gradient-to-b from-rose-50/70 via-white to-slate-50 border-b border-rose-100/80">
@@ -63,13 +42,13 @@ export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-200 shadow-sm">
             <ShieldAlert className="w-4 h-4 text-rose-600 animate-pulse" />
-            <span>7/24 Acil & Hızlı Triaj Rehberi</span>
+            <span>{t.emergency.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Durum Acil mi? Ne Yapmalısınız?
+            {t.emergency.title}
           </h2>
           <p className="text-base text-slate-600">
-            Dostunuzda aşağıdaki belirtilerden biri varsa vakit kaybetmeyin. Nöbetçi ekibimiz klinikte müdahaleye hazırdır.
+            {t.emergency.subtitle}
           </p>
         </div>
 
@@ -79,10 +58,10 @@ export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
           {/* Symptoms List (Left) */}
           <div className="lg:col-span-6 space-y-3">
             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-              Belirtiyi Seçin:
+              {lang === 'tr' ? 'Belirtiyi Seçin:' : 'Select Primary Symptom:'}
             </p>
             {symptoms.map((item) => {
-              const isSelected = selectedSymptom.id === item.id;
+              const isSelected = activeSymptom.id === item.id;
               return (
                 <button
                   key={item.id}
@@ -94,17 +73,13 @@ export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                      item.severity === 'critical' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'
-                    }`}>
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-rose-100 text-rose-700">
                       <AlertTriangle className="w-5 h-5" />
                     </div>
                     <div>
                       <h4 className="text-sm sm:text-base font-bold text-slate-900">{item.title}</h4>
-                      <span className={`text-[11px] font-extrabold uppercase ${
-                        item.severity === 'critical' ? 'text-rose-600' : 'text-amber-600'
-                      }`}>
-                        {item.severity === 'critical' ? 'Kritik Acil • Derhal Müdahale' : 'Yüksek Öncelik'}
+                      <span className="text-[11px] font-extrabold uppercase text-rose-600">
+                        {t.emergency.criticalBadge}
                       </span>
                     </div>
                   </div>
@@ -124,28 +99,30 @@ export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
                   <Activity className="w-5 h-5 text-rose-600" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-rose-700">İlk Müdahale Protokolü</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
+                    {lang === 'tr' ? 'İlk Müdahale Protokolü' : 'Immediate Care Protocol'}
+                  </span>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-black bg-rose-600 text-white">
-                  Acil Nöbetçi Hattı
+                  {t.nav.emergencyShort}
                 </span>
               </div>
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-2">
-                  {selectedSymptom.title}
+                  {activeSymptom.title}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {selectedSymptom.guidance}
+                  {activeSymptom.guidance}
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-amber-900 space-y-1 text-xs sm:text-sm">
                 <strong className="block font-bold text-amber-950 flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
-                  <span>Şu An Ne Yapmalısınız?</span>
+                  <span>{t.emergency.immediateActionLabel}</span>
                 </strong>
-                <p className="leading-relaxed text-amber-900/90">{selectedSymptom.immediateAction}</p>
+                <p className="leading-relaxed text-amber-900/90">{activeSymptom.immediateAction}</p>
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
@@ -154,16 +131,20 @@ export const EmergencyTriage: React.FC<EmergencyTriageProps> = ({ clinic }) => {
                   className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-6 rounded-2xl font-black text-white bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-600/30 transition active:scale-95"
                 >
                   <PhoneCall className="w-5 h-5 animate-bounce" />
-                  <span>Acil Nöbetçiyi Ara: {clinic.emergencyPhone}</span>
+                  <span>{t.emergency.directCall}: {clinic.emergencyPhone}</span>
                 </a>
 
                 <a
-                  href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(`ACİL DURUM: ${selectedSymptom.title} şikayetiyle yola çıkıyoruz, lütfen hazırlık yapınız.`)}`}
+                  href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(
+                    lang === 'tr'
+                      ? `ACİL DURUM: ${activeSymptom.title} şikayetiyle yola çıkıyoruz, lütfen hazırlık yapınız.`
+                      : `EMERGENCY ALERT: We are heading to the clinic for ${activeSymptom.title}. Please prepare ICU team.`
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 py-4 px-6 rounded-2xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition text-sm"
                 >
-                  <span>WhatsApp’a Bildir</span>
+                  <span>{lang === 'tr' ? 'WhatsApp’a Bildir' : 'Alert via WhatsApp'}</span>
                 </a>
               </div>
 

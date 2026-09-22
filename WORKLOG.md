@@ -143,3 +143,23 @@
   - `.gitignore`, `WORKLOG.md`
 - **Current Status**: Live in production at `https://vet-market.vercel.app`. All 19 tests passing (`npm test`), 12/12 routes compiled in Next.js build.
 
+### [2026-09-22 10:15] Intelligent Multi-Language (TR / EN) Localization Engine with Geolocation and Entry-Point Detection
+- **Task & Goal**: Implement intelligent bilingual (TR / EN) localization based on where the visitor enters the page (IP geolocation, Vercel/Cloudflare headers, browser language, timezone, URL query parameter, and persistent localStorage).
+- **Decisions**:
+  - Implemented multi-tier locale detection waterfall in `src/lib/locale-detector.ts`: URL query param (?lang=) -> saved preference (localStorage/cookies) -> Geo-IP headers (x-vercel-ip-country, cf-ipcountry) -> Browser language (navigator.languages) -> Timezone (Europe/Istanbul).
+  - Added non-blocking `/api/geo` endpoint returning visitor country, region, and server-determined locale.
+  - Connected `ClinicShowcase.tsx` to mount waterfall with subtle geolocation toast alert informing visitor and providing 1-click override.
+  - Fully translated all components: `HeroSection`, `EmergencyTriage`, `ServicesGrid`, `HealthPackages`, `FacilitiesSection`, `DoctorCards`, `FaqSection`, `ClinicFooter`, `FloatingMobileBar`, `BookingModal`, `ProductShowcase`, `PetPassportView`, `LabResultView`, `HospitalizedPatientView`.
+  - Added unit tests in `tests/tenant_engine.test.js` validating Geo-IP header parsing and dictionary symmetry (21/21 tests passing).
+  - Resolved `ProductCategory` union type error and verified production build with 13/13 static and dynamic routes compiled.
+- **Affected Files**:
+  - `src/lib/locale-detector.ts` (NEW)
+  - `src/app/api/geo/route.ts` (NEW)
+  - `src/lib/types.ts`
+  - `src/lib/i18n.ts`
+  - `src/components/showcase/*`
+  - `src/components/layout/ClinicHeader.tsx`
+  - `tests/tenant_engine.test.js`
+  - `WORKLOG.md`
+- **Current Status**: Production build verified (`npm run build`), all 21 automated tests passing 100% (`npm test`).
+

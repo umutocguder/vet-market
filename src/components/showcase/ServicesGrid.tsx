@@ -10,24 +10,27 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ClinicTenant, ClinicService } from '@/lib/types';
-import { Syringe, Stethoscope, Scissors, Heart, Microscope, Activity, Sparkles, Clock, ArrowRight, Check } from 'lucide-react';
+import { ClinicTenant, ClinicService, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { Syringe, Stethoscope, Scissors, Heart, Microscope, Activity, Sparkles, Clock, ArrowRight } from 'lucide-react';
 
 interface ServicesGridProps {
   clinic: ClinicTenant;
   onSelectService: (service: ClinicService) => void;
+  lang?: SupportedLocale;
 }
 
-const CATEGORIES = [
-  { key: 'all', label: 'Tüm Hizmetler' },
-  { key: 'routine', label: 'Aşı & Koruyucu' },
-  { key: 'surgery', label: 'Cerrahi Operasyonlar' },
-  { key: 'laboratory', label: 'Röntgen & Laboratuvar' },
-  { key: 'dental', label: 'Ağız & Diş' },
-];
-
-export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectService }) => {
+export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectService, lang = 'tr' }) => {
   const [activeTab, setActiveTab] = useState('all');
+  const t = getTranslation(lang);
+
+  const categories = [
+    { key: 'all', label: t.services.categories.all },
+    { key: 'routine', label: t.services.categories.routine },
+    { key: 'surgery', label: t.services.categories.surgery },
+    { key: 'laboratory', label: t.services.categories.laboratory },
+    { key: 'dental', label: t.services.categories.dental },
+  ];
 
   const filteredServices = activeTab === 'all'
     ? clinic.services
@@ -60,19 +63,19 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Medikal Departmanlarımız</span>
+            <span>{t.services.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Can Dostlarımız İçin Kapsamlı Sağlık Hizmetleri
+            {t.services.title}
           </h2>
           <p className="text-base text-slate-600">
-            Rutin aşılamadan karmaşık cerrahi operasyonlara ve acil yoğun bakıma kadar tüm süreçleri modern tıp standartlarında yürütüyoruz.
+            {t.services.subtitle}
           </p>
         </div>
 
         {/* Category Filters */}
         <div className="flex items-center justify-center flex-wrap gap-2 mb-12">
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = activeTab === cat.key;
             return (
               <button
@@ -110,7 +113,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
 
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-2">
                   <Clock className="w-3.5 h-3.5" />
-                  <span>Süre: ~{service.durationMinutes} dakika</span>
+                  <span>
+                    {lang === 'tr' 
+                      ? `Süre: ~${service.durationMinutes} dakika` 
+                      : `Duration: ~${service.durationMinutes} mins`}
+                  </span>
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-slate-800">
@@ -128,7 +135,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ clinic, onSelectServ
                   className="w-full inline-flex items-center justify-between font-bold text-sm transition group/btn"
                   style={{ color: clinic.theme.primaryColor }}
                 >
-                  <span>Online Randevu Al</span>
+                  <span>{t.services.bookBtn}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                 </button>
               </div>

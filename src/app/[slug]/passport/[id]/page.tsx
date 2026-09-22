@@ -9,7 +9,9 @@
 
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { tenantStore } from '@/lib/tenant-store';
+import { detectLocaleFromHeaders } from '@/lib/locale-detector';
 import { PetPassportView } from '@/components/showcase/PetPassportView';
 import Link from 'next/link';
 
@@ -63,5 +65,8 @@ export default async function PassportPage({ params }: PassportPageProps) {
     );
   }
 
-  return <PetPassportView passport={passport} clinic={clinic} />;
+  const reqHeaders = await headers();
+  const initialLocale = detectLocaleFromHeaders(reqHeaders);
+
+  return <PetPassportView passport={passport} clinic={clinic} lang={initialLocale} />;
 }
