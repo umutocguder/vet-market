@@ -10,15 +10,19 @@
 'use client';
 
 import React from 'react';
-import { ClinicTenant } from '@/lib/types';
+import { ClinicTenant, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
 import { PhoneCall, Calendar, MessageCircle } from 'lucide-react';
 
 interface FloatingMobileBarProps {
   clinic: ClinicTenant;
   onOpenBooking: () => void;
+  lang?: SupportedLocale;
 }
 
-export const FloatingMobileBar: React.FC<FloatingMobileBarProps> = ({ clinic, onOpenBooking }) => {
+export const FloatingMobileBar: React.FC<FloatingMobileBarProps> = ({ clinic, onOpenBooking, lang = 'tr' }) => {
+  const t = getTranslation(lang);
+
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 p-3 sm:hidden shadow-2xl flex items-center gap-2">
       <a
@@ -26,7 +30,7 @@ export const FloatingMobileBar: React.FC<FloatingMobileBarProps> = ({ clinic, on
         className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-black text-xs text-white bg-rose-600 active:scale-95 transition shadow-md"
       >
         <PhoneCall className="w-4 h-4 animate-pulse" />
-        <span>7/24 Acil Ara</span>
+        <span>{t.floatingBar.callNow}</span>
       </a>
 
       <button
@@ -35,11 +39,13 @@ export const FloatingMobileBar: React.FC<FloatingMobileBarProps> = ({ clinic, on
         style={{ backgroundColor: clinic.theme.primaryColor }}
       >
         <Calendar className="w-4 h-4" />
-        <span>Randevu Al</span>
+        <span>{t.floatingBar.bookOnline}</span>
       </button>
 
       <a
-        href={`https://wa.me/${clinic.whatsappNumber}`}
+        href={`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(
+          lang === 'tr' ? `Merhaba ${clinic.name}, WhatsApp hattınızdan yazıyorum.` : `Hello ${clinic.name}, I am contacting you via WhatsApp.`
+        )}`}
         target="_blank"
         rel="noopener noreferrer"
         className="w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-50 border border-emerald-200 text-emerald-600 active:scale-95 transition shrink-0"

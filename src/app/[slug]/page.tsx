@@ -9,7 +9,9 @@
 
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { tenantStore } from '@/lib/tenant-store';
+import { detectLocaleFromHeaders } from '@/lib/locale-detector';
 import { ClinicShowcase } from '@/components/showcase/ClinicShowcase';
 import Link from 'next/link';
 import { PlusCircle, Home } from 'lucide-react';
@@ -75,5 +77,8 @@ export default async function TenantPage({ params }: PageProps) {
     );
   }
 
-  return <ClinicShowcase clinic={clinic} />;
+  const reqHeaders = await headers();
+  const initialLocale = detectLocaleFromHeaders(reqHeaders);
+
+  return <ClinicShowcase clinic={clinic} initialLocale={initialLocale} />;
 }

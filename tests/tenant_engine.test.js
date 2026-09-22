@@ -11,6 +11,8 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { tenantStore } from '../src/lib/tenant-store.ts';
 import { generateThemeStyles } from '../src/lib/theme-utils.ts';
+import { detectLocaleFromHeaders } from '../src/lib/locale-detector.ts';
+import { getTranslation } from '../src/lib/i18n.ts';
 
 test('TenantStore loads initial seeded clinics correctly', () => {
   const tenants = tenantStore.getAllTenants();
@@ -352,6 +354,54 @@ test('Hospitalized patient retrieval, vitals logging, and status transitions', (
   assert.ok(created.id.startsWith('hosp-tekir-'));
   const fetched = tenantStore.getHospitalizedPatientById(created.id);
   assert.strictEqual(fetched?.petName, 'Tekir');
+});
+
+test('Geolocation and Geo-IP header locale detection (TR vs International)', () => {
+  // Turkey Vercel Header
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'TR' }), 'tr');
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'tr' }), 'tr');
+
+  // Cloudflare header fallback
+  assert.strictEqual(detectLocaleFromHeaders({ 'cf-ipcountry': 'TR' }), 'tr');
+
+  // International Vercel Headers
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'US' }), 'en');
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'GB' }), 'en');
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'DE' }), 'en');
+  assert.strictEqual(detectLocaleFromHeaders({ 'x-vercel-ip-country': 'FR' }), 'en');
+
+  // Accept-Language fallback
+  assert.strictEqual(detectLocaleFromHeaders({ 'accept-language': 'tr-TR,tr;q=0.9,en-US;q=0.8' }), 'tr');
+  assert.strictEqual(detectLocaleFromHeaders({ 'accept-language': 'en-US,en;q=0.9' }), 'en');
+  assert.strictEqual(detectLocaleFromHeaders({ 'accept-language': 'de-DE,de;q=0.9' }), 'tr'); // default fallback
+
+  // Empty headers fallback
+  assert.strictEqual(detectLocaleFromHeaders({}), 'tr');
+});
+
+test('Bilingual i18n translation dictionary completeness and structural symmetry', () => {
+  const tr = getTranslation('tr');
+  const en = getTranslation('en');
+
+  assert.ok(tr.nav.emergency.length > 0);
+  assert.ok(en.nav.emergency.length > 0);
+  assert.strictEqual(tr.nav.services, 'Hizmetler');
+  assert.strictEqual(en.nav.services, 'Services');
+
+  assert.ok(tr.hero.surgeryBadge.length > 0);
+  assert.ok(en.hero.surgeryBadge.length > 0);
+
+  assert.strictEqual(tr.emergency.symptoms.length, 4);
+  assert.strictEqual(en.emergency.symptoms.length, 4);
+
+  assert.strictEqual(tr.packages.plans.length, 3);
+  assert.strictEqual(en.packages.plans.length, 3);
+
+  assert.strictEqual(tr.facilities.items.length, 3);
+  assert.strictEqual(en.facilities.items.length, 3);
+
+  assert.ok(tr.booking.submitBtn.length > 0);
+  assert.ok(en.booking.submitBtn.length > 0);
 });
 
 

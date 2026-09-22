@@ -7,42 +7,34 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
+'use client';
+
 import React from 'react';
-import { ClinicTenant, ClinicFacility } from '@/lib/types';
-import { Building, Sparkles, ShieldCheck } from 'lucide-react';
+import { ClinicTenant, ClinicFacility, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { Building, ShieldCheck } from 'lucide-react';
 
 interface FacilitiesSectionProps {
   clinic: ClinicTenant;
+  lang?: SupportedLocale;
 }
 
-const DEFAULT_FACILITIES: ClinicFacility[] = [
-  {
-    id: 'fac-1',
-    title: 'Kedi Dostu Ayrı Muayene & Bekleme Alanı',
-    description: 'Köpek seslerinden ve kokularından tamamen yalıtılmış, Feliway feromon difüzörleriyle donatılmış sakin ve stressiz bir ortam.',
-    badge: 'Fear-Free Standart',
-    imageUrl: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=600'
-  },
-  {
-    id: 'fac-2',
-    title: 'İzofluran Gaz Anestezi & Steril Cerrahi',
-    description: 'Laminar akımlı pozitif basınçlı havalandırma, ameliyat esnasında çok parametreli hasta monitörizasyonu ve elektrokoter.',
-    badge: 'ISO-Class 7 Hijyen',
-    imageUrl: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=600'
-  },
-  {
-    id: 'fac-3',
-    title: 'Renkli Doppler USG & Dijital Röntgen',
-    description: 'Düşük radyasyonlu doğrudan dijital radyografi ve batın/kardiyak ultrason ile dakikalar içinde yüksek çözünürlüklü teşhis.',
-    badge: 'Gelişmiş Radyoloji',
-    imageUrl: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600'
-  }
+const DEFAULT_FACILITY_IMAGES = [
+  'https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=600',
+  'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=600',
+  'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600',
 ];
 
-export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ clinic }) => {
-  const facilities = clinic.facilities && clinic.facilities.length > 0
-    ? clinic.facilities
-    : DEFAULT_FACILITIES;
+export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ clinic, lang = 'tr' }) => {
+  const t = getTranslation(lang);
+  
+  const facilities: ClinicFacility[] = t.facilities.items.map((item, index) => ({
+    id: `fac-${index + 1}`,
+    title: item.title,
+    description: item.desc,
+    badge: item.badge,
+    imageUrl: DEFAULT_FACILITY_IMAGES[index] || DEFAULT_FACILITY_IMAGES[0],
+  }));
 
   return (
     <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
@@ -52,13 +44,13 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ clinic }) 
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 shadow-sm">
             <Building className="w-4 h-4 text-sky-600" />
-            <span>Klinik Donanım & Standartlarımız</span>
+            <span>{t.facilities.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Dünya Standardında Medikal Altyapı
+            {t.facilities.title}
           </h2>
           <p className="text-base text-slate-600">
-            Dostlarınızın sağlığı şansa bırakılamaz. En son teknoloji tıbbi cihazlar ve konforlu alanlarımızla güven veriyoruz.
+            {t.facilities.subtitle}
           </p>
         </div>
 
@@ -92,7 +84,11 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ clinic }) 
 
                 <div className="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Veteriner Hekimler Odası Standartlarında</span>
+                  <span>
+                    {lang === 'tr' 
+                      ? 'Veteriner Hekimler Odası & Uluslararası Standartlarda' 
+                      : 'Compliant with International Veterinary Hospital Standards'}
+                  </span>
                 </div>
               </div>
             </div>

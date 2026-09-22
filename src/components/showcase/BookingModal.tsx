@@ -10,8 +10,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ClinicTenant, ClinicService, StaffDoctor, PetType } from '@/lib/types';
-import { X, Calendar, Clock, CheckCircle2, MessageCircle, ArrowRight, ArrowLeft, Heart } from 'lucide-react';
+import { ClinicTenant, ClinicService, StaffDoctor, PetType, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { X, Calendar, CheckCircle2, MessageCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ interface BookingModalProps {
   preselectedService?: ClinicService | null;
   preselectedDoctor?: StaffDoctor | null;
   preselectedPackageName?: string | null;
+  lang?: SupportedLocale;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -29,7 +31,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   preselectedService,
   preselectedDoctor,
   preselectedPackageName,
+  lang = 'tr',
 }) => {
+  const t = getTranslation(lang);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [petName, setPetName] = useState('');
   const [petType, setPetType] = useState<PetType>('cat');
@@ -39,7 +43,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [doctorId, setDoctorId] = useState(preselectedDoctor?.id || '');
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTimeSlot, setPreferredTimeSlot] = useState('14:00 - 15:00');
-  const [notes, setNotes] = useState(preselectedPackageName ? `Seçilen Paket: ${preselectedPackageName}` : '');
+  const [notes, setNotes] = useState(preselectedPackageName ? `${lang === 'tr' ? 'Seçilen Paket' : 'Selected Plan'}: ${preselectedPackageName}` : '');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [whatsAppUrl, setWhatsAppUrl] = useState('');
@@ -52,19 +56,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       setDoctorId(preselectedDoctor.id);
     }
     if (preselectedPackageName) {
-      setNotes(`Seçilen Paket: ${preselectedPackageName}`);
+      setNotes(`${lang === 'tr' ? 'Seçilen Paket' : 'Selected Plan'}: ${preselectedPackageName}`);
     }
-  }, [preselectedService, preselectedDoctor, preselectedPackageName]);
+  }, [preselectedService, preselectedDoctor, preselectedPackageName, lang]);
 
   if (!isOpen) return null;
 
   const handleNext = () => {
     if (step === 1 && !petName) {
-      alert('Lütfen dostumuzun adını giriniz.');
+      alert(lang === 'tr' ? 'Lütfen dostumuzun adını giriniz.' : 'Please enter your pet name.');
       return;
     }
     if (step === 2 && !preferredDate) {
-      alert('Lütfen randevu tarihi seçiniz.');
+      alert(lang === 'tr' ? 'Lütfen randevu tarihi seçiniz.' : 'Please select an appointment date.');
       return;
     }
     setStep((prev) => (prev + 1) as 1 | 2 | 3);
@@ -77,7 +81,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ownerName || !ownerPhone) {
-      alert('Lütfen adınızı ve telefon numaranızı giriniz.');
+      alert(lang === 'tr' ? 'Lütfen adınızı ve telefon numaranızı giriniz.' : 'Please enter your name and phone number.');
       return;
     }
 
@@ -107,16 +111,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         body: JSON.stringify(appointmentPayload),
       });
 
-      const textMessage = `*📅 YENİ RANDEVU TALEBİ*\n` +
-        `🏥 *Klinik:* ${clinic.name}\n` +
-        `🐾 *Hasta:* ${petName} (${petType.toUpperCase()})\n` +
-        `👤 *Hasta Sahibi:* ${ownerName}\n` +
-        `📞 *İletişim:* ${ownerPhone}\n` +
-        `🩺 *Hizmet:* ${selectedServiceObj?.title || 'Genel Muayene'}\n` +
-        `👨‍⚕️ *Hekim Tercihi:* ${selectedDoctorObj?.name || 'Fark etmez'}\n` +
-        `🗓️ *Tarih & Saat:* ${preferredDate} - ${preferredTimeSlot}\n` +
-        (notes ? `📝 *Not:* ${notes}\n` : '') +
-        `\nLütfen randevu onayını iletiniz.`;
+      const textMessage = lang === 'tr'
+        ? `*📅 YENİ RANDEVU TALEBİ*\n` +
+          `🏥 *Klinik:* ${clinic.name}\n` +
+          `🐾 *Hasta:* ${petName} (${petType.toUpperCase()})\n` +
+          `👤 *Hasta Sahibi:* ${ownerName}\n` +
+          `📞 *İletişim:* ${ownerPhone}\n` +
+          `🩺 *Hizmet:* ${selectedServiceObj?.title || 'Genel Muayene'}\n` +
+          `👨‍⚕️ *Hekim Tercihi:* ${selectedDoctorObj?.name || 'Fark etmez'}\n` +
+          `🗓️ *Tarih & Saat:* ${preferredDate} - ${preferredTimeSlot}\n` +
+          (notes ? `📝 *Not:* ${notes}\n` : '') +
+          `\nLütfen randevu onayını iletiniz.`
+        : `*📅 NEW APPOINTMENT REQUEST*\n` +
+          `🏥 *Hospital:* ${clinic.name}\n` +
+          `🐾 *Patient:* ${petName} (${petType.toUpperCase()})\n` +
+          `👤 *Client:* ${ownerName}\n` +
+          `📞 *Phone:* ${ownerPhone}\n` +
+          `🩺 *Service:* ${selectedServiceObj?.title || 'Consultation'}\n` +
+          `👨‍⚕️ *Doctor:* ${selectedDoctorObj?.name || 'Any available'}\n` +
+          `🗓️ *Date & Time:* ${preferredDate} - ${preferredTimeSlot}\n` +
+          (notes ? `📝 *Notes:* ${notes}\n` : '') +
+          `\nPlease confirm this booking.`;
 
       const waLink = `https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(textMessage)}`;
       setWhatsAppUrl(waLink);
@@ -129,10 +144,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   };
 
   const PET_OPTIONS: { type: PetType; label: string; emoji: string }[] = [
-    { type: 'cat', label: 'Kedi', emoji: '🐱' },
-    { type: 'dog', label: 'Köpek', emoji: '🐶' },
-    { type: 'bird', label: 'Kuş', emoji: '🦜' },
-    { type: 'exotic', label: 'Egzotik / Tavşan', emoji: '🐰' },
+    { type: 'cat', label: lang === 'tr' ? 'Kedi' : 'Cat', emoji: '🐱' },
+    { type: 'dog', label: lang === 'tr' ? 'Köpek' : 'Dog', emoji: '🐶' },
+    { type: 'bird', label: lang === 'tr' ? 'Kuş' : 'Bird', emoji: '🦜' },
+    { type: 'exotic', label: lang === 'tr' ? 'Egzotik / Tavşan' : 'Exotic / Rabbit', emoji: '🐰' },
   ];
 
   return (
@@ -142,9 +157,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 bg-slate-50/80">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Hızlı & Kolay Rezervasyon</span>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              {lang === 'tr' ? 'Hızlı & Kolay Rezervasyon' : 'Fast & Easy Online Booking'}
+            </span>
             <h3 className="text-lg font-black text-slate-900 leading-tight">
-              {isSuccess ? 'Talebiniz Alındı! 🎉' : 'Online Randevu Talep Formu'}
+              {isSuccess ? (lang === 'tr' ? 'Talebiniz Alındı! 🎉' : 'Request Received! 🎉') : t.booking.title}
             </h3>
           </div>
           <button
@@ -166,7 +183,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   }`}
                 />
                 <span className="text-[10px] font-bold text-slate-400 block mt-1">
-                  {s === 1 ? '1. Hasta' : s === 2 ? '2. Tarih' : '3. İletişim'}
+                  {s === 1 ? t.booking.step1 : s === 2 ? t.booking.step2 : t.booking.step3}
                 </span>
               </div>
             ))}
@@ -181,16 +198,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h4 className="text-2xl font-black text-slate-900">Randevu Talebi İletildi!</h4>
+              <h4 className="text-2xl font-black text-slate-900">{t.booking.successTitle}</h4>
               <p className="text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
-                <strong>{clinic.name}</strong> ekibi talebinizi aldı. Hemen anında WhatsApp üzerinden onay almak için aşağıdaki butona tıklayabilirsiniz.
+                {t.booking.successDesc}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1.5 font-medium text-slate-700">
-              <p>🐾 <strong>Hasta:</strong> {petName} ({petType.toUpperCase()})</p>
-              <p>🗓️ <strong>Tarih & Saat:</strong> {preferredDate} - {preferredTimeSlot}</p>
-              <p>👤 <strong>Hasta Sahibi:</strong> {ownerName} ({ownerPhone})</p>
+              <p>🐾 <strong>{t.booking.petNameLabel}:</strong> {petName} ({petType.toUpperCase()})</p>
+              <p>🗓️ <strong>{t.booking.dateLabel} & {t.booking.timeLabel}:</strong> {preferredDate} - {preferredTimeSlot}</p>
+              <p>👤 <strong>{t.booking.ownerNameLabel}:</strong> {ownerName} ({ownerPhone})</p>
             </div>
 
             <div className="pt-2 flex flex-col gap-3">
@@ -201,14 +218,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-2xl font-black text-white bg-emerald-600 hover:bg-emerald-700 shadow-xl transition active:scale-95"
               >
                 <MessageCircle className="w-5 h-5" />
-                <span>WhatsApp’tan Anında Onay Al</span>
+                <span>{t.booking.openWhatsAppBtn}</span>
               </a>
 
               <button
                 onClick={onClose}
                 className="w-full py-3 px-6 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition text-xs"
               >
-                Pencereyi Kapat
+                {t.booking.closeBtn}
               </button>
             </div>
           </div>
@@ -220,7 +237,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-2">
-                    Can Dostumuzun Türü
+                    {t.booking.petTypeLabel}
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {PET_OPTIONS.map((opt) => (
@@ -243,12 +260,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Dostumuzun Adı *
+                    {t.booking.petNameLabel} *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Örn: Pamuk, Limon, Cesur"
+                    placeholder={lang === 'tr' ? 'Örn: Pamuk, Limon, Cesur' : 'e.g. Bella, Charlie, Milo'}
                     value={petName}
                     onChange={(e) => setPetName(e.target.value)}
                     className="w-full text-sm rounded-xl border border-slate-200 px-4 py-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -257,7 +274,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    İstenen Hizmet / Departman
+                    {t.booking.serviceLabel}
                   </label>
                   <select
                     value={serviceId}
@@ -276,7 +293,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={handleNext}
                     className="w-full py-4 rounded-xl font-black text-white bg-slate-900 hover:bg-slate-800 transition flex items-center justify-center gap-2 shadow-lg"
                   >
-                    <span>Devam Et: Tarih & Hekim</span>
+                    <span>{t.booking.nextBtn}: {lang === 'tr' ? 'Tarih & Hekim' : 'Date & Doctor'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -288,7 +305,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="space-y-4 animate-in fade-in duration-200">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Randevu Tarihi *
+                    {t.booking.dateLabel} *
                   </label>
                   <input
                     type="date"
@@ -302,10 +319,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Tercih Edilen Zaman Aralığı
+                    {t.booking.timeLabel}
                   </label>
                   <div className="grid grid-cols-3 gap-2">
-                    {['Sabah (10:00 - 12:00)', 'Öğle (13:00 - 16:00)', 'Akşam (17:00 - 20:00)'].map((slot) => (
+                    {(lang === 'tr' 
+                      ? ['Sabah (10:00 - 12:00)', 'Öğle (13:00 - 16:00)', 'Akşam (17:00 - 20:00)'] 
+                      : ['Morning (10:00 - 12:00)', 'Afternoon (13:00 - 16:00)', 'Evening (17:00 - 20:00)']
+                    ).map((slot) => (
                       <button
                         type="button"
                         key={slot}
@@ -327,14 +347,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Hekim Tercihi (Opsiyonel)
+                    {t.booking.doctorLabel}
                   </label>
                   <select
                     value={doctorId}
                     onChange={(e) => setDoctorId(e.target.value)}
                     className="w-full text-sm rounded-xl border border-slate-200 px-4 py-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    <option value="">Fark Etmez / İlk Müsait Hekim</option>
+                    <option value="">{t.booking.doctorAny}</option>
                     {clinic.doctors.map((doc) => (
                       <option key={doc.id} value={doc.id}>{doc.name} ({doc.specialty})</option>
                     ))}
@@ -348,14 +368,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     className="py-4 px-5 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-xs flex items-center gap-1.5"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    <span>Geri</span>
+                    <span>{t.booking.backBtn}</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleNext}
                     className="flex-1 py-4 rounded-xl font-black text-white bg-slate-900 hover:bg-slate-800 transition flex items-center justify-center gap-2 shadow-lg"
                   >
-                    <span>Devam Et: İletişim Bilgileri</span>
+                    <span>{t.booking.nextBtn}: {lang === 'tr' ? 'İletişim Bilgileri' : 'Contact Details'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -368,12 +388,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Adınız Soyadınız *
+                      {t.booking.ownerNameLabel} *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="Ad Soyad"
+                      placeholder={lang === 'tr' ? 'Ad Soyad' : 'First & Last Name'}
                       value={ownerName}
                       onChange={(e) => setOwnerName(e.target.value)}
                       className="w-full text-sm rounded-xl border border-slate-200 px-4 py-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -382,12 +402,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Telefon Numaranız *
+                      {t.booking.phoneLabel} *
                     </label>
                     <input
                       type="tel"
                       required
-                      placeholder="05XX XXX XX XX"
+                      placeholder={lang === 'tr' ? '05XX XXX XX XX' : '+1 (555) 000-0000'}
                       value={ownerPhone}
                       onChange={(e) => setOwnerPhone(e.target.value)}
                       className="w-full text-sm rounded-xl border border-slate-200 px-4 py-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -397,11 +417,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Özel Şikayet / Belirti veya Not
+                    {t.booking.notesLabel}
                   </label>
                   <textarea
                     rows={2}
-                    placeholder="Örn: Aşı takvimini getireceğiz, iştahsızlık var vb."
+                    placeholder={lang === 'tr' ? 'Örn: Aşı takvimini getireceğiz, iştahsızlık var vb.' : 'e.g. Routine vaccination, lethargy, skin itching...'}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="w-full text-sm rounded-xl border border-slate-200 px-4 py-2.5 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
@@ -415,7 +435,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     className="py-4 px-5 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-xs flex items-center gap-1.5"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    <span>Geri</span>
+                    <span>{t.booking.backBtn}</span>
                   </button>
                   <button
                     type="submit"
@@ -424,7 +444,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     style={{ backgroundColor: clinic.theme.primaryColor }}
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>{isSubmitting ? 'Talebiniz Alınıyor...' : 'Randevuyu Onayla & Gönder'}</span>
+                    <span>{isSubmitting ? t.booking.submitting : t.booking.submitBtn}</span>
                   </button>
                 </div>
               </div>

@@ -9,7 +9,9 @@
 
 import React from 'react';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import { tenantStore } from '@/lib/tenant-store';
+import { detectLocaleFromHeaders } from '@/lib/locale-detector';
 import { LabResultView } from '@/components/showcase/LabResultView';
 
 interface LabResultPageProps {
@@ -32,5 +34,8 @@ export default async function LabResultPage({ params }: LabResultPageProps) {
     notFound();
   }
 
-  return <LabResultView result={result} tenant={tenant} />;
+  const reqHeaders = await headers();
+  const initialLocale = detectLocaleFromHeaders(reqHeaders);
+
+  return <LabResultView result={result} tenant={tenant} lang={initialLocale} />;
 }

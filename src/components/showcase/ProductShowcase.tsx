@@ -10,11 +10,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ClinicTenant, ClinicProduct, ProductCategory } from '@/lib/types';
-import { ShoppingBag, MessageCircle, ShieldCheck, Sparkles, Filter, CheckCircle2 } from 'lucide-react';
+import { ClinicTenant, ClinicProduct, ProductCategory, SupportedLocale } from '@/lib/types';
+import { ShoppingBag, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
 
 interface ProductShowcaseProps {
   clinic: ClinicTenant;
+  lang?: SupportedLocale;
 }
 
 const DEFAULT_PRODUCTS: ClinicProduct[] = [
@@ -60,41 +61,43 @@ const DEFAULT_PRODUCTS: ClinicProduct[] = [
   {
     id: 'prod-4',
     tenantSlug: 'pati-hayat',
-    name: 'Mobil & Fit Eklem Koruyucu Glukozamin Tablet',
-    brand: "Dr. Clauder's",
-    category: 'supplement',
-    description: 'Glukozamin, kondroitin ve yeşil dudaklı midye özüyle kıkırdak ve eklem sıvısını güçlendirir; yaşlı veya büyük ırklar için idealdir.',
-    targetCondition: 'Kalça Çıkığı & Eklem Rahatlığı',
-    imageUrl: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=400',
-    isPrescriptionOnly: false,
-    packageSize: '60 Çiğneme Tableti',
+    name: 'Bravecto Çiğneme Tableti (10-20 Kg)',
+    brand: 'MSD Animal Health',
+    category: 'parasite_control',
+    description: '12 hafta boyunca kene ve pirelere karşı tam koruma sağlayan reçeteli sistemik ektoparaziter tablet.',
+    targetCondition: '12 Hafta Tam Dış Parazit Koruması',
+    imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=400',
+    isPrescriptionOnly: true,
+    packageSize: '1 Çiğneme Tableti',
     inStock: true,
   }
 ];
 
-export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
+export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic, lang = 'tr' }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const products = clinic.products && clinic.products.length > 0 ? clinic.products : DEFAULT_PRODUCTS;
 
-  const products = clinic.products && clinic.products.length > 0
-    ? clinic.products
-    : DEFAULT_PRODUCTS;
+  const categories: { key: string; label: string }[] = lang === 'tr' ? [
+    { key: 'all', label: 'Tüm Ürünler' },
+    { key: 'prescription_diet', label: 'Reçeteli Klinik Mamaları' },
+    { key: 'supplement', label: 'Eklem & Tıbbi Takviyeler' },
+    { key: 'parasite_control', label: 'Parazit Mücadele' },
+  ] : [
+    { key: 'all', label: 'All Products' },
+    { key: 'prescription_diet', label: 'Prescription Diets' },
+    { key: 'supplement', label: 'Medical Supplements' },
+    { key: 'parasite_control', label: 'Parasite Defense' },
+  ];
 
   const filtered = selectedCategory === 'all'
     ? products
-    : products.filter(p => p.category === selectedCategory);
+    : products.filter((p) => p.category === selectedCategory);
 
-  const handleOrderWhatsApp = (prod: ClinicProduct) => {
-    const text = `*📦 KLİNİK ÜRÜN & MAMA TALEBİ*\n` +
-      `🏥 *Klinik:* ${clinic.name}\n` +
-      `🏷️ *Ürün:* ${prod.name} (${prod.brand})\n` +
-      `📦 *Ambalaj:* ${prod.packageSize}\n` +
-      `🩺 *Kategori:* ${prod.isPrescriptionOnly ? 'Reçeteli Veteriner Diyeti' : 'Klinik Destek Ürünü'}\n` +
-      `\nMerhaba, bu ürünü kliniğinizden temin etmek istiyorum. Stok durumunu teyit edebilir misiniz?`;
-
-    const url = `https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    if (typeof window !== 'undefined') {
-      window.open(url, '_blank');
-    }
+  const handleOrderWhatsApp = (product: ClinicProduct) => {
+    const text = lang === 'tr'
+      ? `Merhaba ${clinic.name}, reçeteli eczanenizden "${product.name}" (${product.brand}) temin etmek istiyorum. Stok durumunu teyit edebilir misiniz?`
+      : `Hello ${clinic.name}, I would like to purchase "${product.name}" (${product.brand}) from your pharmacy. Could you confirm current stock and availability?`;
+    window.open(`https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
@@ -105,28 +108,26 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-white border border-slate-200 shadow-sm">
             <ShoppingBag className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Klinik Reçeteli Diyet & Eczane</span>
+            <span>{lang === 'tr' ? 'Klinik Reçeteli Eczane & Mama Vitrini' : 'Clinic Prescription Pharmacy & Diets'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Veteriner Hekim Onaylı Diyetler & Takviyeler
+            {lang === 'tr' ? 'Veteriner Hekim Onaylı Diyet ve Takviyeler' : 'Veterinary-Approved Diets & Clinical Supplements'}
           </h2>
           <p className="text-base text-slate-600">
-            Dostunuzun tedavisine ve sağlığına özel reçeteli mamalar ve hekim onaylı vitamin takviyeleri. Kliniğimizden doğrudan güvenle temin edin.
+            {lang === 'tr' 
+              ? 'Hekiminizin önerdiği orijinal reçeteli mamaları, eklem/sindirim takviyelerini ve paraziter ürünleri doğrudan kliniğimizden temin edebilirsiniz.' 
+              : 'Procure authentic prescription foods, joint/digestive nutraceuticals, and parasite preventatives recommended by our veterinary team.'}
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center justify-center flex-wrap gap-2 mb-12">
-          {[
-            { key: 'all', label: 'Tüm Ürünler' },
-            { key: 'prescription_diet', label: 'Reçeteli Diyet Mamaları' },
-            { key: 'supplement', label: 'Vitamin & Eklem Destekleri' },
-          ].map((tab) => {
-            const isActive = selectedCategory === tab.key;
+        {/* Category Filters */}
+        <div className="flex items-center justify-center flex-wrap gap-2 mb-10">
+          {categories.map((cat) => {
+            const isActive = selectedCategory === cat.key;
             return (
               <button
-                key={tab.key}
-                onClick={() => setSelectedCategory(tab.key)}
+                key={cat.key}
+                onClick={() => setSelectedCategory(cat.key)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   isActive
                     ? 'text-white shadow-md'
@@ -136,7 +137,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
                   backgroundColor: isActive ? clinic.theme.primaryColor : undefined
                 }}
               >
-                {tab.label}
+                {cat.label}
               </button>
             );
           })}
@@ -159,11 +160,11 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
                   />
                   {prod.isPrescriptionOnly ? (
                     <div className="absolute top-3 left-3 bg-amber-500 text-slate-950 font-black text-[10px] uppercase px-2.5 py-1 rounded-lg shadow">
-                      Reçeteli Klinik Diyeti
+                      {lang === 'tr' ? 'Reçeteli Klinik Diyeti' : 'Prescription Diet'}
                     </div>
                   ) : (
                     <div className="absolute top-3 left-3 bg-emerald-500 text-white font-bold text-[10px] uppercase px-2.5 py-1 rounded-lg shadow">
-                      Klinik Takviyesi
+                      {lang === 'tr' ? 'Klinik Takviyesi' : 'Supplement'}
                     </div>
                   )}
                   <span className="absolute bottom-3 right-3 text-[10px] font-bold bg-white/90 backdrop-blur px-2 py-0.5 rounded text-slate-600 border border-slate-200">
@@ -197,7 +198,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
                   className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition flex items-center justify-center gap-2 active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Klinikten WhatsApp ile İste</span>
+                  <span>{lang === 'tr' ? 'Klinikten WhatsApp ile İste' : 'Order via WhatsApp'}</span>
                 </button>
               </div>
             </div>
@@ -209,12 +210,18 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ clinic }) => {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0" />
             <div>
-              <p className="font-bold text-slate-900">Orijinal Ürün & Soğuk Zincir Garantisi</p>
-              <p>Tüm mamalarımız ve medikal takviyelerimiz doğrudan yetkili distribütörlerden temin edilip iklimlendirilmiş ortamda muhafaza edilir.</p>
+              <p className="font-bold text-slate-900">
+                {lang === 'tr' ? 'Orijinal Ürün & Soğuk Zincir Garantisi' : 'Authentic Product & Cold-Chain Logistics'}
+              </p>
+              <p>
+                {lang === 'tr'
+                  ? 'Tüm mamalarımız ve medikal takviyelerimiz doğrudan yetkili distribütörlerden temin edilip iklimlendirilmiş ortamda muhafaza edilir.'
+                  : 'All clinical diets and pharmaceuticals are sourced directly from authorized manufacturers and stored under temperature-controlled conditions.'}
+              </p>
             </div>
           </div>
           <span className="font-bold text-emerald-700 shrink-0">
-            ✓ Doğrudan Hekim Takibinde
+            {lang === 'tr' ? '✓ Doğrudan Hekim Takibinde' : '✓ Under Direct Veterinary Supervision'}
           </span>
         </div>
 

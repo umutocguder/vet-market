@@ -10,63 +10,27 @@
 'use client';
 
 import React from 'react';
-import { ClinicTenant, HealthPackage } from '@/lib/types';
-import { Check, Sparkles, HeartHandshake, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ClinicTenant, HealthPackage, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { Check, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
 
 interface HealthPackagesProps {
   clinic: ClinicTenant;
   onSelectPackage: (pkg: HealthPackage) => void;
+  lang?: SupportedLocale;
 }
 
-const DEFAULT_PACKAGES: HealthPackage[] = [
-  {
-    id: 'pkg-1',
-    name: 'Yavru İlk Yıl Aşı & Gelişim',
-    targetAudience: '0-12 Aylık Kedi ve Köpekler',
-    badge: 'En Çok Tercih Edilen',
-    isPopular: true,
-    features: [
-      'Tüm Karma, Kuduz ve Lösemi Aşıları',
-      'Mikroçip Uygulaması ve Resmi Bakanlık Kaydı',
-      '3 Ayda Bir Düzenli İç-Dış Parazit Koruması',
-      'Aylık Ücretsiz Gelişim & Beslenme Danışmanlığı',
-      'İlk Aşı Karnesi & Dijital Takip Portalı'
-    ]
-  },
-  {
-    id: 'pkg-2',
-    name: 'Yetişkin Kapsamlı Check-Up',
-    targetAudience: '1-7 Yaş Arası Can Dostlarımız',
-    badge: 'Koruyucu Hekimlik',
-    isPopular: false,
-    features: [
-      '18 Parametre Tam Kan Sayımı (Hemogram)',
-      'Karaciğer & Böbrek Biyokimya Profili',
-      'Tüm Batın Ultrason Taraması',
-      'Detaylı Ağız ve Diş Sağlığı Muayenesi',
-      'Kardiyolojik Dinleme ve Tansiyon Ölçümü'
-    ]
-  },
-  {
-    id: 'pkg-3',
-    name: 'Kıdemli (Senior) Konfor Bakım',
-    targetAudience: '7 Yaş ve Üzeri Dostlarımız',
-    badge: 'Yaşlılık Dönemi',
-    isPopular: false,
-    features: [
-      'Eklem ve Omurga Radyolojik Kontrolü',
-      'Tansiyon ve Kardiyak EKG Değerlendirmesi',
-      'Tiroid & Hormon Profili Analizi',
-      'Kişiselleştirilmiş İlaç ve Takviye Planı',
-      'Özel Diyet ve Egzersiz Protokolü'
-    ]
-  }
-];
-
-export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelectPackage }) => {
-  const packages = clinic.healthPackages && clinic.healthPackages.length > 0
-    ? clinic.healthPackages
-    : DEFAULT_PACKAGES;
+export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelectPackage, lang = 'tr' }) => {
+  const t = getTranslation(lang);
+  
+  const packages: HealthPackage[] = t.packages.plans.map((p, index) => ({
+    id: p.id,
+    name: p.name,
+    targetAudience: p.targetAudience,
+    badge: p.badge,
+    isPopular: index === 0,
+    features: p.features,
+  }));
 
   return (
     <section id="packages" className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
@@ -76,13 +40,13 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelect
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-white border border-slate-200 shadow-sm">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Koruyucu Sağlık Planları</span>
+            <span>{t.packages.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Şeffaf & Kapsamlı Sağlık Paketleri
+            {t.packages.title}
           </h2>
           <p className="text-base text-slate-600">
-            Hastalıklar oluşmadan önce önlem alın. Her yaş grubundaki dostlarımız için özel olarak hazırlanan koruyucu sağlık planlarımızla tanışın.
+            {t.packages.subtitle}
           </p>
         </div>
 
@@ -107,7 +71,7 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelect
                     style={{ backgroundColor: clinic.theme.primaryColor }}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{pkg.badge || 'En Çok Tercih Edilen'}</span>
+                    <span>{pkg.badge || t.packages.popularBadge}</span>
                   </div>
                 )}
 
@@ -123,7 +87,7 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelect
                   </div>
 
                   <div className="space-y-3 border-t border-slate-100 pt-6">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Paket Kapsamı:</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{t.packages.packageIncludes}</p>
                     <ul className="space-y-3">
                       {pkg.features.map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
@@ -149,7 +113,7 @@ export const HealthPackages: React.FC<HealthPackagesProps> = ({ clinic, onSelect
                       color: '#ffffff'
                     }}
                   >
-                    <span>Paket Randevusu Al</span>
+                    <span>{t.packages.selectBtn}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

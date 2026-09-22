@@ -172,7 +172,7 @@ export interface PetPassport {
   issuedAt: string;
 }
 
-export type ProductCategory = 'prescription_diet' | 'supplement' | 'parasite_care' | 'hygiene';
+export type ProductCategory = 'prescription_diet' | 'supplement' | 'parasite_care' | 'parasite_control' | 'hygiene';
 
 export interface ClinicProduct {
   id: string;

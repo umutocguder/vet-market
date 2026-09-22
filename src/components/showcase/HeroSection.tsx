@@ -8,16 +8,20 @@
  */
 
 import React from 'react';
-import { ClinicTenant } from '@/lib/types';
-import { Star, ShieldCheck, HeartPulse, Clock, Sparkles, PhoneCall, Calendar, Activity, CheckCircle2 } from 'lucide-react';
+import { ClinicTenant, SupportedLocale } from '@/lib/types';
+import { getTranslation } from '@/lib/i18n';
+import { Star, ShieldCheck, HeartPulse, Sparkles, PhoneCall, Calendar, Activity, CheckCircle2 } from 'lucide-react';
 import { LiveStatusWidget } from './LiveStatusWidget';
 
 interface HeroSectionProps {
   clinic: ClinicTenant;
   onOpenBooking: () => void;
+  lang?: SupportedLocale;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking, lang = 'tr' }) => {
+  const t = getTranslation(lang);
+
   return (
     <section className="relative overflow-hidden pt-8 pb-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/60 to-slate-100/50">
       
@@ -39,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
             
             {/* Live Status & Region Badge */}
             <div className="space-y-3">
-              <LiveStatusWidget clinic={clinic} />
+              <LiveStatusWidget clinic={clinic} lang={lang} />
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
@@ -54,15 +58,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
             <div className="flex flex-wrap gap-2.5 pt-1">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Ruhsatlı Steril Ameliyathane</span>
+                <span>{t.hero.surgeryBadge}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
                 <HeartPulse className="w-4 h-4 text-rose-500" />
-                <span>Dijital Röntgen & Doppler USG</span>
+                <span>{t.hero.intensiveCareBadge}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-sm">
                 <Activity className="w-4 h-4 text-sky-600" />
-                <span>Kedi Dostu Fear-Free Alan</span>
+                <span>{t.hero.labBadge}</span>
               </div>
             </div>
 
@@ -74,7 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
                 style={{ backgroundColor: clinic.theme.primaryColor }}
               >
                 <Calendar className="w-5 h-5" />
-                <span>Online Randevu Oluştur</span>
+                <span>{t.hero.bookConsultation}</span>
               </button>
 
               <a
@@ -82,24 +86,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-base font-bold text-slate-800 bg-white border border-slate-200/90 shadow-sm hover:bg-slate-50 transition"
               >
                 <PhoneCall className="w-5 h-5 text-rose-600" />
-                <span>Acil Ara: {clinic.emergencyPhone}</span>
+                <span>{t.hero.callEmergency}: {clinic.emergencyPhone}</span>
               </a>
             </div>
 
             {/* Quick symptom pills */}
             <div className="pt-2 flex items-center gap-2 flex-wrap text-xs text-slate-500">
-              <span className="font-bold text-slate-700">Hızlı İşlemler:</span>
+              <span className="font-bold text-slate-700">{lang === 'tr' ? 'Hızlı İşlemler:' : 'Quick Actions:'}</span>
               <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
-                Aşı Randevusu
+                {lang === 'tr' ? 'Aşı Randevusu' : 'Vaccine Booking'}
               </button>
               <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
-                Kısırlaştırma
+                {lang === 'tr' ? 'Kısırlaştırma' : 'Spay / Neuter'}
               </button>
               <button onClick={onOpenBooking} className="px-2.5 py-1 rounded-lg bg-slate-200/60 hover:bg-slate-200 text-slate-700 font-semibold transition">
-                Diş Taşı Temizliği
+                {lang === 'tr' ? 'Diş Taşı Temizliği' : 'Dental Scaling'}
               </button>
               <a href="#packages" className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition">
-                Sağlık Paketleri &rarr;
+                {lang === 'tr' ? 'Sağlık Paketleri →' : 'Health Plans →'}
               </a>
             </div>
 
@@ -111,7 +115,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
                 ))}
               </div>
               <div className="text-xs sm:text-sm text-slate-600 font-medium">
-                <strong className="text-slate-900 font-bold">{clinic.ratingAverage} / 5.0</strong> — {clinic.reviewsCount} Google onaylı hasta yorumu
+                <strong className="text-slate-900 font-bold">{clinic.ratingAverage} / 5.0</strong> — {clinic.reviewsCount} {lang === 'tr' ? 'Google onaylı hasta yorumu' : 'verified reviews from pet parents'}
               </div>
             </div>
 
@@ -140,10 +144,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
                   <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
                     <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider bg-emerald-500 text-white px-2.5 py-0.5 rounded-full shadow-md">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{clinic.stats?.satisfiedPatients || '8,000+'} Mutlu Hasta</span>
+                      <span>{clinic.stats?.satisfiedPatients || '8,000+'} {lang === 'tr' ? 'Mutlu Hasta' : 'Happy Patients'}</span>
                     </span>
                     <p className="text-base font-bold text-white leading-tight">
-                      Sevgi, Şefkat ve Yüksek Tıbbi Teknoloji
+                      {lang === 'tr' ? 'Sevgi, Şefkat ve Yüksek Tıbbi Teknoloji' : 'Love, Compassion & State-of-the-Art Veterinary Care'}
                     </p>
                   </div>
                 </div>
@@ -152,12 +156,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking 
                 <div className="p-5 bg-white space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hekim Kadrosu</p>
-                      <p className="text-sm font-bold text-slate-900">{clinic.doctors.length} Uzman Veteriner Hekim</p>
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        {lang === 'tr' ? 'Hekim Kadrosu' : 'Veterinary Staff'}
+                      </p>
+                      <p className="text-sm font-bold text-slate-900">
+                        {clinic.doctors.length} {lang === 'tr' ? 'Uzman Hekim' : 'Doctors & Specialists'}
+                      </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Müdahale Süresi</p>
-                      <p className="text-sm font-bold text-emerald-700">{clinic.stats?.emergencyResponseMinutes || '4 Dk'}</p>
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        {lang === 'tr' ? 'Müdahale Süresi' : 'Response Time'}
+                      </p>
+                      <p className="text-sm font-bold text-emerald-700">
+                        {clinic.stats?.emergencyResponseMinutes || '4 Dk'}
+                      </p>
                     </div>
                   </div>
                   <div className="text-xs text-slate-500 border-t border-slate-100 pt-2.5 flex items-center justify-between">
