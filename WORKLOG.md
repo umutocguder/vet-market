@@ -163,3 +163,31 @@
   - `WORKLOG.md`
 - **Current Status**: Production build verified (`npm run build`), all 21 automated tests passing 100% (`npm test`).
 
+### [2026-09-23 10:35] Smooth Animated Marquee Tickers on Top Emergency Announcement Bar & Sub-Header Live Feed Ribbon
+- **Task & Goal**: Fulfill user request to make the first two areas at the very top of the page animated and continuously moving, matching high-end veterinary benchmarks like Bond Vet and Small Door Veterinary.
+- **Decisions**:
+  - Implemented hardware-accelerated CSS keyframe animations in `src/app/globals.css`: `@keyframes marquee`, `@keyframes marquee-slow`, `@keyframes marquee-reverse`, and `@keyframes float-gentle` with pause-on-hover capability for accessibility.
+  - Upgraded **Top Area 1 (Emergency & Announcement Bar)** in `ClinicHeader.tsx` to an infinite horizontal scrolling marquee ticker:
+    - Pinned left badge for 1-tap emergency calling (`clinic.emergencyPhone`).
+    - Pinned right badge for language switching (`🇹🇷 TR` / `🇬🇧 EN`) and location notice.
+    - Continuous gliding marquee tape in the middle with urgent triage, response time (4 mins), same-day exams, and PETVET chip announcements.
+  - Added **Top Area 2 (Sub-Header Live Status & Hospital Trust Feed Ribbon)** in `ClinicHeader.tsx`:
+    - Full-width dark slate / emerald-accented ribbon located directly beneath the navigation bar.
+    - Live feed radar ping (`animate-ping`) and continuous smooth horizontal marquee displaying real-time open status, 4-doctor team, Fear-Free accreditation, digital lab speeds, and verified reviews.
+  - Enhanced **LiveStatusWidget (`LiveStatusWidget.tsx`)** at the top of the Hero Section:
+    - Added rotating status cycler transitioning every 3.5s through live open status, emergency response speed, Fear-Free badge, and 15-minute lab results.
+  - Enhanced **HeroSection (`HeroSection.tsx`)**:
+    - Added gentle floating keyframe animation (`animate-float-gentle`) to the hero visual card badge ("8,000+ Mutlu Hasta").
+  - Extended bilingual localization dictionaries in `src/lib/i18n.ts` with complete Turkish and English strings for both marquees.
+  - Added automated test assertions in `tests/tenant_engine.test.js` verifying marquee translation symmetry (21/21 passing tests).
+- **Affected Files**:
+  - `src/app/globals.css`
+  - `src/components/layout/ClinicHeader.tsx`
+  - `src/components/showcase/LiveStatusWidget.tsx`
+  - `src/components/showcase/HeroSection.tsx`
+  - `src/lib/i18n.ts`
+  - `tests/tenant_engine.test.js`
+  - `WORKLOG.md`
+- **Current Status**: All 21 tests passing (`npm test`), Next.js production build clean (`npm run build` 13/13 pages), ready for deployment and git push.
+
+
