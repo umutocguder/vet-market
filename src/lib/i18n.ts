@@ -275,6 +275,30 @@ export const TRANSLATIONS = {
       detectedEn: 'Language automatically set to English based on your location',
       switchPrompt: 'Switch to English',
       dismiss: 'Tamam',
+    },
+    marquee: {
+      emergencyHotline: '7/24 Acil Hat:',
+      liveFeed: 'CANLI AKIŞ',
+      topAnnouncements: [
+        { icon: '🐾', text: 'Randevusuz Acil Giriş & Triaj Kabul Edilir' },
+        { icon: '⏱️', text: 'Ortalama Acil Müdahale Süresi: 4 Dakika' },
+        { icon: '💉', text: 'Aynı Gün Muayene & Aşı Randevusu' },
+        { icon: '🔬', text: '15 Dakikada Dijital Kan Tahlili & Röntgen' },
+        { icon: '🐱', text: 'Fear-Free® Strestiz Kedi Muayene Alanı' },
+        { icon: '🐕', text: 'PETVET & ISO Standartlarında Çip Kayıt Noktası' },
+        { icon: '🏥', text: 'HEPA Filtreli Pozitif Basınçlı Cerrahi Ameliyathane' },
+      ],
+      subHeaderFeed: [
+        { icon: '🟢', text: 'AÇIK (09:00 - 20:00) — Rutin Muayene & Acil Kabul Ediliyor' },
+        { icon: '🩺', text: '4 Uzman Veteriner Hekim & Yoğun Bakım Ekibi' },
+        { icon: '🐱', text: 'Fear-Free® Ayrı Kedi Girişi & Bekleme Salonu' },
+        { icon: '🏥', text: 'İzofluran Gaz Anestezi & Cerrahi Yoğun Bakım' },
+        { icon: '💉', text: 'Kapsamlı Yavru & Yetişkin Koruyucu Sağlık Paketleri' },
+        { icon: '⭐', text: '4.9 / 5.0 Google Onaylı 240+ Hasta Yorumu' },
+        { icon: '💊', text: 'Orijinal Klinik Eczane & Reçeteli Medikal Diyetler' },
+        { icon: '📱', text: 'Dijital Aşı Karnesi & QR Kayıp Pet Künyesi' },
+        { icon: '🚗', text: 'Klinik Önü Özel Hasta Otoparkı & Vale Hizmeti' },
+      ],
     }
   },
 
@@ -543,6 +567,30 @@ export const TRANSLATIONS = {
       detectedEn: 'Language automatically set to English based on your location',
       switchPrompt: 'Türkçe\'ye Geç (TR)',
       dismiss: 'Dismiss',
+    },
+    marquee: {
+      emergencyHotline: '24/7 Emergency Line:',
+      liveFeed: 'LIVE FEED',
+      topAnnouncements: [
+        { icon: '🐾', text: 'Walk-ins & Urgent Triage Accepted 24/7' },
+        { icon: '⏱️', text: 'Average Emergency Response Time: 4 Minutes' },
+        { icon: '💉', text: 'Same-Day Exams & Preventive Care Appointments' },
+        { icon: '🔬', text: '15-Minute Rapid On-Site Bloodwork & Radiography' },
+        { icon: '🐱', text: 'Fear-Free® Certified Feline-Only Exam Suites' },
+        { icon: '🐕', text: 'Official PETVET & ISO Microchip Registration' },
+        { icon: '🏥', text: 'HEPA-Filtered Sterile Surgical Theaters' },
+      ],
+      subHeaderFeed: [
+        { icon: '🟢', text: 'OPEN NOW (09:00 - 20:00) — Routine & Urgent Cases Accepted' },
+        { icon: '🩺', text: '4 Board-Certified Veterinarians & ICU Medical Team' },
+        { icon: '🐱', text: 'Fear-Free® Feline Friendly Entrance & Separate Waiting' },
+        { icon: '🏥', text: 'Isoflurane Gas Anesthesia & Surgical Recovery Units' },
+        { icon: '💉', text: 'Comprehensive Puppy, Kitten & Senior Wellness Plans' },
+        { icon: '⭐', text: '4.9 / 5.0 Google Rating Across 240+ Verified Pet Parents' },
+        { icon: '💊', text: 'In-Clinic Veterinary Pharmacy & Prescription Diets' },
+        { icon: '📱', text: 'Digital Pet Passport & QR Code Lost Pet Recovery' },
+        { icon: '🚗', text: 'Dedicated Patient Parking & Curbside Valet' },
+      ],
     }
   }
 };

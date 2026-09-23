@@ -140,8 +140,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ clinic, onOpenBooking,
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                   
-                  {/* Floating badge inside image */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+                  {/* Floating badge inside image with gentle float motion */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white space-y-1 animate-float-gentle">
                     <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider bg-emerald-500 text-white px-2.5 py-0.5 rounded-full shadow-md">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{clinic.stats?.satisfiedPatients || '8,000+'} {lang === 'tr' ? 'Mutlu Hasta' : 'Happy Patients'}</span>

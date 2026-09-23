@@ -36,34 +36,52 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all">
-      {/* Top emergency & language announcement bar */}
-      <div className="bg-gradient-to-r from-rose-600 via-rose-700 to-rose-600 text-white text-xs sm:text-sm font-semibold py-1.5 px-4 text-center shadow-inner">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2 mx-auto sm:mx-0">
+      {/* Top Area 1: Emergency & Announcement Bar with Continuous Marquee Ticker */}
+      <div className="bg-gradient-to-r from-rose-700 via-rose-600 to-rose-700 text-white text-xs sm:text-sm font-semibold py-1.5 shadow-inner overflow-hidden relative group border-b border-rose-800/40">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 flex items-center justify-between gap-2">
+          {/* Pinned Emergency Hotline Left Badge */}
+          <div className="z-10 bg-rose-800/90 backdrop-blur-sm px-2.5 sm:px-3.5 py-1 rounded-lg flex items-center gap-1.5 sm:gap-2 shrink-0 border border-rose-500/40 shadow-sm">
             <ShieldAlert className="w-4 h-4 animate-pulse text-white shrink-0" />
-            <span className="hidden sm:inline">{t.nav.emergency}</span>
-            <span className="sm:hidden">{t.nav.emergencyShort}:</span>
+            <span className="font-extrabold tracking-wide uppercase text-[10px] sm:text-xs text-rose-100 hidden sm:inline">
+              {t.marquee.emergencyHotline}
+            </span>
+            <span className="font-extrabold tracking-wide uppercase text-[10px] text-rose-100 sm:hidden">
+              {t.nav.emergencyShort}:
+            </span>
             <a
               href={`tel:${clinic.emergencyPhone}`}
-              className="underline font-black tracking-wide hover:text-rose-100 transition"
+              className="underline font-black tracking-wider text-white hover:text-rose-200 transition"
             >
               {clinic.emergencyPhone}
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Scrolling Infinite Marquee Tape */}
+          <div className="overflow-hidden whitespace-nowrap flex-1 flex items-center mx-1 sm:mx-3 select-none">
+            <div className="animate-marquee flex items-center gap-6 sm:gap-8 py-0.5 text-xs text-rose-50 font-medium">
+              {[...t.marquee.topAnnouncements, ...t.marquee.topAnnouncements].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-2 shrink-0">
+                  <span className="text-sm">{item.icon}</span>
+                  <span className="font-bold tracking-tight">{item.text}</span>
+                  <span className="text-rose-300/60 font-black text-[10px]">✦</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Pinned Right Section: Location Notice & Language Switcher */}
+          <div className="z-10 bg-rose-800/90 backdrop-blur-sm px-2 sm:px-3 py-1 rounded-lg flex items-center gap-2 shrink-0 border border-rose-500/40 shadow-sm">
             {locationNotice && (
-              <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-rose-100/90 font-medium">
+              <span className="hidden xl:inline-flex items-center gap-1 text-[11px] text-rose-100 font-medium">
                 <span>📍</span>
                 <span>{locationNotice}</span>
               </span>
             )}
 
-            {/* Quick Lang Switcher in Top Bar */}
             {onToggleLang && (
               <button
                 onClick={onToggleLang}
-                className="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white transition border border-white/40 shrink-0 active:scale-95 shadow-sm"
+                className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black px-2 sm:px-2.5 py-0.5 rounded-md bg-white/20 hover:bg-white/30 text-white transition border border-white/40 shrink-0 active:scale-95 shadow-sm"
                 title={lang === 'tr' ? 'Switch to English' : 'Türkçe Dilini Seç'}
               >
                 <span>{lang === 'tr' ? '🇬🇧 EN' : '🇹🇷 TR'}</span>
@@ -181,6 +199,35 @@ export const ClinicHeader: React.FC<ClinicHeaderProps> = ({
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
+        </div>
+      </div>
+
+      {/* Top Area 2: Sub-Header Live Feed & Hospital Trust Ticker Ribbon */}
+      <div className="bg-slate-900 text-slate-200 text-xs font-semibold py-1.5 px-2 overflow-hidden border-t border-b border-slate-800/90 relative group shadow-inner">
+        <div className="max-w-7xl mx-auto flex items-center">
+          {/* Pinned Live indicator badge */}
+          <div className="z-10 bg-slate-900/95 pl-2 sm:pl-3 pr-3 sm:pr-4 py-0.5 flex items-center gap-2 shrink-0 border-r border-slate-800">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span className="font-black text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-400">
+              {t.marquee.liveFeed}
+            </span>
+          </div>
+
+          {/* Smooth Continuous Marquee Tape */}
+          <div className="overflow-hidden whitespace-nowrap flex-1 ml-2 sm:ml-3 select-none">
+            <div className="animate-marquee-slow flex items-center gap-6 sm:gap-8 py-0.5">
+              {[...t.marquee.subHeaderFeed, ...t.marquee.subHeaderFeed].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-2 text-slate-300 hover:text-white transition shrink-0">
+                  <span className="text-emerald-400 text-sm">{item.icon}</span>
+                  <span className="font-bold tracking-tight text-[11px] sm:text-xs">{item.text}</span>
+                  <span className="text-slate-600 font-black text-[10px]">✦</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

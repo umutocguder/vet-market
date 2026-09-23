@@ -402,6 +402,16 @@ test('Bilingual i18n translation dictionary completeness and structural symmetry
 
   assert.ok(tr.booking.submitBtn.length > 0);
   assert.ok(en.booking.submitBtn.length > 0);
+
+  // Marquee tickers symmetry
+  assert.ok(tr.marquee.topAnnouncements.length >= 5);
+  assert.strictEqual(tr.marquee.topAnnouncements.length, en.marquee.topAnnouncements.length);
+  assert.ok(tr.marquee.subHeaderFeed.length >= 7);
+  assert.strictEqual(tr.marquee.subHeaderFeed.length, en.marquee.subHeaderFeed.length);
+  assert.ok(tr.marquee.emergencyHotline.length > 0);
+  assert.ok(en.marquee.emergencyHotline.length > 0);
+  assert.ok(tr.marquee.liveFeed.length > 0);
+  assert.ok(en.marquee.liveFeed.length > 0);
 });
 
 
