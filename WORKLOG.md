@@ -191,3 +191,11 @@
 - **Current Status**: All 21 tests passing (`npm test`), Next.js production build clean (`npm run build` 13/13 pages), ready for deployment and git push.
 
 
+
+
+---
+
+## 2026-09-28 08:36 - Zorunlu Marka Kimliği ve Logo Standardı
+- **Görev ve Amaç**: Vet Market platformuna özgün vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `public/assets/icons/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
+- **Doğrulama**: 21 adet otomatik test çalıştırıldı (All Passed).
+- **Etkilenen Dosyalar**: Logo dosyaları, `WORKLOG.md`.
