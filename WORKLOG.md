@@ -199,3 +199,18 @@
 - **Görev ve Amaç**: Vet Market platformuna özgün vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `public/assets/icons/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
 - **Doğrulama**: 21 adet otomatik test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: Logo dosyaları, `WORKLOG.md`.
+
+---
+
+## 2026-09-28 14:30 - Zorunlu Tarayıcı Faviconu ve Kapsamlı SEO Standardı
+- **Görev ve Amaç**: Chrome sekmesindeki varsayılan tarayıcı ikonunun engellenmesi, çoklu çözünürlüklü `public/favicon.ico`, `public/favicon.svg`, `public/og-image.png`, `public/robots.txt`, `public/sitemap.xml` varlıklarının üretilmesi, Next.js `layout.tsx` metadata icons, Open Graph, Twitter Card ve Schema.org SoftwareApplication JSON-LD yapılandırılması.
+- **Doğrulama**: `tests/seo_favicon.test.js` eklendi, 23/23 birim testi %100 başarılı (`npm test`).
+- **Etkilenen Dosyalar**:
+  - `public/favicon.ico`
+  - `public/og-image.png`
+  - `public/robots.txt`
+  - `public/sitemap.xml`
+  - `src/app/layout.tsx`
+  - `tests/seo_favicon.test.js`
+  - `WORKLOG.md`
+
