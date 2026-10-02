@@ -19,6 +19,8 @@ import type {
   HospitalizedVitalLog,
   HospitalizedPatientStatus
 } from './types.ts';
+import { createStoreBackup } from './backup-service.ts';
+
 
 const INITIAL_TENANTS: ClinicTenant[] = [
   {
@@ -970,6 +972,47 @@ class TenantStore {
     patient.status = status;
     return patient;
   }
+
+  public exportSnapshot() {
+    return {
+      version: '1.0.0',
+      timestamp: new Date().toISOString(),
+      tenants: Array.from(this.tenants.values()),
+      appointments: [...this.appointments],
+      passports: Array.from(this.passports.values()),
+      products: Array.from(this.products.values()).flat(),
+      labResults: Array.from(this.labResults.values()),
+      refills: [...this.refillRequests],
+      lostPets: [...this.lostPetAlerts],
+      hospitalizedPatients: Array.from(this.hospitalizedPatients.values()),
+    };
+  }
+
+  public loadSnapshot(snapshot: any) {
+    if (snapshot && Array.isArray(snapshot.tenants)) {
+      this.tenants = new Map(snapshot.tenants.map((t: any) => [t.slug, t]));
+    }
+    if (snapshot && Array.isArray(snapshot.appointments)) {
+      this.appointments = [...snapshot.appointments];
+    }
+    if (snapshot && Array.isArray(snapshot.passports)) {
+      this.passports = new Map(snapshot.passports.map((p: any) => [p.id, p]));
+    }
+    if (snapshot && Array.isArray(snapshot.products)) {
+      this.products = new Map();
+      snapshot.products.forEach((prod: any) => {
+        const list = this.products.get(prod.tenantSlug) || [];
+        list.push(prod);
+        this.products.set(prod.tenantSlug, list);
+      });
+    }
+    if (snapshot && Array.isArray(snapshot.refills)) {
+      this.refillRequests = [...snapshot.refills];
+    }
+    if (snapshot && Array.isArray(snapshot.lostPets)) {
+      this.lostPetAlerts = [...snapshot.lostPets];
+    }
+  }
 }
 
 // Global singleton instance
@@ -978,6 +1021,12 @@ const globalObject = globalThis as unknown as { [key: symbol]: TenantStore };
 
 if (!globalObject[globalStoreKey]) {
   globalObject[globalStoreKey] = new TenantStore();
+  try {
+    createStoreBackup(globalObject[globalStoreKey].exportSnapshot());
+  } catch (err: any) {
+    // Non-blocking in serverless/read-only environments
+  }
 }
 
 export const tenantStore = globalObject[globalStoreKey];
+

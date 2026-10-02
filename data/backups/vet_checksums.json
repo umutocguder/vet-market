@@ -1,0 +1,52 @@
+[
+  {
+    "timestamp": "2026-10-02T21:25:26.092Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "b9bad3393821b86ba74144295a5f9f19f9fbb2b1064673e4c62ff7e69abda10b",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-02T21-25-26-091Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:25:26.089Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "a17c21924ea45e5bcfb96e374d6683c97de8d36d89c3be093b17af6b64f33ac2",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-02T21-25-26-089Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:25:26.085Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "77b6fa13c86557843064d8126cb210c5c43b451eeaae8ba862473bd5892baa27",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-02T21-25-26-085Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:25:25.747Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "b6ef404e3279953ec1f4bde4d8e5369d79e3526f315ff2e2a7e80b5e52db6e91",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-02T21-25-25-747Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:25:25.746Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "45fa290187d4e556facaaacbe77fb1a6b912fdce2d8a981debec0ee325a488f7",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-02T21-25-25-746Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  }
+]
