@@ -7,8 +7,10 @@
   "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/backupVetStore.mjs",
     "build": "next build",
     "start": "next start",
+    "backup": "node scripts/backupVetStore.mjs",
     "test": "node --test 'tests/**/*.test.js'"
   },
   "dependencies": {

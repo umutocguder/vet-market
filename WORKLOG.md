@@ -214,3 +214,15 @@
   - `tests/seo_favicon.test.js`
   - `WORKLOG.md`
 
+---
+
+## 2026-10-02 21:25 - Zorunlu Otomatik Backend Veri Deposu Yedekleme Standardı
+- **Görev ve Amaç**: Sistemin kendi kendini yedeklemesi ilkesi doğrultusunda, Vet Market çok kiracılı klinik, randevu, pasaport, laboratuvar ve ürün deposu için tam otomatik, SHA-256 kontrollü ve zaman damgalı JSON snapshot motoru kuruldu.
+- **Teknik Kararlar ve Mimarî**:
+  1. `src/lib/backup-service.ts`: `createStoreBackup()`, `verifyStoreBackupIntegrity()`, `restoreStoreFromBackup()` fonksiyonları kodlandı.
+  2. `src/lib/tenant-store.ts`: `TenantStore` singleton örneklendiğinde otomatik snapshot alınır, `exportSnapshot()` ve `loadSnapshot()` yetenekleri eklendi.
+  3. `scripts/backupVetStore.mjs`: `prebuild` ve bağımsız `backup` komutu olarak bağlandı.
+  4. `tests/backup.test.js`: Yedek oluşturma, hash denetimi ve geri yükleme doğrulandı (25/25 test %100 başarılı).
+- **Doğrulama**: 25/25 test başarılı, `origin main`'e aktarıldı.
+
+
