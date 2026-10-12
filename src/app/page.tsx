@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -255,7 +255,7 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-300">VetClinic Studio</span>
             <span>&bull;</span>
-            <span>Created by 11hopem (11 Hopem Software Ltd. Şti.)</span>
+            <span>Created by 11Hopem</span>
           </div>
           <div>
             &copy; {new Date().getFullYear()} Tüm hakları saklıdır.

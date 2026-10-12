@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-10-12T10:31:51.175Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "df844e79762fedf083ba13ec3981af9e0326e5a4d03b1a91cfebc52f4e3d0f16",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-12T10-31-51-174Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:31:51.173Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "7df8e2149e6ec2f85a8551a88b3c02c067e86d64eea6c4ea432c42690fbffe85",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-12T10-31-51-172Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:31:51.168Z",
+    "tenantsCount": 2,
+    "appointmentsCount": 0,
+    "productsCount": 4,
+    "sha256": "e24e7ba893b02ee344c277ba406ec93cf7dbc0ab3e75f92153947ac9a31cc10d",
+    "fileSize": 28597,
+    "backupFile": "vet_backup_2026-10-12T10-31-51-168Z.json",
+    "latestBackupFile": "vet_latest_backup.json"
+  },
+  {
     "timestamp": "2026-10-02T21:25:26.092Z",
     "tenantsCount": 2,
     "appointmentsCount": 0,

@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: 'VetClinic Studio — Yeni Nesil Veteriner Platformu',
   description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve hasta vitrin platformu. 11hopem tarafından geliştirilmiştir.',
   keywords: ['veteriner kliniği', 'veteriner randevu sistemi', 'veteriner yazılımı', 'pet eczanesi', 'vet market', 'hayvan kliniği web sitesi'],
-  authors: [{ name: '11hopem Software Ltd. Şti.', url: 'https://11hopem.com' }],
+  authors: [{ name: '11Hopem', url: 'https://11hopem.com' }],
   robots: {
     index: true,
     follow: true,
@@ -73,7 +73,7 @@ export default function RootLayout({
     description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve hasta vitrin platformu.',
     publisher: {
       '@type': 'Organization',
-      name: '11hopem Software Ltd. Şti.',
+      name: '11Hopem',
       url: 'https://11hopem.com',
     },
   };

@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -206,7 +206,7 @@ export const TRANSLATIONS = {
       workingHoursTitle: 'Çalışma Saatlerimiz',
       emergencyNotice: '7/24 Kesintisiz Acil Müdahale',
       verifiedText: 'Ruhsatlı & Yetkili Veteriner Kliniği',
-      developedBy: 'Created by 11hopem (11 Hopem Software Ltd. Şti.)',
+      developedBy: 'Created by 11Hopem',
     },
     floatingBar: {
       callNow: 'Acil Ara',
@@ -498,7 +498,7 @@ export const TRANSLATIONS = {
       workingHoursTitle: 'Hospital Hours',
       emergencyNotice: '24/7 Continuous Emergency Care',
       verifiedText: 'Licensed & Accredited Veterinary Hospital',
-      developedBy: 'Created by 11hopem (11 Hopem Software Ltd. Şti.)',
+      developedBy: 'Created by 11Hopem',
     },
     floatingBar: {
       callNow: 'Emergency Call',

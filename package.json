@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "description": "Multi-tenant dynamic veterinary clinic web & booking platform by 11hopem",
-  "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
+  "author": "11Hopem <umutocgdr@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/backupVetStore.mjs",
