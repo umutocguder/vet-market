@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "timestamp": "2026-10-12T10:31:51.174Z",
+  "timestamp": "2026-10-12T13:45:36.368Z",
   "tenants": [
     {
       "id": "tenant-pati-hayat",
@@ -236,8 +236,8 @@
         "instagram": "https://instagram.com/patihayatvet",
         "googleMaps": "https://maps.google.com"
       },
-      "createdAt": "2026-10-12T10:31:51.173Z",
-      "updatedAt": "2026-10-12T10:31:51.174Z"
+      "createdAt": "2026-10-12T13:45:36.367Z",
+      "updatedAt": "2026-10-12T13:45:36.368Z"
     },
     {
       "id": "tenant-anadolu-vet",
@@ -318,8 +318,8 @@
         "instagram": "https://instagram.com/anadoluvetankara",
         "googleMaps": "https://maps.google.com"
       },
-      "createdAt": "2026-10-12T10:31:51.174Z",
-      "updatedAt": "2026-10-12T10:31:51.174Z"
+      "createdAt": "2026-10-12T13:45:36.368Z",
+      "updatedAt": "2026-10-12T13:45:36.368Z"
     }
   ],
   "appointments": [],
