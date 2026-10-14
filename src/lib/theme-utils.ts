@@ -7,7 +7,7 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
-import type { ClinicTheme } from './types.ts';
+import type { ClinicTheme } from './types';
 import React from 'react';
 
 /**

@@ -7,11 +7,11 @@
   "author": "11Hopem <umutocgdr@gmail.com>",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/backupVetStore.mjs",
+    "prebuild": "npx tsx scripts/backupVetStore.mjs",
     "build": "next build",
     "start": "next start",
-    "backup": "node scripts/backupVetStore.mjs",
-    "test": "node --test tests/*.test.js"
+    "backup": "npx tsx scripts/backupVetStore.mjs",
+    "test": "npx tsx --test tests/*.test.js"
   },
   "dependencies": {
     "clsx": "^2.1.1",
