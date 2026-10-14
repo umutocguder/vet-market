@@ -18,8 +18,8 @@ import type {
   HospitalizedPatient,
   HospitalizedVitalLog,
   HospitalizedPatientStatus
-} from './types.ts';
-import { createStoreBackup } from './backup-service.ts';
+} from './types';
+import { createStoreBackup } from './backup-service';
 
 
 const INITIAL_TENANTS: ClinicTenant[] = [
