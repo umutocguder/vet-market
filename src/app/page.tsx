@@ -255,7 +255,17 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-300">VetClinic Studio</span>
             <span>&bull;</span>
-            <span>Created by 11Hopem</span>
+            <span>
+              Created by{" "}
+              <a
+                href="https://11hopem.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-emerald-400 underline underline-offset-2 transition-colors"
+              >
+                11Hopem
+              </a>
+            </span>
           </div>
           <div>
             &copy; {new Date().getFullYear()} Tüm hakları saklıdır.
