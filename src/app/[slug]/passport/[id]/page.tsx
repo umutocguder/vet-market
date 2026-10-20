@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PassportPageProps): Promise<M
 
   if (!passport || !clinic) {
     return {
-      title: 'Dijital Pasaport Bulunamadı — VetClinic Studio',
+      title: 'Dijital Pasaport Bulunamadı — 11 Vet Market',
     };
   }
 

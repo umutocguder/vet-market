@@ -223,6 +223,22 @@
   2. `src/lib/tenant-store.ts`: `TenantStore` singleton örneklendiğinde otomatik snapshot alınır, `exportSnapshot()` ve `loadSnapshot()` yetenekleri eklendi.
   3. `scripts/backupVetStore.mjs`: `prebuild` ve bağımsız `backup` komutu olarak bağlandı.
   4. `tests/backup.test.js`: Yedek oluşturma, hash denetimi ve geri yükleme doğrulandı (25/25 test %100 başarılı).
-- **Doğrulama**: 25/25 test başarılı, `origin main`'e aktarıldı.
+---
+
+## 2026-10-20 09:55 - Proje Adı Güncellemesi: 11 Vet Market
+- **Görev ve Amaç**: Kullanıcının açık talimatı doğrultusunda projenin adı ve marka kimliği resmî olarak **11 Vet Market** olarak güncellendi.
+- **Teknik Kararlar ve Düzenlemeler**:
+  1. `src/app/layout.tsx`: Title (`11 Vet Market — Yeni Nesil Veteriner Platformu`), description, keywords, OpenGraph title ve JSON-LD application name güncellendi.
+  2. `src/app/page.tsx`: Ana sayfa header amblemi (`11`) ve başlığı (`11 Vet Market`), footer marka ibaresi güncellendi.
+  3. `src/app/admin/page.tsx`: Admin konsol başlığı ve logo amblemi `11 Vet Market` yapıldı.
+  4. `src/components/admin/SalesPitchDeck.tsx`: Sunum metinlerindeki tüm ifadeler `11 Vet Market` olarak uyarlandı.
+  5. `src/components/showcase/ClinicFooter.tsx`: Alt bilgi "Powered by 11 Vet Market OS" olarak güncellendi.
+  6. `src/app/[slug]/page.tsx` & `src/app/[slug]/passport/[id]/page.tsx`: 404 başlıkları `11 Vet Market` olarak düzenlendi.
+  7. Tüm 8 SVG vektör logosu ve faviconları (`public/logo.svg`, `public/favicon.svg`, `favicon.svg`, `assets/logo.svg`, `assets/icons/logo.svg`, `assets/icons/favicon.svg`, `public/assets/icons/logo.svg`, `public/assets/icons/favicon.svg`) amblem içine `11 VET MARKET` tipografisi işlenerek 1:1 özdeş senkronize edildi.
+  8. `package.json`, `README.md`, `AGENTS.md`, `scripts/backupVetStore.mjs` ve `tests/backup.test.js` metinleri `11 Vet Market` standardına getirildi.
+  9. Merkezi yapay zeka bağlam deposundaki `/Users/umut/ai-context/projeler/vet-market.md` ve `01-projeler.md` güncellendi.
+- **Doğrulama**: 28/28 birim ve entegrasyon testi eksiksiz geçti (`npm test`), Next.js 15 prodüksiyon derlemesi (`npm run build`) 13/13 rotada sıfır hatayla başarıldı.
+- **Git Modeli**: Değişiklikler `dev` dalında hazırlandı.
+
 
 

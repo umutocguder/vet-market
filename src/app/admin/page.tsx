@@ -303,17 +303,17 @@ export default function AdminDashboard() {
       <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-black text-xl shadow-lg">
-              V
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-black text-base shadow-lg">
+              11
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-lg tracking-tight">VetClinic Studio</span>
+                <span className="font-extrabold text-lg tracking-tight">11 Vet Market</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                   Enterprise Suite
                 </span>
               </div>
-              <p className="text-xs text-slate-400">Çok Kiracılı Veteriner Yönetim & Saha Portalı</p>
+              <p className="text-xs text-slate-400">Çok Kiracılı 11 Vet Market Yönetim & Saha Portalı</p>
             </div>
           </div>
 

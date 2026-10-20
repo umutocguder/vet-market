@@ -12,9 +12,9 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vet-market.vercel.app'),
-  title: 'VetClinic Studio — Yeni Nesil Veteriner Platformu',
-  description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve hasta vitrin platformu. 11hopem tarafından geliştirilmiştir.',
-  keywords: ['veteriner kliniği', 'veteriner randevu sistemi', 'veteriner yazılımı', 'pet eczanesi', 'vet market', 'hayvan kliniği web sitesi'],
+  title: '11 Vet Market — Yeni Nesil Veteriner Platformu',
+  description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve B2B tedarik platformu. 11Hopem tarafından geliştirilmiştir.',
+  keywords: ['11 vet market', 'veteriner kliniği', 'veteriner randevu sistemi', 'veteriner yazılımı', 'pet eczanesi', 'vet market', 'hayvan kliniği web sitesi'],
   authors: [{ name: '11Hopem', url: 'https://11hopem.com' }],
   robots: {
     index: true,
@@ -34,16 +34,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://vet-market.vercel.app',
-    title: 'VetClinic Studio — Yeni Nesil Veteriner Platformu',
-    description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve hasta vitrin platformu.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VetClinic Studio Logo' }],
-    siteName: 'VetClinic Studio',
+    title: '11 Vet Market — Yeni Nesil Veteriner Platformu',
+    description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve B2B tedarik platformu.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '11 Vet Market Logo' }],
+    siteName: '11 Vet Market',
     locale: 'tr_TR',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VetClinic Studio — Yeni Nesil Veteriner Platformu',
-    description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve hasta vitrin platformu.',
+    title: '11 Vet Market — Yeni Nesil Veteriner Platformu',
+    description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve B2B tedarik platformu.',
     images: ['/og-image.png'],
   },
 };
@@ -62,7 +62,7 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'VetClinic Studio',
+    name: '11 Vet Market',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, iOS, Android',
     offers: {

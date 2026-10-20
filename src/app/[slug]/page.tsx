@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!clinic) {
     return {
-      title: 'Klinik Bulunamadı — VetClinic Studio',
+      title: 'Klinik Bulunamadı — 11 Vet Market',
     };
   }
 

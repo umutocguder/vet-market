@@ -3,7 +3,7 @@
   "version": "0.1.4",
   "type": "module",
   "private": true,
-  "description": "Multi-tenant dynamic veterinary clinic web & booking platform by 11hopem",
+  "description": "11 Vet Market — Multi-tenant dynamic veterinary clinic web & B2B supply platform by 11Hopem",
   "author": "11Hopem <umutocgdr@gmail.com>",
   "scripts": {
     "dev": "next dev",

@@ -43,6 +43,6 @@
   </g>
 
   <!-- Typography -->
-  <text x="256" y="380" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="900" letter-spacing="4" fill="#FFFFFF">VET MARKET</text>
+  <text x="256" y="380" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="900" letter-spacing="3" fill="#FFFFFF">11 VET MARKET</text>
   <text x="256" y="412" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" letter-spacing="8" fill="#5EEAD4">CLINIC &amp; PET PHARMACY</text>
 </svg>

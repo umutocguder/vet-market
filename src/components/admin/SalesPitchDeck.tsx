@@ -33,7 +33,7 @@ export function SalesPitchDeck({ tenants, onSelectTenantDemo }: SalesPitchDeckPr
   // Financial Calculations
   const workingDaysMonth = 26;
   const potentialLostPatientsMonthly = Math.round((dailyPatients * (missedCallPct / 100)) * workingDaysMonth);
-  // Assume VetClinic Studio recaptures 40% of those lost patients through 24/7 web booking & WhatsApp triage
+  // Assume 11 Vet Market recaptures 40% of those lost patients through 24/7 web booking & WhatsApp triage
   const recoveredPatientsMonthly = Math.round(potentialLostPatientsMonthly * 0.45);
   const recoveredRevenueMonthly = recoveredPatientsMonthly * avgTicketPrice;
   // Time saved: average 5 minutes spent per phone appointment booking
@@ -65,7 +65,7 @@ export function SalesPitchDeck({ tenants, onSelectTenantDemo }: SalesPitchDeckPr
     },
     {
       q: '“Bakanlığın PETVET sistemi ve kliniğimizin muhasebe programı var zaten.”',
-      a: 'Hocam PETVET ve ERP (BulutVet/Kolayvet) sizin iç muhasebe ve çip kayıt sisteminizdir; hasta sahipleri oraya giremez. VetClinic Studio ise hasta sahibinin telefonundaki dijital cüzdan gibidir. Boyundaki QR tasmayı taratınca aşısını, tahlilini ve acil kliniğinizi görür.'
+      a: 'Hocam PETVET ve ERP (BulutVet/Kolayvet) sizin iç muhasebe ve çip kayıt sisteminizdir; hasta sahipleri oraya giremez. 11 Vet Market ise hasta sahibinin telefonundaki dijital cüzdan gibidir. Boyundaki QR tasmayı taratınca aşısını, tahlilini ve acil kliniğinizi görür.'
     },
     {
       q: '“Biz teknolojiyle çok uğraşamayız, zamanımız yok.”',
@@ -86,7 +86,7 @@ export function SalesPitchDeck({ tenants, onSelectTenantDemo }: SalesPitchDeckPr
             Klinik Sahibine 3 Dakikada Değer Kanıtlama & Ciro Hesabı
           </h2>
           <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Gezdiğiniz klinik hekimine bu ekranı gösterin: Telefon meşgulken kaçan randevuların maddi karşılığını ve VetClinic Studio ile kazanacağı net ek ciroyu canlı hesaplayın.
+            Gezdiğiniz klinik hekimine bu ekranı gösterin: Telefon meşgulken kaçan randevuların maddi karşılığını ve 11 Vet Market ile kazanacağı net ek ciroyu canlı hesaplayın.
           </p>
         </div>
       </div>

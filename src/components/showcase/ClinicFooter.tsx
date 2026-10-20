@@ -140,7 +140,7 @@ export const ClinicFooter: React.FC<ClinicFooterProps> = ({ clinic, lang = 'tr' 
 
           <div className="flex items-center gap-1">
             <span>Powered by</span>
-            <span className="font-bold text-slate-400 hover:text-white transition">VetClinic Dynamic OS</span>
+            <span className="font-bold text-slate-400 hover:text-white transition">11 Vet Market OS</span>
             <span>&bull;</span>
             <a
               href="https://11hopem.com"

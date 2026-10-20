@@ -1,4 +1,4 @@
-# VetClinic Studio / Vet-Market — Dynamic Multi-Tenant Veterinary Web Platform
+# 11 Vet Market — Dynamic Multi-Tenant Veterinary Web & B2B Supply Platform
 
 A specialized, high-performance multi-tenant platform empowering field sales representatives and veterinary clinics to generate, deploy, and host fully customized clinic websites, smart appointment booking engines, and digital patient showcases in under 2 minutes.
 
