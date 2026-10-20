@@ -14,8 +14,8 @@ try {
   const snapshot = tenantStore.exportSnapshot();
   const meta = createStoreBackup(snapshot);
   const isValid = verifyStoreBackupIntegrity();
-  console.log(`[Vet Market Store Backup Success] File: ${meta.backupFile}, Clinics: ${meta.tenantsCount}, Size: ${meta.fileSize} bytes, Verified: ${isValid}`);
+  console.log(`[11 Vet Market Store Backup Success] File: ${meta.backupFile}, Clinics: ${meta.tenantsCount}, Size: ${meta.fileSize} bytes, Verified: ${isValid}`);
 } catch (err) {
-  console.error('[Vet Market Store Backup Error]:', err.message);
+  console.error('[11 Vet Market Store Backup Error]:', err.message);
   process.exit(1);
 }

@@ -25,11 +25,11 @@ export default function HomePage() {
       <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-white text-xl shadow-lg shadow-emerald-500/20">
-              V
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-white text-base shadow-lg shadow-emerald-500/20">
+              11
             </div>
             <div>
-              <span className="text-xl font-extrabold tracking-tight text-white">VetClinic Studio</span>
+              <span className="text-xl font-extrabold tracking-tight text-white">11 Vet Market</span>
               <span className="text-[10px] ml-2 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/80 font-bold uppercase">
                 Dynamic OS
               </span>
@@ -253,7 +253,7 @@ export default function HomePage() {
       <footer className="border-t border-slate-800 py-10 bg-slate-950 text-slate-500 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-300">VetClinic Studio</span>
+            <span className="font-bold text-slate-300">11 Vet Market</span>
             <span>&bull;</span>
             <span>
               Created by{" "}

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import { tenantStore } from '../src/lib/tenant-store.ts';
 import { createStoreBackup, verifyStoreBackupIntegrity, restoreStoreFromBackup, LATEST_BACKUP_PATH, CHECKSUM_LOG_PATH } from '../src/lib/backup-service.ts';
 
-test('Vet Market Store Automated Backup - creation, checksums, and integrity', () => {
+test('11 Vet Market Store Automated Backup - creation, checksums, and integrity', () => {
   const snapshot = tenantStore.exportSnapshot();
   assert.ok(snapshot.tenants.length > 0, 'Tenants must exist in store');
 
@@ -27,7 +27,7 @@ test('Vet Market Store Automated Backup - creation, checksums, and integrity', (
   assert.strictEqual(isValid, true, 'Backup integrity check must pass');
 });
 
-test('Vet Market Store Automated Backup - restoration from latest backup', () => {
+test('11 Vet Market Store Automated Backup - restoration from latest backup', () => {
   const restoredTenants = restoreStoreFromBackup(tenantStore);
   assert.ok(restoredTenants > 0, 'Restored tenants must be non-zero');
   assert.strictEqual(tenantStore.getAllTenants().length, restoredTenants);
