@@ -11,7 +11,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vet-market.vercel.app'),
+  metadataBase: new URL('https://11hopem.com'),
   title: '11 Vet Market — Yeni Nesil Veteriner Platformu',
   description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve B2B tedarik platformu. 11Hopem tarafından geliştirilmiştir.',
   keywords: ['11 vet market', 'veteriner kliniği', 'veteriner randevu sistemi', 'veteriner yazılımı', 'pet eczanesi', 'vet market', 'hayvan kliniği web sitesi'],
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://vet-market.vercel.app',
+    url: 'https://11hopem.com',
     title: '11 Vet Market — Yeni Nesil Veteriner Platformu',
     description: 'Veteriner klinikleri için akıllı web sitesi, randevu ve B2B tedarik platformu.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '11 Vet Market Logo' }],

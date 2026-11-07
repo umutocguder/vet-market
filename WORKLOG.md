@@ -122,7 +122,7 @@
 ### [2026-09-21 15:52] Vercel Production Deployment & Advanced Clinical Modules (Toxicity, Travel Titer, Dental, ICU, QoL)
 - **Task & Goal**: Deploy VetClinic Studio to Vercel production on a clean domain and integrate 5 of the most advanced veterinary medicine features from global benchmarks.
 - **Decisions**:
-  - Successfully linked project and deployed live to **Vercel Production** at `https://vet-market.vercel.app`.
+  - Successfully linked project and deployed live to **Vercel Production** at `https://11hopem.com`.
   - Implemented **Emergency Poison & Chocolate Toxicity Calculator** (`PetToxicityCalculator.tsx`): Theobromine mg/kg dose calculator with lethal/neurotoxic/cardiotoxic risk thresholds and household toxin database (Lilies, Paracetamol, Xylitol, Grapes).
   - Implemented **International Pet Travel & Rabies Titer (FAVN) Protocol** (`PetTravelRabiesGuide.tsx`): Automated date calculator for EU/UK/US compliance: 30 days blood draw wait, accredited reference laboratory certification, and mandatory 90-day pre-flight wait period.
   - Implemented **Dental Health & 4-Stage Periodontal Disease Assessment** (`DentalHealthAssessment.tsx`): Interactive Grade 1-4 periodontal staging, clinical signs, and systemic organ disease risk.
@@ -141,7 +141,7 @@
   - `src/components/showcase/ClinicShowcase.tsx`
   - `tests/tenant_engine.test.js`
   - `.gitignore`, `WORKLOG.md`
-- **Current Status**: Live in production at `https://vet-market.vercel.app`. All 19 tests passing (`npm test`), 12/12 routes compiled in Next.js build.
+- **Current Status**: Live in production at `https://11hopem.com`. All 19 tests passing (`npm test`), 12/12 routes compiled in Next.js build.
 
 ### [2026-09-22 10:15] Intelligent Multi-Language (TR / EN) Localization Engine with Geolocation and Entry-Point Detection
 - **Task & Goal**: Implement intelligent bilingual (TR / EN) localization based on where the visitor enters the page (IP geolocation, Vercel/Cloudflare headers, browser language, timezone, URL query parameter, and persistent localStorage).
