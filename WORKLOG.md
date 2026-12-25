@@ -1,4 +1,4 @@
-# Vet Market Worklog & AI Context Handoff
+# 11Clinics Worklog & AI Context Handoff
 
 ### [2026-09-05 12:47] Project Initialization & Blueprint Setup
 - **Task & Goal**: Initialize project blueprint following the mandatory 5-file standard, setup Git repository, configure 11hopem branding, and prepare testing infrastructure.
@@ -196,7 +196,7 @@
 ---
 
 ## 2026-09-28 08:36 - Zorunlu Marka Kimliği ve Logo Standardı
-- **Görev ve Amaç**: Vet Market platformuna özgün vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `public/assets/icons/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
+- **Görev ve Amaç**: 11Clinics platformuna özgün vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `public/assets/icons/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
 - **Doğrulama**: 21 adet otomatik test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: Logo dosyaları, `WORKLOG.md`.
 
@@ -217,7 +217,7 @@
 ---
 
 ## 2026-10-02 21:25 - Zorunlu Otomatik Backend Veri Deposu Yedekleme Standardı
-- **Görev ve Amaç**: Sistemin kendi kendini yedeklemesi ilkesi doğrultusunda, Vet Market çok kiracılı klinik, randevu, pasaport, laboratuvar ve ürün deposu için tam otomatik, SHA-256 kontrollü ve zaman damgalı JSON snapshot motoru kuruldu.
+- **Görev ve Amaç**: Sistemin kendi kendini yedeklemesi ilkesi doğrultusunda, 11Clinics çok kiracılı klinik, randevu, pasaport, laboratuvar ve ürün deposu için tam otomatik, SHA-256 kontrollü ve zaman damgalı JSON snapshot motoru kuruldu.
 - **Teknik Kararlar ve Mimarî**:
   1. `src/lib/backup-service.ts`: `createStoreBackup()`, `verifyStoreBackupIntegrity()`, `restoreStoreFromBackup()` fonksiyonları kodlandı.
   2. `src/lib/tenant-store.ts`: `TenantStore` singleton örneklendiğinde otomatik snapshot alınır, `exportSnapshot()` ve `loadSnapshot()` yetenekleri eklendi.
@@ -225,20 +225,26 @@
   4. `tests/backup.test.js`: Yedek oluşturma, hash denetimi ve geri yükleme doğrulandı (25/25 test %100 başarılı).
 ---
 
-## 2026-10-20 09:55 - Proje Adı Güncellemesi: 11 Vet Market
-- **Görev ve Amaç**: Kullanıcının açık talimatı doğrultusunda projenin adı ve marka kimliği resmî olarak **11 Vet Market** olarak güncellendi.
+## 2026-10-20 09:55 - Proje Adı Güncellemesi: 11Clinics
+- **Görev ve Amaç**: Kullanıcının açık talimatı doğrultusunda projenin adı ve marka kimliği resmî olarak **11Clinics** olarak güncellendi.
 - **Teknik Kararlar ve Düzenlemeler**:
-  1. `src/app/layout.tsx`: Title (`11 Vet Market — Yeni Nesil Veteriner Platformu`), description, keywords, OpenGraph title ve JSON-LD application name güncellendi.
-  2. `src/app/page.tsx`: Ana sayfa header amblemi (`11`) ve başlığı (`11 Vet Market`), footer marka ibaresi güncellendi.
-  3. `src/app/admin/page.tsx`: Admin konsol başlığı ve logo amblemi `11 Vet Market` yapıldı.
-  4. `src/components/admin/SalesPitchDeck.tsx`: Sunum metinlerindeki tüm ifadeler `11 Vet Market` olarak uyarlandı.
+  1. `src/app/layout.tsx`: Title (`11Clinics — Yeni Nesil Veteriner Platformu`), description, keywords, OpenGraph title ve JSON-LD application name güncellendi.
+  2. `src/app/page.tsx`: Ana sayfa header amblemi (`11`) ve başlığı (`11Clinics`), footer marka ibaresi güncellendi.
+  3. `src/app/admin/page.tsx`: Admin konsol başlığı ve logo amblemi `11Clinics` yapıldı.
+  4. `src/components/admin/SalesPitchDeck.tsx`: Sunum metinlerindeki tüm ifadeler `11Clinics` olarak uyarlandı.
   5. `src/components/showcase/ClinicFooter.tsx`: Alt bilgi "Powered by 11 Vet Market OS" olarak güncellendi.
-  6. `src/app/[slug]/page.tsx` & `src/app/[slug]/passport/[id]/page.tsx`: 404 başlıkları `11 Vet Market` olarak düzenlendi.
+  6. `src/app/[slug]/page.tsx` & `src/app/[slug]/passport/[id]/page.tsx`: 404 başlıkları `11Clinics` olarak düzenlendi.
   7. Tüm 8 SVG vektör logosu ve faviconları (`public/logo.svg`, `public/favicon.svg`, `favicon.svg`, `assets/logo.svg`, `assets/icons/logo.svg`, `assets/icons/favicon.svg`, `public/assets/icons/logo.svg`, `public/assets/icons/favicon.svg`) amblem içine `11 VET MARKET` tipografisi işlenerek 1:1 özdeş senkronize edildi.
-  8. `package.json`, `README.md`, `AGENTS.md`, `scripts/backupVetStore.mjs` ve `tests/backup.test.js` metinleri `11 Vet Market` standardına getirildi.
+  8. `package.json`, `README.md`, `AGENTS.md`, `scripts/backupVetStore.mjs` ve `tests/backup.test.js` metinleri `11Clinics` standardına getirildi.
   9. Merkezi yapay zeka bağlam deposundaki `/Users/umut/ai-context/projeler/vet-market.md` ve `01-projeler.md` güncellendi.
 - **Doğrulama**: 28/28 birim ve entegrasyon testi eksiksiz geçti (`npm test`), Next.js 15 prodüksiyon derlemesi (`npm run build`) 13/13 rotada sıfır hatayla başarıldı.
 - **Git Modeli**: Değişiklikler `dev` dalında hazırlandı.
 
+---
 
-
+## 2026-12-25 - Ürün adı: 11Clinics
+- Umut, 11 ailesindeki "11 + İngilizce çoğul kelime" düzenine göre "11 Vet Market" yerine **11Clinics** adını seçti.
+- Klasör `11hopem-saas/11clinics` oldu, eski `vet-market` yolu kısayol olarak duruyor. README ve AGENTS güncellendi.
+- Ad botu bu dosyadaki eski kayıtlarda da adı değiştirdi; o tarihlerdeki ad "11 Vet Market" idi.
+- Site metinleri, logolar ve GitHub depo adı (`vet-market`) bilerek değişmedi, marka kimliği kararını bekliyor.
+- Kimlik uygulanırken: `og-image.png`, `apple-touch-icon.png` hâlâ 11'siz "VET MARKET" yazıyor.

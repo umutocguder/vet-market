@@ -1,11 +1,11 @@
-# AGENTS.md — 11 Vet Market Guidelines & Standards
+# AGENTS.md — 11Clinics Guidelines & Standards
 
-This document defines the architecture, standards, and rules for the **11 Vet Market** (`11-vet-market` / `vet-market`) project. All AI agents and contributors must strictly adhere to these instructions.
+This document defines the architecture, standards, and rules for the **11Clinics** (repository: `vet-market`) project. All AI agents and contributors must strictly adhere to these instructions.
 
 ---
 
 ## 1. Project Overview & Concept
-`11 Vet Market` is a specialized B2B e-commerce, clinic web builder, and supply sales platform dedicated to veterinary clinics. Clinics can purchase wholesale pharmaceuticals, veterinary consumables, surgical instruments, diagnostic kits, and clinic equipment with verified clinic credentials, tiered pricing, and invoice management, while generating fully functional client portals in under 2 minutes.
+`11Clinics` is a specialized B2B e-commerce, clinic web builder, and supply sales platform dedicated to veterinary clinics. Clinics can purchase wholesale pharmaceuticals, veterinary consumables, surgical instruments, diagnostic kits, and clinic equipment with verified clinic credentials, tiered pricing, and invoice management, while generating fully functional client portals in under 2 minutes.
 
 ---
 
