@@ -1,52 +1,44 @@
-# 11Clinics — Dynamic Multi-Tenant Veterinary Web & B2B Supply Platform
+# 11Clinics
 
-A specialized, high-performance multi-tenant platform empowering field sales representatives and veterinary clinics to generate, deploy, and host fully customized clinic websites, smart appointment booking engines, and digital patient showcases in under 2 minutes.
+Website and patient panel for veterinary clinics. A clinic opens an account, writes its details and publishes its site at `clinics.11hopem.com/<slug>`. Pet owners ask for appointments and prescription renewals there, and open health records, lab results and hospital stays through secret links.
 
----
+One Cloudflare Worker (Hono, server-side JSX), one D1 database, one R2 bucket for pictures and nightly backups.
 
-## 🌟 Key Features
-- **Dynamic Multi-Tenant Engine:** A single Next.js 15 codebase powering unlimited clinic websites at `/[tenant-slug]` or custom domains.
-- **Dynamic Theming via CSS Variables:** Instant runtime branding (Emerald, Sapphire, Indigo, Coral, Teal) adapting primary, secondary, accent, and card styles per clinic.
-- **24/7 Emergency Hotline Banner:** Prominent pulsating hotline banner for urgent triage.
-- **Smart Appointment Request Modal:** Pet type selection, service choice, doctor selection, time slot preference, and direct WhatsApp pre-filled confirmation dispatch.
-- **Field Rep & Admin Generator (`/admin`):** Onboard and publish a new clinic in under 2 minutes directly on an iPad during warm sales visits.
-- **Automated Test Coverage:** Core tenant creation, slug sanitization, CSS variable generation, and booking dispatch verified via `node --test`.
+## Run
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 20+ (tested on Node.js v26.3.1)
-- npm 10+
-
-### Installation & Run
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
+cp .dev.vars.example .dev.vars
 npm run dev
-
-# Run automated tests
-npm test
-
-# Build for production
-npm run build
 ```
 
----
+The site opens at http://localhost:8791, a sample clinic at http://localhost:8791/demo.
 
-## 📱 Routes Overview
-- `/` — Platform showcase landing page with live demo links.
-- `/[slug]` — Tailored clinic website (e.g. `/pati-hayat`, `/anadolu-vet`).
-- `/admin` — Field rep & Super Admin instant clinic generator portal.
-- `/api/tenants` — Tenant retrieval and instant creation API.
-- `/api/appointments` — Appointment request persistence and retrieval.
+```bash
+npm run lint
+npm test
+```
 
----
+## Layout
 
-## 📄 License & Intellectual Property
-Created by 11Hopem  
-Copyright (c) 2026 11hopem. All rights reserved.  
-Contact: info@example.com
+- `src/core`: accounts, sessions, limits, page shell, legal texts, backup.
+- `src/clinic/kinds.ts`: every record type and its fields. Forms, validation and lists follow it.
+- `src/clinic/panel.tsx`: the clinic's panel. `src/clinic/site.tsx`: public and shared pages.
+- `src/clinic/demo.ts`: the made-up sample clinic.
+- `migrations`: database schema. `scripts/restore.mjs`: turns a backup into SQL.
+
+## First publish
+
+Needs the owner's approval. Read `SECURITY.md` first.
+
+```bash
+npx wrangler d1 create 11clinics --jurisdiction eu
+npx wrangler r2 bucket create 11clinics-files --jurisdiction eu
+npx wrangler secret put SECRET
+npm run migrate
+npm run deploy
+```
+
+Put the database id from the first command into `wrangler.jsonc`. `SECRET` is a long random text. Do not change it later: recovery codes are hashed with it and would stop working.
+
+Created by [11Hopem](https://11hopem.com). Copyright (c) 2026 11Hopem. All rights reserved.

@@ -1,33 +1,27 @@
 {
-  "name": "vet-market",
-  "version": "0.1.4",
-  "type": "module",
+  "name": "11clinics",
+  "version": "0.2.0",
   "private": true,
-  "description": "11 Vet Market — Multi-tenant dynamic veterinary clinic web & B2B supply platform by 11Hopem",
-  "author": "11Hopem <info@example.com>",
+  "description": "Website and patient panel for veterinary clinics, by 11Hopem",
   "scripts": {
-    "dev": "next dev",
-    "prebuild": "npx tsx scripts/backupVetStore.mjs",
-    "build": "next build",
-    "start": "next start",
-    "backup": "npx tsx scripts/backupVetStore.mjs",
-    "test": "npx tsx --test tests/*.test.js"
+    "test": "npm run -s bundle && node --test tests/*.test.mjs",
+    "dev": "sed '/\"routes\"/d' wrangler.jsonc > wrangler.dev.jsonc && wrangler d1 migrations apply 11clinics --local -c wrangler.dev.jsonc && wrangler dev -c wrangler.dev.jsonc --port 8791 --test-scheduled",
+    "lint": "tsc --noEmit",
+    "bundle": "esbuild src/index.tsx --bundle --format=esm --platform=node --outfile=dist/worker.mjs --jsx=automatic --jsx-import-source=hono/jsx --log-level=warning",
+    "migrate": "wrangler d1 migrations apply 11clinics --remote",
+    "deploy": "npm run lint && npm test && wrangler deploy --define BUILD:\"'$(date +%s)'\""
   },
+  "type": "module",
   "dependencies": {
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.16.0",
-    "next": "^15.2.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwind-merge": "^3.0.2"
+    "hono": "^5.0.6",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
-    "@types/node": "^22.13.9",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.2"
-  }
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "author": "11Hopem (https://11hopem.com)",
+  "license": "UNLICENSED"
 }

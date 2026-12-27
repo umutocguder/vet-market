@@ -248,3 +248,12 @@
 - Ad botu bu dosyadaki eski kayıtlarda da adı değiştirdi; o tarihlerdeki ad "11 Vet Market" idi.
 - Site metinleri, logolar ve GitHub depo adı (`vet-market`) bilerek değişmedi, marka kimliği kararını bekliyor.
 - Kimlik uygulanırken: `og-image.png`, `apple-touch-icon.png` hâlâ 11'siz "VET MARKET" yazıyor.
+
+### [2026-12-28 02:55] Rebuilt as a real product on Hono, D1 and R2 (0.2.0)
+- **Task & Goal**: Make 11Clinics ready to publish as a full product: accounts, stored records, legal texts, closed access.
+- **Decisions**:
+  - The Next.js app kept records in memory and left the admin page and every record open. It was replaced with the stack 11Suite runs on.
+  - Removed: assistant with canned answers, reviews and ratings, dental and senior questionnaires, vaccine calculator, sales deck, English toggle, medicine brand presets, stock photos, telemetry copies.
+  - The mark lost the words "11 VET MARKET / CLINIC & PET PHARMACY", the dashed ring and the basket handle. The drawing is otherwise unchanged.
+- **Current Status**: 22 tests pass. Tried in a local Worker at desktop and phone width. Not published.
+- **Next Steps**: Open items in `SECURITY.md`; owner's approval for publishing.
