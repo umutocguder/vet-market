@@ -1,0 +1,14 @@
+// Created by 11Hopem
+// The closed preview: landing page and sample clinic, nothing is stored. See SECURITY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "11clinics",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "11clinics.11hopem.com", "custom_domain": true }],
+  "assets": { "directory": "public" },
+  // Not a secret: it signs the form puzzle, and no form is accepted in the preview.
+  "vars": { "PREVIEW": "1", "SECRET": "preview" }
+}

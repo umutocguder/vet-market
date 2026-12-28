@@ -32,8 +32,27 @@ const guard: MiddlewareHandler<Env> = async (c, next) => {
   headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 };
 
+const message = (title: string, body: string) => <Plain title={title} hidden><h1>{title}</h1><p>{body}</p><p><a class="btn" href="/">Ana sayfaya dön</a></p></Plain>;
+
+/** Before launch only the landing page and the made-up clinic are open: no accounts, no stored data, no database bound. */
+const preview: MiddlewareHandler<Env> = async (c, next) => {
+  if (!c.env.PREVIEW) return next();
+  c.header('x-robots-tag', 'noindex, nofollow');
+  const { path, method } = c.req;
+  const legal = { '/data-protection': 'data-protection', '/privacy': 'privacy-policy', '/terms': 'terms-of-service' }[path];
+  if (legal) return c.redirect(`https://www.11hopem.com/legal/${legal}.html`, 302);
+  if (path === '/robots.txt') return c.text('User-agent: *\nAllow: /\n');
+  if (/^\/demo\/guide/.test(path)) return c.html(message('Rehber henüz açık değil', 'Acil durum rehberi ve hesaplayıcılar, bir veteriner hekim inceledikten sonra açılacak.'));
+  if (method === 'GET' || method === 'HEAD') {
+    if (path === '/' || /^\/demo(\/|$)/.test(path)) return next();
+    if (!/^\/(signup|login|reset|app|account)(\/|$)/.test(path)) return c.notFound();
+  }
+  return c.html(message('Kayıt henüz açık değil', '11Clinics hazırlanıyor. Şimdilik örnek kliniği gezebilirsin. Kliniğin için ilk açılanlardan olmak istersen 11hopem.com üzerinden bize yaz.'));
+};
+
 const app = new Hono<Env>();
 app.use(guard);
+app.use(preview);
 app.use(session);
 app.get('/', (c) => c.html(<Landing signedIn={!!c.get('user')} />));
 legalRoutes(app);
@@ -41,7 +60,6 @@ accountRoutes(app);
 panelRoutes(app);
 siteRoutes(app);
 
-const message = (title: string, body: string) => <Plain title={title} hidden><h1>{title}</h1><p>{body}</p><p><a class="btn" href="/">Ana sayfaya dön</a></p></Plain>;
 app.notFound((c) => c.html(message('Sayfa bulunamadı', 'Bağlantı değişmiş ya da kaldırılmış olabilir.'), 404));
 app.onError((error, c) => {
   if (error instanceof Problem) {

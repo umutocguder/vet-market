@@ -128,3 +128,18 @@ test('plain http goes to https', async () => {
   const answer = await app.fetch(new Request('http://clinics.11hopem.com/login?a=1', { redirect: 'manual' }), env, {});
   assert.deepEqual([answer.status, answer.headers.get('location')], [308, 'https://clinics.11hopem.com/login?a=1']);
 });
+
+test('the closed preview shows the sample and needs no database', async () => {
+  const get = (path, init) => app.fetch(new Request(`https://11clinics.11hopem.com${path}`, { redirect: 'manual', ...init }), { PREVIEW: '1', SECRET: 'preview' }, {});
+  for (const path of ['/', '/demo', '/demo/appointment', '/demo/refill', '/demo/privacy', '/demo/passport/sample', '/demo/lab/sample', '/demo/stay/sample']) {
+    const page = await get(path);
+    assert.equal(page.status, 200, path);
+    assert.match(page.headers.get('x-robots-tag'), /noindex/);
+  }
+  for (const path of ['/signup', '/login', '/reset', '/app', '/app/clinic', '/account']) assert.match(await (await get(path)).text(), /Kayıt henüz açık değil/, path);
+  assert.match(await (await get('/demo/guide')).text(), /Rehber henüz açık değil/);
+  assert.equal((await get('/some-clinic')).status, 404);
+  assert.equal((await get('/privacy')).headers.get('location'), 'https://www.11hopem.com/legal/privacy-policy.html');
+  const sent = await get('/signup', { method: 'POST', body: 'email=a@example.com', headers: { origin: 'https://11clinics.11hopem.com', 'content-type': 'application/x-www-form-urlencoded' } });
+  assert.match(await sent.text(), /Kayıt henüz açık değil/);
+});

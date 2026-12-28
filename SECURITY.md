@@ -1,5 +1,13 @@
 # Release check, 28 December 2026
 
+## Closed preview at 11clinics.11hopem.com
+
+Published with `wrangler.preview.jsonc` so the product can be looked at. The open items below still block the real launch.
+
+1. **Copyright:** same as below, own texts and drawings, Archivo (OFL). 2. **Law:** no form is accepted and no database is bound, so no personal data is collected; the legal links go to 11hopem.com. 3. **Permits:** none, nothing is sold. 4. **Cookies:** none. 5. **Texts:** the closed pages say that sign-up is not open yet. 6. **Truth:** the clinic is marked as made up. The emergency guide and calculators stay closed until a veterinarian has read them. 7. **Attack check:** a test covers every closed path and a posted form. 8. **Our duties:** nothing is stored, so there is nothing to back up. 9. **Risk of this project:** visitors could take it for a finished service, so every closed page says it is being prepared and search engines are kept out.
+
+## Real launch
+
 Not published yet. Items marked **open** wait for the owner.
 
 1. **Copyright:** Texts and drawings are our own. Archivo is under the OFL, hono and qrcode-generator under MIT. No stock photos, no brand names. Clinics upload their own pictures.

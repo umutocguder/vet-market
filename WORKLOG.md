@@ -261,3 +261,8 @@
   - The mark lost the words "11 VET MARKET / CLINIC & PET PHARMACY", the dashed ring and the basket handle. The drawing is otherwise unchanged.
 - **Current Status**: 22 tests pass. Tried in a local Worker at desktop and phone width. Not published.
 - **Next Steps**: Open items in `SECURITY.md`; owner's approval for publishing.
+
+### [2026-12-28] Closed preview at 11clinics.11hopem.com
+- **Task & Goal**: The owner wants every product to open at its 11 name. Only the landing page and the made-up clinic are open.
+- **Decisions**: `PREVIEW` in `wrangler.preview.jsonc` closes accounts, forms, legal copies and the emergency guide. No D1 or R2 is bound.
+- **Next Steps**: Same open items in `SECURITY.md`. The real launch uses `wrangler.jsonc`.
