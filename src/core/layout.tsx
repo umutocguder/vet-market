@@ -27,7 +27,7 @@ export const Document: FC<DocumentProps> = ({ title, description, path, hidden, 
       {description && <meta name="description" content={description} />}
       <meta name="robots" content={hidden ? 'noindex, nofollow' : 'index, follow'} />
       <meta name="author" content="11Hopem" />
-      <meta name="theme-color" content={color ?? '#042f2e'} />
+      <meta name="theme-color" content={color ?? '#2b2147'} />
       {path !== undefined && !hidden && (
         <>
           <link rel="canonical" href={ORIGIN + path} />
