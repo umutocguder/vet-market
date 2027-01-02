@@ -316,6 +316,7 @@ output strong { font-size: 1.125rem; }
   .site-head .wrap { gap: 10px; }
   .site-head nav { gap: 12px; font-size: .9688rem; }
   .site-head .btn { padding-inline: 13px; min-height: 44px; }
+  .hero-text > .actions .btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

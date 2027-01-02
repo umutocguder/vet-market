@@ -5,6 +5,7 @@
 - Gece-mor geçişli giriş, üstte kalan koyu başlık, yuvarlak düğmeler, patiye dönüşen ikinci 1, kapanış şeridi, koyu panel başlığı, yeni paylaşım görseli. Örnek klinik varsayılan olarak gece moru; klinikler kendi rengini seçmeye devam ediyor.
 - Düzeltildi: stil dosyasındaki bozuk bir satır yüzünden klavyeyle gelinen düğmeler ve bağlantılar kayboluyordu (testi eklendi), bölüm başlıkları küçük kalıyordu, yeşil paletten kalan renkler. Telefonda tahlil tablosunun son sütunu kesiliyordu.
 - Kapalı önizleme artık "Ücretsiz başla" demiyor; örnek kliniğe götürüyor ve kaydın açık olmadığını yazıyor.
+- Telefonda girişteki iki düğme, öbür ürünlerdeki gibi satırı doldurur.
 - Yayın öncesi dokuz madde: `SECURITY.md`. Gerçek açılış hâlâ bekliyor (hukukçu, veteriner hekim incelemesi, Cloudflare sözleşmesi).
 - Denendi: 23 test, 7 önizleme sayfası ve 6 panel sayfası masaüstü ve telefonda.
 
