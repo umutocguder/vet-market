@@ -16,6 +16,12 @@ for (const logo of document.querySelectorAll('[data-signature]')) {
   });
 }
 
+const story = document.querySelector('.mark.big');
+if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  story.classList.add('waiting');
+  seen(story, 0.6, () => story.classList.replace('waiting', 'turn'));
+}
+
 const hex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 async function solve(field) {
   const { puzzle } = field.dataset;

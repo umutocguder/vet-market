@@ -1,5 +1,13 @@
 # 11Clinics Worklog & AI Context Handoff
 
+### [2027-01-02] v0.3.0: sayfa 11Hopem görünümünde
+- Umut'un isteği: "kurumsal kimlikten ayrışan, çok bambaşka olan siteleri bu forma getirmen" ve "bunların hepsini mastera ve deploy da alarak git."
+- Gece-mor geçişli giriş, üstte kalan koyu başlık, yuvarlak düğmeler, patiye dönüşen ikinci 1, kapanış şeridi, koyu panel başlığı, yeni paylaşım görseli. Örnek klinik varsayılan olarak gece moru; klinikler kendi rengini seçmeye devam ediyor.
+- Düzeltildi: stil dosyasındaki bozuk bir satır yüzünden klavyeyle gelinen düğmeler ve bağlantılar kayboluyordu (testi eklendi), bölüm başlıkları küçük kalıyordu, yeşil paletten kalan renkler. Telefonda tahlil tablosunun son sütunu kesiliyordu.
+- Kapalı önizleme artık "Ücretsiz başla" demiyor; örnek kliniğe götürüyor ve kaydın açık olmadığını yazıyor.
+- Yayın öncesi dokuz madde: `SECURITY.md`. Gerçek açılış hâlâ bekliyor (hukukçu, veteriner hekim incelemesi, Cloudflare sözleşmesi).
+- Denendi: 23 test, 7 önizleme sayfası ve 6 panel sayfası masaüstü ve telefonda.
+
 ### [2026-12-28] 11Clinics: 11Hopem kurumsal kimliği
 - Umut'un isteği: her ürünün adı 11 ile başlar, logosu ve görünüşü 11Hopem çizgisindedir. Yeşil palet gece moru ve gümüşe geçti, ikon onaylı aileden.
 - Yalnız `dev`'de; ürün henüz yayında değil.

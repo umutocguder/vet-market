@@ -14,7 +14,7 @@ export interface Clinic { id: string; user_id: string; slug: string; published: 
 export interface Saved { id: string; clinic_id: string; kind: string; token: string; state: string; data: Data; created_at: number; updated_at: number }
 
 /** Every colour keeps at least 4.5:1 against white. */
-export const COLORS: [string, string][] = [['#0f766e', 'Çam yeşili'], ['#1d4ed8', 'Mavi'], ['#4338ca', 'Çivit'], ['#86198f', 'Erik'], ['#b91c1c', 'Kırmızı'], ['#92400e', 'Tarçın'], ['#334155', 'Antrasit']];
+export const COLORS: [string, string][] = [['#2b2147', 'Gece moru'], ['#0f766e', 'Çam yeşili'], ['#1d4ed8', 'Mavi'], ['#4338ca', 'Çivit'], ['#86198f', 'Erik'], ['#b91c1c', 'Kırmızı'], ['#92400e', 'Tarçın'], ['#334155', 'Antrasit']];
 export const DAYS: ['weekday' | 'saturday' | 'sunday', string][] = [['weekday', 'Hafta içi'], ['saturday', 'Cumartesi'], ['sunday', 'Pazar']];
 const RESERVED = new Set(['app', 'account', 'login', 'logout', 'signup', 'reset', 'demo', 'privacy', 'terms', 'data-protection', 'robots', 'sitemap', 'favicon', 'fonts', 'js', 'api', 'admin', 'www', 'help', 'support', 'blog', 'about', 'pricing', 'clinics', '11clinics', '11hopem']);
 

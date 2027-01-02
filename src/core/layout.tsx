@@ -11,7 +11,23 @@ export const NAME = '11Clinics';
 export const ORIGIN = 'https://clinics.11hopem.com';
 export const DESCRIPTION = 'Veteriner klinikleri için web sitesi ve hasta paneli. Randevu talepleri, dijital sağlık karnesi, tahlil ve yatan hasta sayfaları tek yerde.';
 
-const Brand: FC<{ href?: string }> = ({ href = '/' }) => <a class="brand" href={href}><img src="/favicon.svg" alt="" width="34" height="34" /><span>{NAME}</span></a>;
+/** The ground of the head and the foot, and where the gradient starts. */
+const INK = '#120b26';
+const PAW = '<path d="M52 122C76 122 98 158 90 178C82 198 66 186 52 186C38 186 22 198 14 178C6 158 28 122 52 122Z"/><ellipse cx="12" cy="118" rx="12" ry="17"/><ellipse cx="36" cy="84" rx="13" ry="19"/><ellipse cx="68" cy="84" rx="13" ry="19"/><ellipse cx="92" cy="118" rx="12" ry="17"/>';
+
+/** The first 1 stays, the second 1 becomes a paw. */
+export const Mark: FC<{ ground?: 'dark' | 'light'; height?: number; class?: string }> = ({ ground = 'dark', height = 26, ...rest }) => {
+  const [stem, second] = ground === 'dark' ? ['#fff', '#b9b3d0'] : ['#2b2147', '#6f6695'];
+  return (
+    <svg class={rest.class ?? 'mark'} viewBox="0 48 158 160" width={(158 * height) / 160} height={height} aria-hidden="true">
+      <path d="M0 48h38v160H0Z" fill={stem} />
+      <path class="second" d="M54 48h38v160H54Z" fill={second} />
+      <g transform="translate(54 0)"><g class="shape" fill={second} dangerouslySetInnerHTML={{ __html: PAW }} /></g>
+    </svg>
+  );
+};
+
+const Brand: FC<{ href?: string }> = ({ href = '/' }) => <a class="brand" href={href}><Mark /><span>{NAME}</span></a>;
 const Signature: FC<{ ground: 'dark' | 'light' }> = ({ ground }) => <a class="signature" href="https://11hopem.com" rel="noopener">Created by <img data-signature src={`/11hopem-on-${ground}.svg`} alt="11Hopem" width="116" height="24" /></a>;
 
 interface DocumentProps { title: string; description?: string; path?: string; hidden?: boolean; scripts?: string[]; body?: string; color?: string; site?: string; image?: string; structured?: object; children?: Child }
@@ -27,7 +43,7 @@ export const Document: FC<DocumentProps> = ({ title, description, path, hidden, 
       {description && <meta name="description" content={description} />}
       <meta name="robots" content={hidden ? 'noindex, nofollow' : 'index, follow'} />
       <meta name="author" content="11Hopem" />
-      <meta name="theme-color" content={color ?? '#2b2147'} />
+      <meta name="theme-color" content={color ?? INK} />
       {path !== undefined && !hidden && (
         <>
           <link rel="canonical" href={ORIGIN + path} />
@@ -72,11 +88,11 @@ export const Footer: FC = () => (
   </footer>
 );
 
-export const SiteHead: FC<{ signedIn?: boolean; plain?: boolean }> = ({ signedIn, plain }) => (
-  <header class="site-head wrap">
+export const SiteHead: FC<{ signedIn?: boolean; plain?: boolean; preview?: boolean }> = ({ signedIn, plain, preview }) => (
+  <header class="site-head"><div class="wrap">
     <Brand />
-    {!plain && <nav aria-label="Hesap">{signedIn ? <a class="btn quiet" href="/app">Panele git</a> : <><a href="/login">Giriş yap</a><a class="btn quiet" href="/signup">Ücretsiz başla</a></>}</nav>}
-  </header>
+    {!plain && <nav aria-label="Hesap">{signedIn ? <a class="btn small quiet" href="/app">Panele git</a> : preview ? <a class="btn small quiet" href="/demo">Örnek klinik</a> : <><a href="/login">Giriş yap</a><a class="btn small quiet" href="/signup">Ücretsiz başla</a></>}</nav>}
+  </div></header>
 );
 
 const NOTICES: Record<string, string> = {
@@ -118,7 +134,7 @@ export const GuestFoot: FC<{ privacy: string }> = ({ privacy }) => (
 
 export const Plain: FC<{ title: string; path?: string; description?: string; hidden?: boolean; children?: Child }> = ({ title, children, ...rest }) => (
   <Document title={`${title} | ${NAME}`} body="plain" {...rest}>
-    <div class="band"><SiteHead plain /></div>
+    <SiteHead plain />
     <main id="main" class="narrow">{children}</main>
     <Footer />
   </Document>

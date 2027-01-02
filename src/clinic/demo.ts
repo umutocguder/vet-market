@@ -11,7 +11,7 @@ export const DEMO: Clinic = {
     about: 'Bu sayfa 11Clinics ile hazırlanan bir klinik sitesinin nasıl göründüğünü gösterir. Klinik, hekimler, hastalar ve iletişim bilgileri uydurmadır.',
     license: 'ÖRNEK-000', city: 'Örnek İl', district: 'Örnek İlçe', address: 'Örnek Mahallesi, Deneme Sokak No: 1',
     phone: '900000000000', emergency: '900000000000', whatsapp: '', email: 'klinik@example.com', instagram: '',
-    weekday: '09:00-19:00', saturday: '10:00-17:00', sunday: '', color: '#0f766e', tools: true, logo: '', cover: '',
+    weekday: '09:00-19:00', saturday: '10:00-17:00', sunday: '', color: '#2b2147', tools: true, logo: '', cover: '',
   },
 };
 

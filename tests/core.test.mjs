@@ -35,6 +35,7 @@ test('every class used in a page has a style', () => {
   const missing = new Set([...source.matchAll(/ (?:class|body)="([^"]+)"/g)].flatMap(([, names]) => names.split(' ')).filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(css)));
   assert.deepEqual([...missing], []);
   assert.equal(css.split('{').length, css.split('}').length);
+  assert.doesNotMatch(css, /:focus-visible[^{}]*\{[^}]*display: none/, 'a focused button stays visible');
 });
 
 test('sign up, sign out, sign in, change and reset the password', async () => {
@@ -136,6 +137,9 @@ test('the closed preview shows the sample and needs no database', async () => {
     assert.equal(page.status, 200, path);
     assert.match(page.headers.get('x-robots-tag'), /noindex/);
   }
+  const landing = (await (await get('/')).text()).split('site-foot')[0];
+  assert.match(landing, /kayıt henüz açık değil/);
+  assert.doesNotMatch(landing, /\/signup/, 'the closed preview offers no account');
   for (const path of ['/signup', '/login', '/reset', '/app', '/app/clinic', '/account']) assert.match(await (await get(path)).text(), /Kayıt henüz açık değil/, path);
   assert.match(await (await get('/demo/guide')).text(), /Rehber henüz açık değil/);
   assert.equal((await get('/some-clinic')).status, 404);

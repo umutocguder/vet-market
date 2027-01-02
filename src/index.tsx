@@ -54,7 +54,7 @@ const app = new Hono<Env>();
 app.use(guard);
 app.use(preview);
 app.use(session);
-app.get('/', (c) => c.html(<Landing signedIn={!!c.get('user')} />));
+app.get('/', (c) => c.html(<Landing signedIn={!!c.get('user')} preview={!!c.env.PREVIEW} />));
 legalRoutes(app);
 accountRoutes(app);
 panelRoutes(app);
